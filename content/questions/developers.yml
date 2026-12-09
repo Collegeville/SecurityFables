@@ -18,8 +18,8 @@
     commands, for example with parameterized queries, so input is only ever treated as a value.
   sources: [owasp-top10-2025]
   moral: Never let data write the command.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-002
   type: developers
@@ -39,8 +39,8 @@
     in trusted server-side code, for every request, not to rely on numbers being hard to guess.
   sources: [owasp-top10-2025]
   moral: Check permission every time, on the server.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-003
   type: developers
@@ -60,8 +60,8 @@
     user controls.
   sources: [owasp-top10-2025]
   moral: A hidden button is not a locked door.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-004
   type: developers
@@ -82,8 +82,8 @@
     database expensive.
   sources: [owasp-top10-2025]
   moral: Store passwords slow and salted.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-005
   type: developers
@@ -103,5 +103,5 @@
     same Wi-Fi or along the route, can read an unencrypted connection.
   sources: [owasp-top10-2025]
   moral: Encrypt everything that travels.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH

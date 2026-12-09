@@ -34,8 +34,8 @@
       is: false
   sources: [cisa-phishing]
   moral: Read the address from the right.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-002
   type: links
@@ -71,8 +71,8 @@
       is: false
   sources: [cisa-phishing]
   moral: Whatever sits before the @ is not the site.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-003
   type: links
@@ -106,8 +106,8 @@
       is: false
   sources: [cisa-phishing]
   moral: Read every letter of the name.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-004
   type: links
@@ -141,8 +141,8 @@
       is: true
   sources: [cisa-phishing]
   moral: The words on a link are not where it goes.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-005
   type: links
@@ -176,5 +176,5 @@
       is: true
   sources: [cisa-phishing]
   moral: A name in front of the bank's domain is still the bank.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH

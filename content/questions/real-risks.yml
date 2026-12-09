@@ -16,8 +16,8 @@
     others on the network; it does nothing to protect it from the people running the site.
   sources: [ftc-public-wifi]
   moral: A padlock locks the connection, not the crook.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-002
   type: real-risks
@@ -36,8 +36,8 @@
     keeping software updated and turning on two-factor sign-in.
   sources: [ftc-public-wifi]
   moral: Worry less about the café, more about the fake site.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-003
   type: real-risks
@@ -55,8 +55,8 @@
     authentication, so a stolen password alone isn't enough to get in.
   sources: [nist-800-63b-4, cisa-passwords]
   moral: A strong password can still be stolen.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-004
   type: real-risks
@@ -74,5 +74,5 @@
     someone who has only your password. The fix for a weak factor is a stronger one, not none.
   sources: [cisa-mfa]
   moral: A weak second lock beats no second lock.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH

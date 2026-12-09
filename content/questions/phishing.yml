@@ -34,8 +34,8 @@
       is: false
   sources: [cisa-phishing]
   moral: Urgency plus a request for secrets is the classic hook.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-002
   type: phishing
@@ -53,8 +53,8 @@
     information, and an address or link that doesn't match the real sender.
   sources: [cisa-phishing]
   moral: Polish is cheap now; check the request and the sender.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-003
   type: phishing
@@ -87,8 +87,8 @@
       is: true
   sources: [cisa-phishing]
   moral: Go to the company yourself; don't let the message take you.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-004
   type: phishing
@@ -108,8 +108,8 @@
     live, and forwarding the link spreads it.
   sources: [cisa-phishing]
   moral: Report it, then delete it.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-005
   type: phishing
@@ -141,5 +141,5 @@
       is: true
   sources: [cisa-phishing]
   moral: A small bill with a deadline and a link is still a hook.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH

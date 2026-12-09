@@ -84,7 +84,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Urgency plus a request for secrets is the classic hook.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0001b",
@@ -113,7 +113,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Change a password when it's exposed, not by the calendar.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0001c",
@@ -145,7 +145,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Read the address from the right.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0001d",
@@ -174,10 +174,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Update promptly, or let it update itself.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0002",
@@ -214,7 +214,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A padlock locks the connection, not the crook.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0002b",
@@ -243,7 +243,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Never let data write the command.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0002c",
@@ -272,7 +272,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Polish is cheap now; check the request and the sender.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0002d",
@@ -306,10 +306,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Long beats complicated.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0003",
@@ -349,7 +349,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Whatever sits before the @ is not the site.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0003b",
@@ -378,7 +378,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "An update is often a repair.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0003c",
@@ -407,10 +407,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Worry less about the café, more about the fake site.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0004",
@@ -447,7 +447,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Check permission every time, on the server.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0004b",
@@ -479,7 +479,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Go to the company yourself; don't let the message take you.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0004c",
@@ -513,10 +513,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "One password, one account.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0005",
@@ -556,7 +556,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Read every letter of the name.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0005b",
@@ -585,7 +585,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Let fixes arrive on their own.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0005c",
@@ -619,10 +619,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A strong password can still be stolen.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0006",
@@ -659,7 +659,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A hidden button is not a locked door.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0006b",
@@ -688,7 +688,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Report it, then delete it.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0006c",
@@ -720,10 +720,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A guessable answer is a second, weaker password.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0007",
@@ -763,7 +763,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "The words on a link are not where it goes.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0007b",
@@ -800,7 +800,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Updates come from the software, not from a pop-up.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0007c",
@@ -829,10 +829,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A weak second lock beats no second lock.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0008",
@@ -869,7 +869,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Store passwords slow and salted.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0008b",
@@ -901,7 +901,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A small bill with a deadline and a link is still a hook.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0008c",
@@ -935,10 +935,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A code you can type, you can be tricked into typing.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0009",
@@ -978,7 +978,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A name in front of the bank's domain is still the bank.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0009b",
@@ -1007,7 +1007,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Encrypt everything that travels.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0009c",
@@ -1036,10 +1036,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A request you didn't start means your password is out.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   }
  ],
  "unlimited": [
@@ -1074,8 +1074,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Never let data write the command.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-dv-002",
@@ -1108,8 +1108,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Check permission every time, on the server.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-dv-003",
@@ -1142,8 +1142,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A hidden button is not a locked door.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-dv-004",
@@ -1176,8 +1176,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Store passwords slow and salted.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-dv-005",
@@ -1210,8 +1210,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Encrypt everything that travels.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ln-001",
@@ -1247,8 +1247,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Read the address from the right.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ln-002",
@@ -1284,8 +1284,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Whatever sits before the @ is not the site.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ln-003",
@@ -1321,8 +1321,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Read every letter of the name.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ln-004",
@@ -1358,8 +1358,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "The words on a link are not where it goes.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ln-005",
@@ -1395,8 +1395,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A name in front of the bank's domain is still the bank.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ph-001",
@@ -1432,8 +1432,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Urgency plus a request for secrets is the classic hook.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ph-002",
@@ -1466,8 +1466,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Polish is cheap now; check the request and the sender.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ph-003",
@@ -1503,8 +1503,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Go to the company yourself; don't let the message take you.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ph-004",
@@ -1537,8 +1537,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Report it, then delete it.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ph-005",
@@ -1574,8 +1574,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A small bill with a deadline and a link is still a hook.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-pw-001",
@@ -1608,8 +1608,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Change a password when it's exposed, not by the calendar.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-pw-002",
@@ -1647,8 +1647,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Long beats complicated.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-pw-003",
@@ -1686,8 +1686,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "One password, one account.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-pw-004",
@@ -1723,8 +1723,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A guessable answer is a second, weaker password.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-pw-005",
@@ -1762,8 +1762,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A code you can type, you can be tricked into typing.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-pw-006",
@@ -1796,8 +1796,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A request you didn't start means your password is out.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-rr-001",
@@ -1830,8 +1830,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A padlock locks the connection, not the crook.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-rr-002",
@@ -1864,8 +1864,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Worry less about the café, more about the fake site.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-rr-003",
@@ -1903,8 +1903,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A strong password can still be stolen.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-rr-004",
@@ -1937,8 +1937,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A weak second lock beats no second lock.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-up-001",
@@ -1971,8 +1971,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Update promptly, or let it update itself.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-up-002",
@@ -2005,8 +2005,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "An update is often a repair.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-up-003",
@@ -2039,8 +2039,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Let fixes arrive on their own.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-up-004",
@@ -2081,8 +2081,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Updates come from the software, not from a pop-up.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   }
  ]
 };

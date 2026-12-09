@@ -35,7 +35,7 @@ test('the shared rules: a source, one best answer, a known type, a reviewer', ()
   assert.deepEqual(withEdit('phishing.yml', 'ph-002', (b) => b), []);
   assert.ok(withEdit('phishing.yml', 'ph-002', (b) => b.replace('sources: [cisa-phishing]', 'sources: []')).some((e) => /no source/.test(e)));
   assert.ok(withEdit('phishing.yml', 'ph-002', (b) => b.replace('type: phishing', 'type: hacking')).some((e) => /unknown type/.test(e)));
-  assert.ok(withEdit('phishing.yml', 'ph-002', (b) => b.replace('review: draft', 'review: reviewed')).some((e) => /needs reviewed_by/.test(e)));
+  assert.ok(withEdit('phishing.yml', 'ph-002', (b) => b.replace('reviewed_by: MAH', 'reviewed_by: ""')).some((e) => /needs reviewed_by/.test(e)));
 });
 
 test('every name and address is invented: real domains and brands stop the build', () => {

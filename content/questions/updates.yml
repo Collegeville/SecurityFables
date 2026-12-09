@@ -18,8 +18,8 @@
     so each day of delay leaves the hole open.
   sources: [cisa-updates]
   moral: Update promptly, or let it update itself.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-002
   type: updates
@@ -38,8 +38,8 @@
     updated.
   sources: [cisa-updates]
   moral: An update is often a repair.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-003
   type: updates
@@ -57,8 +57,8 @@
     default. Updating by hand a few times a year leaves months between a fix and its install.
   sources: [cisa-updates]
   moral: Let fixes arrive on their own.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-004
   type: updates
@@ -93,5 +93,5 @@
       is: true
   sources: [cisa-updates, cisa-phishing]
   moral: Updates come from the software, not from a pop-up.
-  review: draft
-  reviewed_by: ""
+  review: reviewed
+  reviewed_by: MAH

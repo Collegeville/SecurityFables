@@ -1,0 +1,145 @@
+# phishing: drafts for Mike's review (2026-12-08). Every name and address is invented.
+
+- id: ph-001
+  type: phishing
+  style: spot-the-flaw
+  prompt: >
+    You bank with North Bank, whose website is northbank.example. This email arrives.
+  scene:
+    kind: email
+    from: "North Bank Security <alerts@northbank-secure.example>"
+    subject: "Final notice: your account closes in 24 hours"
+    body: "We noticed unusual activity. Confirm your password and card number within 24 hours, or your account will be closed."
+    links:
+      - text: "Confirm now"
+        href: "https://northbank-secure.example/confirm"
+  ask: What gives it away?
+  choices:
+    - text: "The 24-hour threat and the request for your password and card number, from northbank-secure.example, which isn't your bank's address."
+      best: true
+    - text: "Nothing; it uses your bank's name."
+    - text: "Only that it arrived late at night."
+    - text: "Only that it doesn't greet you by name."
+  research_shows: >
+    CISA lists the signs: urgent or emotional language, especially threats of dire consequences;
+    requests for personal or financial information; and addresses or links that are slightly off.
+    This one has all three: a 24-hour deadline, a request for a password and card number, and a
+    sender and link at northbank-secure.example, not northbank.example.
+  link_claims:
+    - link: 1
+      host: northbank-secure.example
+      is: true
+    - link: 1
+      host: northbank.example
+      is: false
+  sources: [cisa-phishing]
+  moral: Urgency plus a request for secrets is the classic hook.
+  review: draft
+  reviewed_by: ""
+
+- id: ph-002
+  type: phishing
+  style: assumption-check
+  prompt: "A message with perfect spelling and grammar is unlikely to be phishing."
+  choices:
+    - text: "No. AI tools make polished fakes easy, so judge a message by what it asks for and where it really comes from, not by its writing."
+      best: true
+    - text: "Yes. Scammers almost always make spelling mistakes."
+    - text: "Yes, as long as it also includes a logo."
+    - text: "No. Messages with perfect grammar are always phishing."
+  research_shows: >
+    CISA notes that AI can write phishing messages with perfect grammar, so spelling is no longer a
+    reliable sign. The tells that still work are urgency, a request for personal or financial
+    information, and an address or link that doesn't match the real sender.
+  sources: [cisa-phishing]
+  moral: Polish is cheap now; check the request and the sender.
+  review: draft
+  reviewed_by: ""
+
+- id: ph-003
+  type: phishing
+  style: scene
+  prompt: >
+    You are expecting a package from Swift Parcel, whose site is swiftparcel.example. This email
+    says the delivery failed.
+  scene:
+    kind: email
+    from: "Delivery Notices <notice@parcel-redelivery.example>"
+    subject: "We missed you: reschedule your delivery"
+    body: "Your package could not be delivered. Reschedule within 2 days and pay the 1.99 redelivery fee."
+    links:
+      - text: "Reschedule delivery"
+        href: "https://parcel-redelivery.example/reschedule"
+  ask: What is the safest next step?
+  choices:
+    - text: "Don't use the email's link; open Swift Parcel's site or app yourself and check your tracking there."
+      best: true
+    - text: "Use the link, since you really are expecting a package."
+    - text: "Reply to the email to ask whether it is real."
+    - text: "Pay the small fee, since it is less than two dollars."
+  research_shows: >
+    A message can match something you really are expecting. CISA's advice for a message that might
+    be real is not to use its links or phone numbers, but to contact the company through a site
+    you find yourself. Here the link opens parcel-redelivery.example, not swiftparcel.example.
+  link_claims:
+    - link: 1
+      host: parcel-redelivery.example
+      is: true
+  sources: [cisa-phishing]
+  moral: Go to the company yourself; don't let the message take you.
+  review: draft
+  reviewed_by: ""
+
+- id: ph-004
+  type: phishing
+  style: scene
+  prompt: >
+    An email at work looks like phishing: it asks you to log in to view a shared invoice through
+    an unfamiliar link.
+  choices:
+    - text: "Report it with your email's report button (or report it as spam), then delete it, without replying or clicking unsubscribe."
+      best: true
+    - text: "Reply and ask the sender to stop."
+    - text: "Click unsubscribe so you get no more of them."
+    - text: "Forward it to colleagues to warn them, with the link intact."
+  research_shows: >
+    CISA's advice is recognize, resist and delete: report the message using the report option or
+    report spam, then delete it. Replying or clicking unsubscribe tells the sender the address is
+    live, and forwarding the link spreads it.
+  sources: [cisa-phishing]
+  moral: Report it, then delete it.
+  review: draft
+  reviewed_by: ""
+
+- id: ph-005
+  type: phishing
+  style: spot-the-flaw
+  prompt: >
+    You use the Riverstate toll road, whose toll agency's site is riverstate-tolls.example. This
+    text message arrives.
+  scene:
+    kind: text
+    from: "+1 555 0142"
+    body: "TOLL NOTICE: You have an unpaid toll of 4.85. Pay today to avoid a 50.00 late fee."
+    links:
+      - text: "https://tolls-pay.example/p"
+        href: "https://tolls-pay.example/p"
+  ask: What gives it away?
+  choices:
+    - text: "The pressure of a fee by today, and a payment link at tolls-pay.example instead of the agency's own site."
+      best: true
+    - text: "Nothing; the amount is too small to be a scam."
+    - text: "Only that it is written in capital letters."
+    - text: "Only that it came by text instead of email."
+  research_shows: >
+    Small amounts are part of the trick: they seem too minor to question. CISA's signs still apply:
+    urgency ("pay today"), a demand for payment, and a link that isn't the real organization's.
+    The link opens tolls-pay.example. Check any bill through the agency's own site.
+  link_claims:
+    - link: 1
+      host: tolls-pay.example
+      is: true
+  sources: [cisa-phishing]
+  moral: A small bill with a deadline and a link is still a hook.
+  review: draft
+  reviewed_by: ""

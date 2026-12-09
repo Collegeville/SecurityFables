@@ -1,0 +1,57 @@
+name: Publish
+
+# Just after midnight US Central every day, on every push to main, and on demand: test, then
+# build and deploy to GitHub Pages. Only reviewed questions are published (puzzles/bank.js), and
+# only daily puzzles through today. Until a reviewed daily puzzle exists, tools/ready.js says so
+# and nothing is deployed.
+on:
+  schedule:
+    - cron: '2 5 * * *'
+    - cron: '2 6 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    outputs:
+      ready: ${{ steps.ready.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # the game version counts the day's changes
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm test
+      - id: ready
+        run: node tools/ready.js
+      - if: steps.ready.outputs.ready == 'true'
+        run: node tools/build-site.js
+      - if: steps.ready.outputs.ready == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.ready.outputs.ready == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

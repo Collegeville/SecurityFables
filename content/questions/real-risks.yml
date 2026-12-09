@@ -1,0 +1,78 @@
+# real-risks: drafts for Mike's review (2026-12-08).
+
+- id: rr-001
+  type: real-risks
+  style: assumption-check
+  prompt: "A padlock and https in the address bar mean the site is legitimate and safe to trust."
+  choices:
+    - text: "No. They mean the connection is encrypted; scammers can set up encrypted sites too, so the site itself may still be a fake."
+      best: true
+    - text: "Yes. Only real companies can get a padlock."
+    - text: "Yes, as long as the padlock is green."
+    - text: "No. A padlock means the site has been hacked."
+  research_shows: >
+    The FTC explains that https encrypts the data on its way to a site, but that scammers create
+    fake websites and encrypt them too, to make them look safe. Encryption protects your data from
+    others on the network; it does nothing to protect it from the people running the site.
+  sources: [ftc-public-wifi]
+  moral: A padlock locks the connection, not the crook.
+  review: draft
+  reviewed_by: ""
+
+- id: rr-002
+  type: real-risks
+  style: assumption-check
+  prompt: "Checking your bank account on a coffee shop's public Wi-Fi is reckless."
+  choices:
+    - text: "No. With most sites encrypting connections, public Wi-Fi is usually safe; check for https, keep software updated, and use multifactor sign-in."
+      best: true
+    - text: "Yes. Anyone on the network can read everything you do."
+    - text: "Yes, unless the coffee shop's network has a password."
+    - text: "No. Public Wi-Fi is safer than a home network."
+  research_shows: >
+    The FTC's advice (2023) is that connecting through public Wi-Fi is usually safe, because most
+    websites now use encryption: look for the lock or https in the address bar. The bigger risks
+    are the familiar ones: fake sites, outdated software and reused passwords. The FTC recommends
+    keeping software updated and turning on two-factor sign-in.
+  sources: [ftc-public-wifi]
+  moral: Worry less about the café, more about the fake site.
+  review: draft
+  reviewed_by: ""
+
+- id: rr-003
+  type: real-risks
+  style: assumption-check
+  prompt: "With a long, unique password, multifactor sign-in adds nothing."
+  choices:
+    - text: "No. A strong password can still be phished or exposed in a breach; a second factor protects the account when that happens."
+      best: true
+    - text: "Yes. A strong enough password can't be stolen."
+    - text: "Yes, unless the password is shorter than 8 characters."
+    - text: "No. Multifactor sign-in replaces the need for a password."
+  research_shows: >
+    NIST's guidelines state that passwords are not phishing-resistant: a fake page can collect even
+    a perfect one. CISA advises using a strong password and also turning on multifactor
+    authentication, so a stolen password alone isn't enough to get in.
+  sources: [nist-800-63b-4, cisa-passwords]
+  moral: A strong password can still be stolen.
+  review: draft
+  reviewed_by: ""
+
+- id: rr-004
+  type: real-risks
+  style: assumption-check
+  prompt: "Codes sent by text message can be intercepted, so turning multifactor sign-in off is just as safe as using them."
+  choices:
+    - text: "No. Text codes are weaker than phishing-resistant sign-in such as passkeys, but any multifactor sign-in is better than none."
+      best: true
+    - text: "Yes. A weak second factor is the same as none."
+    - text: "Yes, if the password is long."
+    - text: "No. Text-message codes are the strongest kind of multifactor sign-in."
+  research_shows: >
+    CISA names phishing-resistant FIDO sign-in, such as passkeys, as the strongest widely available
+    form of multifactor authentication, and says plainly that any MFA is better than no MFA. A text-message code still stops
+    someone who has only your password. The fix for a weak factor is a stronger one, not none.
+  sources: [cisa-mfa]
+  moral: A weak second lock beats no second lock.
+  review: draft
+  reviewed_by: ""

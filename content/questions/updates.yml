@@ -1,0 +1,97 @@
+# updates: drafts for Mike's review (2026-12-08).
+
+- id: up-001
+  type: updates
+  style: scene
+  prompt: >
+    Your laptop says a security update is ready and offers "Install now" or "Remind me later".
+    You're busy.
+  choices:
+    - text: "Install it as soon as you can, and turn on automatic updates so you don't have to choose next time."
+      best: true
+    - text: "Choose \"Remind me later\" until the next month's update arrives."
+    - text: "Skip it; updates are mostly new features."
+    - text: "Wait a year so that any problems are fixed first."
+  research_shows: >
+    CISA's advice: install updates as soon as possible, don't choose "remind me later", and turn
+    on automatic updates. Security updates fix weak spots that attackers may already know about,
+    so each day of delay leaves the hole open.
+  sources: [cisa-updates]
+  moral: Update promptly, or let it update itself.
+  review: draft
+  reviewed_by: ""
+
+- id: up-002
+  type: updates
+  style: assumption-check
+  prompt: "Software updates are mostly about new features, so skipping them doesn't affect security."
+  choices:
+    - text: "No. Updates often fix security weak spots, so skipping them leaves known holes open."
+      best: true
+    - text: "Yes. Security is handled only by antivirus software."
+    - text: "Yes, unless the update is labeled urgent."
+    - text: "No. Updates only matter for phones, not computers."
+  research_shows: >
+    CISA explains that technology makers issue updates to patch security weak spots, and advises
+    installing all updates, especially for web browsers and security software. Once a fix is
+    published, the weakness it fixes is easier for attackers to find on devices that haven't
+    updated.
+  sources: [cisa-updates]
+  moral: An update is often a repair.
+  review: draft
+  reviewed_by: ""
+
+- id: up-003
+  type: updates
+  style: assumption-check
+  prompt: "Automatic updates are risky; it's safer to update by hand a few times a year."
+  choices:
+    - text: "No. Automatic updates install fixes promptly without anyone having to remember; CISA recommends turning them on."
+      best: true
+    - text: "Yes. Updating by hand lets you skip the security fixes."
+    - text: "Yes, because automatic updates are a common source of viruses."
+    - text: "No. Updates should never be installed at all."
+  research_shows: >
+    CISA's three steps are to watch for update notices, install updates as soon as possible, and
+    turn on automatic updates. It suggests that every product should have automatic updates on by
+    default. Updating by hand a few times a year leaves months between a fix and its install.
+  sources: [cisa-updates]
+  moral: Let fixes arrive on their own.
+  review: draft
+  reviewed_by: ""
+
+- id: up-004
+  type: updates
+  style: spot-the-flaw
+  prompt: >
+    While you watch a video on a site you don't know well, a box pops up saying your browser is
+    out of date, with a download button.
+  scene:
+    kind: page
+    url: "https://free-videos.example/watch"
+    title: "Your browser is out of date!"
+    body: "Your browser is out of date and may be unsafe. Download the update now to keep watching."
+    links:
+      - text: "Download update"
+        href: "https://browser-update-now.example/setup"
+  ask: What should you do?
+  choices:
+    - text: "Don't download from the pop-up; update the browser through its own settings, where real updates come from."
+      best: true
+    - text: "Download it, since updating is always good advice."
+    - text: "Download it, but only if the site uses https."
+    - text: "Close the browser and never update it again."
+  research_shows: >
+    Real updates come through the software's own update setting or its maker. A web page offering
+    a "browser update" is using good advice as bait: the download comes from
+    browser-update-now.example, not from the browser. CISA's update advice is to install updates
+    promptly through the product's own notices and automatic updates, and its phishing advice is
+    to resist unexpected urgent requests.
+  link_claims:
+    - link: 1
+      host: browser-update-now.example
+      is: true
+  sources: [cisa-updates, cisa-phishing]
+  moral: Updates come from the software, not from a pop-up.
+  review: draft
+  reviewed_by: ""

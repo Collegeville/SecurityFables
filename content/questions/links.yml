@@ -1,0 +1,180 @@
+# links: drafts for Mike's review (2026-12-08). The build parses every link and checks which
+# host it really opens.
+
+- id: ln-001
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    North Bank's website is northbank.example. A message asks you to sign in at this link.
+  scene:
+    kind: text
+    from: "+1 555 0177"
+    body: "North Bank: please sign in to review a new payee."
+    links:
+      - text: "https://northbank.example.account-verify.example/login"
+        href: "https://northbank.example.account-verify.example/login"
+  ask: Which site does the link really open?
+  choices:
+    - text: "A site under account-verify.example; North Bank's name is only the first part of the address."
+      best: true
+    - text: "North Bank's site, since the address starts with northbank.example."
+    - text: "Both sites at once."
+    - text: "No site; the address is invalid."
+  research_shows: >
+    A web address's site is read from the right end of the host name: the last part names who
+    controls it. This host is northbank.example.account-verify.example, which belongs to
+    account-verify.example; anyone who owns that name can put "northbank.example" in front. CISA
+    lists links that are slightly off as a sign of phishing.
+  link_claims:
+    - link: 1
+      host: northbank.example.account-verify.example
+      is: true
+    - link: 1
+      host: northbank.example
+      is: false
+  sources: [cisa-phishing]
+  moral: Read the address from the right.
+  review: draft
+  reviewed_by: ""
+
+- id: ln-002
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    North Bank's website is northbank.example. An email's sign-in link is the one below.
+  scene:
+    kind: email
+    from: "North Bank <service@northbank-mail.example>"
+    subject: "Action needed on your account"
+    body: "Please sign in to keep your account active."
+    links:
+      - text: "Sign in"
+        href: "https://northbank.example@login-help.example/signin"
+  ask: Which site does the link really open?
+  choices:
+    - text: "login-help.example: in a web address, anything before an @ sign is treated as a user name, not the site."
+      best: true
+    - text: "northbank.example, because it appears first."
+    - text: "northbank.example, because it comes right after https://."
+    - text: "It can't open anything, because addresses can't contain @."
+  research_shows: >
+    The host of this address is login-help.example. Text before an @ in a web address is a user
+    name, so northbank.example here is only decoration. The build checks this by parsing the
+    address. CISA's advice applies: check where a link really goes, and if in doubt, go to the
+    bank's site yourself.
+  link_claims:
+    - link: 1
+      host: login-help.example
+      is: true
+    - link: 1
+      host: northbank.example
+      is: false
+  sources: [cisa-phishing]
+  moral: Whatever sits before the @ is not the site.
+  review: draft
+  reviewed_by: ""
+
+- id: ln-003
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    Your bank's website is northbank.example. A message links to the address below.
+  scene:
+    kind: text
+    from: "+1 555 0109"
+    body: "Your card is locked. Unlock it here."
+    links:
+      - text: "https://northbamk.example/unlock"
+        href: "https://northbamk.example/unlock"
+  ask: Is this your bank's site?
+  choices:
+    - text: "No: it is northbamk.example, with an m where the n should be, a lookalike of the bank's name."
+      best: true
+    - text: "Yes: it is the bank's name."
+    - text: "Yes: it uses https."
+    - text: "It can't be told from the address."
+  research_shows: >
+    The address is northbamk.example, not northbank.example: one letter is changed. CISA gives
+    exactly this kind of lookalike, a name with one letter swapped, as a sign of phishing. A
+    lookalike can use https and a padlock like any other site.
+  link_claims:
+    - link: 1
+      host: northbamk.example
+      is: true
+    - link: 1
+      host: northbank.example
+      is: false
+  sources: [cisa-phishing]
+  moral: Read every letter of the name.
+  review: draft
+  reviewed_by: ""
+
+- id: ln-004
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    An email shows a link whose text is your bank's address. Underneath, the link actually points
+    somewhere else, as shown at the bottom of the picture.
+  scene:
+    kind: email
+    from: "Statements <statements@northbank-notices.example>"
+    subject: "Your statement is ready"
+    body: "View your December statement online."
+    links:
+      - text: "https://northbank.example/statements"
+        href: "https://statements-portal.example/view"
+  ask: What is going on?
+  choices:
+    - text: "The link's text shows one address but it opens statements-portal.example; check where a link really goes before you tap it."
+      best: true
+    - text: "Nothing; the link text is the bank's real address."
+    - text: "The link is broken and won't open anything."
+    - text: "The email is safe because the address in the text uses https."
+  research_shows: >
+    A link's visible text can say anything; only its destination matters. This one shows
+    northbank.example/statements but opens statements-portal.example. CISA's list of phishing signs
+    includes incorrect links. On a computer, hovering shows the real destination; on a phone, a
+    long press does.
+  link_claims:
+    - link: 1
+      host: statements-portal.example
+      is: true
+  sources: [cisa-phishing]
+  moral: The words on a link are not where it goes.
+  review: draft
+  reviewed_by: ""
+
+- id: ln-005
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    Your bank's site is northbank.example. You asked to reset your password, and this email
+    arrives a minute later.
+  scene:
+    kind: email
+    from: "North Bank <no-reply@northbank.example>"
+    subject: "Your password reset link"
+    body: "You asked to reset your password. This link works for 15 minutes."
+    links:
+      - text: "Reset password"
+        href: "https://help.northbank.example/reset"
+  ask: Is the link part of your bank's site?
+  choices:
+    - text: "Yes: help.northbank.example is a part of northbank.example, which the bank controls."
+      best: true
+    - text: "No: any address with something before the bank's name is fake."
+    - text: "No: real banks never send links."
+    - text: "It can't be told from the address."
+  research_shows: >
+    Reading from the right, this host ends in northbank.example, so it belongs to the bank; help.
+    is a section the bank itself set up. Compare a host that only starts with the bank's name. You
+    also started this reset yourself, a minute ago, so the email is expected. CISA's advice is
+    about links that are off; this one isn't.
+  link_claims:
+    - link: 1
+      host: help.northbank.example
+      is: true
+  sources: [cisa-phishing]
+  moral: A name in front of the bank's domain is still the bank.
+  review: draft
+  reviewed_by: ""

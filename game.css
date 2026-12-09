@@ -1,0 +1,65 @@
+/* SecurityFables: the question card, choices, and "Why". Colors come from
+   FablesCore's shared variables, so light and dark themes both work. */
+.sf-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 8px; color: var(--muted); font-size: 0.9rem; }
+.sf-badge { font-size: 1.1rem; }
+.sf-draft { padding: 1px 8px; border: 1px dashed var(--muted); border-radius: 999px; font-size: 0.8rem; }
+
+.sf-card { margin: 0 0 10px; padding: 12px 14px; border-left: 4px solid var(--accent); border-radius: 6px; background: var(--surface, var(--paper)); }
+.sf-lead { margin: 0 0 4px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.sf-prompt { margin: 0; line-height: 1.5; }
+.sf-assumption-check .sf-prompt { font-style: italic; }
+.sf-ask { margin: 0 0 4px; font-weight: 700; }
+
+.sf-choices { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; }
+.sf-choice {
+  display: flex; gap: 10px; align-items: flex-start; width: 100%; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink);
+  font: inherit; line-height: 1.45; text-align: left; cursor: pointer;
+}
+.sf-choice:hover:not(:disabled) { border-color: var(--accent); }
+.sf-choice:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sf-choice:disabled { cursor: default; }
+.sf-choice.tried { color: var(--muted); }
+.sf-choice.tried > span:last-child { text-decoration: line-through; }
+.sf-choice.is-answer { border: 2px solid var(--good); background: var(--good-soft); color: var(--ink); }
+.sf-letter { flex: none; min-width: 1.2em; font-weight: 700; color: var(--muted); }
+
+.sf-shows { margin: 10px 0; text-align: left; }
+.sf-shows h3 { margin: 0 0 6px; font-size: 1rem; }
+.sf-shows p { margin: 0 0 8px; line-height: 1.5; }
+.sf-note { font-size: 0.9rem; }
+.sf-sources { margin: 0; padding-left: 18px; font-size: 0.85rem; line-height: 1.45; }
+.sf-sources a { color: inherit; font-weight: 700; }
+.sf-checked { color: var(--muted); }
+
+/* Reading Papers: a table or figure the passage describes, with the same numbers in words. */
+.sf-table { margin: 10px 0 0; }
+.sf-table-scroll { overflow-x: auto; }
+.sf-table table { border-collapse: collapse; font-size: 0.92rem; }
+.sf-table caption { caption-side: top; text-align: left; font-weight: 700; padding: 0 0 4px; white-space: nowrap; }
+.sf-table th, .sf-table td { padding: 4px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.sf-table thead th { color: var(--muted); font-weight: 600; }
+.sf-table tbody th, .sf-table thead th:first-child { text-align: left; }
+.sf-table tbody th { font-weight: 600; }
+.sf-table-words { margin: 6px 0 0; color: var(--muted); font-size: 0.85rem; line-height: 1.45; }
+.sf-table-words span { font-weight: 700; }
+
+/* Illustrations of an email, a text message or a web page, drawn from the question. They are
+   plainly labeled pictures: a sign-in page has boxes, never inputs. */
+.sf-figure { margin: 10px 0 0; }
+.sf-scene { padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-size: 0.92rem; line-height: 1.45; }
+.sf-tag { margin: 0 0 6px; color: var(--muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.sf-head { margin: 0 0 2px; overflow-wrap: anywhere; }
+.sf-head span { color: var(--muted); }
+.sf-body { margin: 8px 0 0; }
+.sf-links { margin: 6px 0 0; }
+.sf-link { color: #2563eb; text-decoration: underline; }
+.sf-hrefs { display: grid; gap: 2px; margin: 8px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); color: var(--muted); font-size: 0.82rem; }
+.sf-hrefs code, .sf-bar code { color: var(--ink); overflow-wrap: anywhere; }
+.sf-bubble { margin: 6px 0 0; padding: 4px 10px 8px; border-radius: 14px; background: var(--good-soft, rgba(127,127,127,0.12)); }
+.sf-bar { margin: 0 0 8px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.85rem; }
+.sf-title { margin: 0; font-weight: 700; }
+.sf-fake { display: grid; gap: 6px; max-width: 240px; margin: 8px 0 0; }
+.sf-fake span { padding: 4px 8px; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: 0.82rem; }
+.sf-fake .sf-fake-button { text-align: center; color: var(--ink); font-weight: 600; }
+@media (prefers-color-scheme: dark) { .sf-link { color: #93c5fd; } }

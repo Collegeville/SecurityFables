@@ -1,0 +1,107 @@
+# developers: drafts for Mike's review (2026-12-08). OWASP Top 10:2025 basics, for defense only.
+
+- id: dv-001
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    A web app looks up a customer by joining the text a user typed directly into a database
+    command: "SELECT * FROM customers WHERE name = '" plus the input plus "'".
+  choices:
+    - text: "Typed input can change the command itself; keep data separate from the command with a parameterized query."
+      best: true
+    - text: "Nothing; the database only runs SELECT commands."
+    - text: "Only that the query should select fewer columns."
+    - text: "Only that the input should be converted to uppercase first."
+  research_shows: >
+    OWASP's Top 10:2025 lists injection (A05): untrusted input sent to an interpreter, such as a
+    database, that runs it as part of a command. Its main defense is to keep data separate from
+    commands, for example with parameterized queries, so input is only ever treated as a value.
+  sources: [owasp-top10-2025]
+  moral: Never let data write the command.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: dv-002
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    After signing in, a user sees their invoice at https://app.example/invoices/1043. Changing the
+    number to 1044 shows another customer's invoice.
+  choices:
+    - text: "The server never checks that the signed-in user may see that invoice; check permission on the server for every request."
+      best: true
+    - text: "Nothing; invoice numbers are hard to guess."
+    - text: "Only that invoice numbers should be longer."
+    - text: "Only that the address should use http instead of https."
+  research_shows: >
+    This is broken access control, first on OWASP's Top 10:2025 (A01): users acting outside their
+    intended permissions. OWASP's prevention advice is to deny by default and enforce access checks
+    in trusted server-side code, for every request, not to rely on numbers being hard to guess.
+  sources: [owasp-top10-2025]
+  moral: Check permission every time, on the server.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: dv-003
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    An app hides its Admin button from ordinary users, so they can't open the admin pages. The
+    admin pages themselves don't check who is asking.
+  choices:
+    - text: "Hiding a button isn't access control; anyone who finds the admin address can use it, so the server must check permission."
+      best: true
+    - text: "Nothing; users can't click a button they can't see."
+    - text: "Only that the button should be hidden with a different color."
+    - text: "Only that the admin pages need a longer address."
+  research_shows: >
+    OWASP's Top 10:2025 puts broken access control first (A01). Its advice is to enforce access in
+    trusted server-side code: what a page shows or hides is up to the user's own device, which the
+    user controls.
+  sources: [owasp-top10-2025]
+  moral: A hidden button is not a locked door.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: dv-004
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    An app stores each user's password in its database as a fast, unsalted hash, so the same
+    password always produces the same stored value.
+  choices:
+    - text: "Use a salted, adaptive password-hashing method, so stolen hashes are slow to crack and identical passwords look different."
+      best: true
+    - text: "Nothing; a hash can't be reversed."
+    - text: "Store the passwords in plain text so they can be recovered."
+    - text: "Encrypt the hashes with a second fast hash."
+  research_shows: >
+    OWASP's Top 10:2025 lists cryptographic failures (A04), including weak password storage. Its
+    prevention advice is salted, adaptive hashing built for passwords: the salt makes identical
+    passwords store differently, and the deliberately slow hash makes guessing from a stolen
+    database expensive.
+  sources: [owasp-top10-2025]
+  moral: Store passwords slow and salted.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: dv-005
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    A mobile app sends users' sign-in details to its server over a plain, unencrypted connection,
+    because the server is "only an internal API".
+  choices:
+    - text: "Data in transit needs encryption, such as current TLS, whether or not the server is meant to be internal."
+      best: true
+    - text: "Nothing; internal servers can't be reached by attackers."
+    - text: "Only that the password should be shortened before sending."
+    - text: "Only that the app should send the data twice."
+  research_shows: >
+    OWASP's Top 10:2025 counts unencrypted data in transit among cryptographic failures (A04), and
+    advises TLS 1.2 or later for data in transit. Anyone who can see the network traffic, on the
+    same Wi-Fi or along the route, can read an unencrypted connection.
+  sources: [owasp-top10-2025]
+  moral: Encrypt everything that travels.
+  review: reviewed
+  reviewed_by: MAH

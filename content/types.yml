@@ -1,0 +1,28 @@
+# The puzzle types. A new type is one entry here plus a file in questions/ (and a label for
+# Skills comes from `name`). Keep `id` fixed once questions use it. `lead` replaces the style's
+# lead for this type.
+- id: phishing
+  name: Phishing
+  badge: "🎣"
+  about: Spot the tell, and know what to do instead of clicking.
+- id: passwords
+  name: Passwords and Sign-in
+  badge: "🔑"
+  about: Length, password managers, multifactor sign-in and passkeys.
+- id: links
+  name: Links and Addresses
+  badge: "🔗"
+  about: Which site does this address really open?
+  lead: The link
+- id: updates
+  name: Updates and Devices
+  badge: "🔄"
+  about: Updates, and keeping devices safe.
+- id: real-risks
+  name: Real or Imagined
+  badge: "⚖️"
+  about: Real risks versus common worries.
+- id: developers
+  name: For Developers
+  badge: "🛠️"
+  about: The basics of the OWASP Top 10.

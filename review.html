@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <title>SecurityFables review</title>
+  <!-- For review on this Mac: every question, drafts first, with its illustration, best answer and
+       sources. Reads puzzles/preview.js. Never published. -->
+  <link rel="stylesheet" href="fables-core/fables.css">
+  <link rel="stylesheet" href="game.css">
+  <style>
+    body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; }
+    article { margin: 0 0 18px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--accent, #6b4423); border-radius: 8px; background: var(--surface, var(--paper)); }
+    article.draft { border-left-style: dashed; }
+    h2 { margin: 0 0 2px; font-size: 1rem; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin: 0 0 8px; }
+    .choices { padding-left: 1.4em; }
+    .choices li.best { color: var(--good); font-weight: 600; }
+    .choices li.best::after { content: "  ✓ best"; font-weight: 400; }
+    .moral { font-style: italic; }
+    .sources { font-size: 0.85rem; padding-left: 1.2em; }
+    .controls label { margin-right: 14px; }
+    .counts { color: var(--muted); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>SecurityFables: questions to review</h1>
+  <p>Every question, drafts first, with its illustration, the best answer marked, the explanation and its
+  sources. The build has already checked that every domain is an invented one, that no real brand
+  is named, and which site each link really opens. This page is for review
+  on this Mac only; it is never published. To change a question, edit its file in
+  <code>content/questions/</code> and ask Claude to rebuild.</p>
+  <p class="controls">
+    <label>Show <select id="which">
+      <option value="draft">drafts only</option>
+      <option value="all">every question</option>
+      <option value="reviewed">reviewed only</option>
+    </select></label>
+    <span class="counts" id="counts"></span>
+  </p>
+  <div id="list"></div>
+</main>
+<script src="puzzles/preview.js"></script>
+<script>
+  (function () {
+    'use strict';
+    const bank = window.SECURITYFABLES_PREVIEW;
+    const types = bank.types;
+    const all = [...bank.unlimited].sort((a, b) => (a.review === b.review ? a.qid.localeCompare(b.qid) : a.review === 'draft' ? -1 : 1));
+    const el = (tag, attrs = {}, ...kids) => {
+      const n = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      n.append(...kids.flat().filter((x) => x != null));
+      return n;
+    };
+    function card(p) {
+      const art = el('article', { class: p.review === 'draft' ? 'draft' : 'reviewed' },
+        el('h2', {}, `${p.qid} · ${types[p.type].badge} ${types[p.type].name}`),
+        el('p', { class: 'meta' }, `${p.review === 'draft' ? 'Draft' : 'Reviewed'} · ${bank.styles[p.style].name}${p.origin ? ` · from ${p.origin}` : ''}`),
+        el('p', {}, el('strong', {}, `${p.lead}: `), p.prompt));
+      if (p.scene) {
+        const fig = el('figure', { class: 'sf-figure' });
+        fig.innerHTML = p.scene.html; // drawn by tools/security.js from the question, every value escaped
+        art.append(fig);
+      }
+      if (p.table) {
+        art.append(el('table', { class: 'sf-table' }, el('caption', {}, p.table.caption),
+          el('tr', {}, p.table.columns.map((c) => el('th', {}, c))),
+          p.table.rows.map((r) => el('tr', {}, r.map((v) => el('td', {}, v))))));
+      }
+      art.append(
+        el('p', {}, el('strong', {}, p.ask)),
+        el('ol', { class: 'choices', type: 'A' }, p.choices.map((c, i) => el('li', { class: i === p.answer ? 'best' : '' }, c))),
+        el('p', {}, el('strong', {}, 'Why: '), p.researchShows),
+        p.note ? el('p', {}, p.note) : null,
+        el('p', { class: 'moral' }, `Moral: ${p.moral}`),
+        el('ul', { class: 'sources' }, p.sources.map((s) => el('li', {}, `${s.citation} `, el('a', { href: s.url, target: '_blank', rel: 'noopener' }, 'link')))));
+      return art;
+    }
+    function show() {
+      const which = document.getElementById('which').value;
+      const list = all.filter((p) => which === 'all' || p.review === which);
+      document.getElementById('list').replaceChildren(...list.map(card));
+      const drafts = all.filter((p) => p.review === 'draft').length;
+      document.getElementById('counts').textContent = `${all.length} questions: ${all.length - drafts} reviewed, ${drafts} draft. Showing ${list.length}.`;
+    }
+    document.getElementById('which').addEventListener('change', show);
+    show();
+  })();
+</script>
+</body>
+</html>

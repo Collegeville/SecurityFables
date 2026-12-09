@@ -1,0 +1,116 @@
+# Every source a question may cite. A question names sources by `id`.
+#
+#   kind:      statement, guideline, consensus, policy, study, textbook, or course
+#   checked:   the date the link and the claims were last checked
+#   verified:  yes (link works and the claims were read), partial, or no. A reviewed question
+#              cannot cite a source marked no.
+# Security guidance changes: recheck every source at least twice a year.
+
+- id: nist-800-63b-4
+  kind: guideline
+  citation: >
+    National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and
+    Authenticator Management, NIST SP 800-63B-4. July 2025.
+  url: https://pages.nist.gov/800-63-4/sp800-63b.html
+  checked: 2026-12-08
+  verified: yes
+  notes: >
+    Final 2025-07-31, superseding SP 800-63B (2020). Read in section 3.1.1: passwords used alone
+    must be at least 15 characters (at least 8 as part of multifactor); verifiers should allow at
+    least 64; shall not impose composition rules such as mixed character types; shall not require
+    periodic changes, but shall force a change on evidence of compromise; shall check new
+    passwords against a blocklist of common, expected or compromised values; no hints, no
+    security questions. "Passwords are not phishing-resistant." At AAL2, verifiers shall offer a
+    phishing-resistant option. Not used yet (seen only in a summary): the rules on paste and
+    password managers, and SMS codes as a restricted authenticator.
+
+- id: cisa-phishing
+  kind: guideline
+  citation: Cybersecurity and Infrastructure Security Agency. "Recognize and Report Phishing." Secure Our World.
+  url: https://www.cisa.gov/secure-our-world/recognize-and-report-phishing
+  checked: 2026-12-08
+  verified: partial
+  notes: >
+    Marked "archived content" on 2026-12-08. Signs: urgent or emotional language, requests for
+    personal or financial information, untrusted shortened links, incorrect addresses or links
+    (a lookalike domain). AI-written messages can have perfect grammar. Advice: recognize, resist,
+    delete; report; don't reply or unsubscribe; if it might be real, contact the company through
+    a site or number you find yourself.
+
+- id: cisa-mfa
+  kind: guideline
+  citation: Cybersecurity and Infrastructure Security Agency. "More than a Password" (multifactor authentication).
+  url: https://www.cisa.gov/MFA
+  checked: 2026-12-08
+  verified: partial
+  notes: >
+    Marked "archived content" on 2026-12-08. MFA uses two or more of something you know, have or
+    are. FIDO/WebAuthn is the widely available phishing-resistant form; number matching helps
+    against push bombardment; "any MFA is better than no MFA."
+
+- id: cisa-updates
+  kind: guideline
+  citation: Cybersecurity and Infrastructure Security Agency. "Update Software." Secure Our World.
+  url: https://www.cisa.gov/secure-our-world/update-software
+  checked: 2026-12-08
+  verified: partial
+  notes: >
+    Marked "archived content" on 2026-12-08. Updates patch security weak spots: install them as
+    soon as possible, don't choose "remind me later", and turn on automatic updates.
+
+- id: cisa-passwords
+  kind: guideline
+  citation: Cybersecurity and Infrastructure Security Agency. "Use Strong Passwords." Secure Our World.
+  url: https://www.cisa.gov/secure-our-world/use-strong-passwords
+  checked: 2026-12-08
+  verified: partial
+  notes: >
+    Marked "archived content" on 2026-12-08. Long (at least 16 characters), random or a passphrase
+    of four to seven words, unique for every account; a password manager is one of the easiest
+    ways to manage them; turn on MFA.
+
+- id: owasp-top10-2025
+  kind: consensus
+  citation: OWASP Foundation. OWASP Top 10:2025.
+  url: https://top10.owasp.org/2025/
+  checked: 2026-12-08
+  verified: yes
+  notes: >
+    A01 Broken Access Control (deny by default; enforce checks in trusted server-side code), A02
+    Security Misconfiguration, A03 Software Supply Chain Failures, A04 Cryptographic Failures
+    (TLS for data in transit; salted adaptive hashing for passwords), A05 Injection (keep data
+    separate from commands, such as parameterized queries), A06 Insecure Design, A07
+    Authentication Failures, A08 Software or Data Integrity Failures, A09 Security Logging and
+    Alerting Failures, A10 Mishandling of Exceptional Conditions.
+
+- id: fido-passkeys
+  kind: statement
+  citation: FIDO Alliance. "Passkeys."
+  url: https://fidoalliance.org/passkeys/
+  checked: 2026-12-08
+  verified: yes
+  notes: >
+    A passkey is a FIDO sign-in credential on a phone, computer or security key, approved with the
+    device's unlock (biometric, PIN or pattern), tied to the user's account on a site or app.
+    "Passkeys are phishing resistant and secure by design"; there are no shared secrets to steal.
+
+- id: ftc-public-wifi
+  kind: guideline
+  citation: Federal Trade Commission. "Are Public Wi-Fi Networks Safe? What You Need To Know." Consumer Advice, February 2023.
+  url: https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know
+  checked: 2026-12-08
+  verified: yes
+  notes: >
+    Using public Wi-Fi is usually safe, because most websites now encrypt the connection (a lock
+    or https). Scammers make fake sites and encrypt them too: data may be encrypted on the way to
+    a site, but not safe from scammers running it. Keep software updated; use MFA.
+
+- id: rfc-2606
+  kind: guideline
+  citation: Eastlake, D., and Panitz, A. "Reserved Top Level DNS Names." RFC 2606 (BCP 32), 1999; updated by RFC 6761, "Special-Use Domain Names," 2013.
+  url: https://www.rfc-editor.org/rfc/rfc2606
+  checked: 2026-12-08
+  verified: yes
+  notes: >
+    Reserves .test, .example, .invalid and .localhost, and example.com, example.net and
+    example.org, for testing and documentation. Every address in SecurityFables uses these.

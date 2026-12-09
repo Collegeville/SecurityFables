@@ -1,0 +1,18 @@
+{
+  "name": "securityfables",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SecurityFables: is it safe, or does it only look safe?",
+  "license": "MIT",
+  "author": "Michael A. Heroux",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "bank": "node tools/build-bank.js",
+    "site": "node tools/build-site.js",
+    "ready": "node tools/ready.js",
+    "icon": "node ../FablesCore/tools/make-icon.js icon.json"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

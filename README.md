@@ -32,7 +32,7 @@ Each question is an **assumption check**, a **scene**, or **spot the flaw**. Aft
 - **Links are checked.** A question's `link_claims` say which site a link really opens; the build parses each address and stops if a claim is wrong. That is how tricks like `https://northbank.example@login-help.example/` are verified.
 - **Pictures, not pages.** Emails, text messages and sign-in pages are small, labeled drawings. A sign-in page has gray boxes, never inputs, and links in pictures can't be clicked; their real destinations are printed underneath.
 
-The code is in `tools/security.js`. `tools/content.js` is shared with ResearchFables, ChartFables and EthicsFables: keep the copies the same.
+The code is in `tools/security.js`. `tools/content.js` is shared with ResearchFables, ChartFables, EthicsFables and CheckFables: keep the copies the same.
 
 ## Reviewing questions (GitHub Desktop)
 

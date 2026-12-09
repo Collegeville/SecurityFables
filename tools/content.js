@@ -1,8 +1,10 @@
 // Reads and checks a Fables game's written content: content/types.yml, styles.yml, sources.yml,
 // and every file in content/questions/. The build stops on any problem, listing them all.
 //
-// Shared by ResearchFables, ChartFables and EthicsFables: keep their copies the same. A game's own checks come in
-// through loadContent's `checkQuestion` option (ChartFables: its charts, in tools/chart.js).
+// Shared by ResearchFables, ChartFables, EthicsFables, SecurityFables and CheckFables: keep their
+// copies the same. A game's own checks come in through loadContent's `checkQuestion` option
+// (ChartFables: its charts, in tools/chart.js; SecurityFables: its scenes and links, in
+// tools/security.js; CheckFables: its exchanges and numbers, in tools/checks.js).
 //
 // Checks, for every question:
 //   - an id, used once; a type and style that exist

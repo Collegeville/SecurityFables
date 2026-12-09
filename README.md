@@ -6,9 +6,9 @@ Is it safe, or does it only look safe? A daily puzzle on everyday security: spot
 
 Most security trouble starts with an everyday moment: a message that looks urgent, a link that looks right, a password chosen in a hurry. AI makes convincing fakes cheap, so the habits that catch them matter more, not less. SecurityFables teaches recognition and defense only. It is for practice and fun, never for grading.
 
-## Status: in review, not yet live
+## Status: live
 
-SecurityFables was built on 2026-12-08 from the Professional Skills spec (`maherou/wayfinding`, `specs/professional-skills-spec.md`, §6): 29 draft questions, none reviewed yet. `LAUNCH_DAY` is not set, so nothing is published (see Launching, below).
+SecurityFables went live on 2026-12-09 with 29 questions Mike reviewed: nine days of daily puzzles, after which FablesCore replays the collection until new reviewed questions add days. Mike agreed to launch below the family standard (13 weeks and 100 Unlimited), so the weekly Family check will list SecurityFables until the bank grows.
 
 ## How it plays
 
@@ -48,7 +48,7 @@ The code is in `tools/security.js`. `tools/content.js` is shared with ResearchFa
 ## Launching
 
 1. **Enough reviewed questions.** The family standard is 13 weeks of daily puzzles and 100 Unlimited; a smaller start works if Mike agrees.
-2. **`LAUNCH_DAY`** in `tools/build-bank.js`: set it to the day the game goes live, then rebuild. Never change it after.
+2. **`LAUNCH_DAY`** in `tools/build-bank.js` is 2026-12-09, the day the game went live. Never change it.
 3. **One-time GitHub settings,** on the GitHub website: **Settings > Pages > Build and deployment > Source:** choose **GitHub Actions**; and **Settings > Actions > General > Workflow permissions:** tick **Allow GitHub Actions to create and approve pull requests**.
 4. Set `active: true` for SecurityFables in FablesCore's `registry.json`, and add it to the Collegeville site's Professional Skills shelf.
 

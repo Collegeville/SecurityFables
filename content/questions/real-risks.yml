@@ -76,3 +76,108 @@
   moral: A weak second lock beats no second lock.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 2: drafts for Mike's review (2026-12-11).
+
+- id: rr-005
+  type: real-risks
+  style: assumption-check
+  prompt: "If ransomware locks your files, paying the ransom is the reliable way to get them back."
+  choices:
+    - text: "No. Paying comes with no guarantee your files will be recovered; an offline backup is what reliably brings them back."
+      best: true
+    - text: "Yes. Criminals always unlock files once paid, or no one would pay."
+    - text: "Yes, as long as you pay quickly."
+    - text: "No. Once files are locked by ransomware, they can never be recovered."
+  research_shows: >
+    CISA's ransomware FAQ says victims who pay have no guarantee they will recover their files. Its
+    advice is to prepare beforehand: back up regularly, keep the backup on a separate device, and
+    store it offline, so recovery doesn't depend on the attacker at all.
+  sources: [cisa-ransomware-faq]
+  moral: A backup is a better plan than a ransom.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: rr-006
+  type: real-risks
+  style: assumption-check
+  prompt: "A credit freeze costs money and lowers your credit score, so it's only worth it after your identity has been stolen."
+  choices:
+    - text: "No. A freeze is free to place and lift, doesn't affect your credit score, and can be lifted for a while when you need credit."
+      best: true
+    - text: "Yes. Each credit bureau charges a yearly fee for it."
+    - text: "Yes. Lenders see a freeze as a sign of risk and lower your score."
+    - text: "No, but it's permanent, so you can never borrow again."
+  research_shows: >
+    The FTC says there's no cost to place or lift a credit freeze, that it doesn't affect your
+    credit score, and that you can lift it temporarily when you apply for credit, a job, an
+    apartment or insurance. You contact each of the three national credit bureaus. It's a cheap
+    defense to use before anything goes wrong.
+  sources: [ftc-credit-freeze]
+  moral: A credit freeze is free and harmless; use it early.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: rr-007
+  type: real-risks
+  style: assumption-check
+  prompt: "Phones can't really get malware; that's a computer problem."
+  choices:
+    - text: "No. Malware threatens phones and tablets as well as computers; keep the phone updated automatically and be careful what you install."
+      best: true
+    - text: "Yes. Phones are built so that nothing harmful can run on them."
+    - text: "Yes, unless you use the phone on public Wi-Fi."
+    - text: "No. Every phone is already infected, so there's nothing to do."
+  research_shows: >
+    The FTC calls malware one of the biggest threats to the security of computers, tablets,
+    phones and other devices. Its phone advice: set the phone to update automatically, update apps
+    too, lock it with a PIN or passcode, and back it up. Avoid installing software from ads or
+    unfamiliar sites.
+  sources: [ftc-malware, ftc-phone]
+  moral: A phone is a computer in your pocket.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: rr-008
+  type: real-risks
+  style: scene
+  prompt: >
+    Someone calls saying he's from Lakeside Computer Security. He says they've detected a virus on
+    your computer and he needs remote access to remove it before it spreads.
+  choices:
+    - text: "Hang up; real tech companies don't call to tell you your computer has a problem. If you're worried, run your own security software."
+      best: true
+    - text: "Let him in, but watch everything he does on the screen."
+    - text: "Ask for his employee number, then let him in."
+    - text: "Let him in, since he already knows your computer has a virus."
+  research_shows: >
+    The FTC says legitimate tech companies won't contact you by phone, email or text to tell you
+    there's a problem with your computer. Remote access lets a caller install anything and see
+    everything, and watching doesn't stop that. If you think there's a problem, update your
+    security software and run a scan, or ask someone you trust.
+  sources: [ftc-tech-support]
+  moral: Real tech support doesn't call you first.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: rr-009
+  type: real-risks
+  style: scene
+  prompt: >
+    An hour ago, a caller talked you into buying gift cards and reading him the numbers and PINs.
+    Now you realize it was a scam.
+  choices:
+    - text: "Contact the gift card company right away, tell them it was a scam and ask for your money back; keep the cards and receipts, and report it."
+      best: true
+    - text: "Do nothing; once a scammer has the numbers, the money is gone."
+    - text: "Throw the cards away so the scammer can't use them."
+    - text: "Call the scammer back and ask for a refund."
+  research_shows: >
+    The FTC's advice is to act fast: contact the company that issued the gift card, tell them the
+    card was used in a scam and ask whether they can refund your money, and keep the card and the
+    store receipt. Then report the scam to the FTC. Doing nothing is the one choice that surely
+    loses the money.
+  sources: [ftc-gift-cards]
+  moral: Act fast; the card company may still stop it.
+  review: reviewed
+  reviewed_by: MAH

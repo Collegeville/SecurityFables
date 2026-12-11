@@ -2073,7 +2073,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Never send money to someone you've only met online.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0018b",
@@ -2102,7 +2102,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Your number can be stolen without touching your phone.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0018c",
@@ -2139,7 +2139,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "The name in an ad isn't the seller; the address is.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0018d",
@@ -2168,10 +2168,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "An app gets only what its job needs.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0019",
@@ -2211,7 +2211,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "An old password is not a camera.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0019b",
@@ -2277,7 +2277,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A paycheck that comes with a refund request is the scam.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0019d",
@@ -2306,10 +2306,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Changing the password is the first step, not the last.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0020",
@@ -2349,7 +2349,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Long isn't fake; find the host.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0020b",
@@ -2383,7 +2383,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Reset before you resell.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0020c",
@@ -2412,10 +2412,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A quiz answer can be a password hint.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0021",
@@ -2452,7 +2452,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "New privileges, new session ID.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0021b",
@@ -2481,7 +2481,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Caller ID shows what the caller typed.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0021c",
@@ -2510,10 +2510,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A lost phone doesn't have to mean lost passkeys.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0022",
@@ -2558,7 +2558,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "One hyphen, a different owner.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0022b",
@@ -2590,7 +2590,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A robot check never asks you to run a command.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0022c",
@@ -2619,10 +2619,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Small isn't invisible.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0023",
@@ -2664,7 +2664,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Sign-out happens on the server.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0023b",
@@ -2701,7 +2701,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A friend's real address can carry a stranger's message.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0023c",
@@ -2733,10 +2733,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Don't cap the length; it's what makes passwords strong.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0024",
@@ -2778,7 +2778,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "An ad can buy the top spot; your card already has the number.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0024b",
@@ -2807,7 +2807,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Allow the camera for the call, not for the news.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0024c",
@@ -2841,10 +2841,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "With a stranger's store, a credit card is your safety net.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0025",
@@ -2881,7 +2881,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Log the event, not the secret.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0025b",
@@ -2913,7 +2913,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A prize that costs money isn't a prize.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0025c",
@@ -2952,10 +2952,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Random words beat famous ones.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0026",
@@ -2995,7 +2995,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Your email password goes only to your email.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0026b",
@@ -3029,7 +3029,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Move the codes before you wipe the phone.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0026c",
@@ -3058,10 +3058,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A guaranteed return is a guaranteed warning.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   },
   {
    "id": "sf-d-0027",
@@ -3098,7 +3098,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "The browser helps the user; the server protects the app.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0027b",
@@ -3127,7 +3127,7 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "A reset token should be unguessable and short-lived.",
-     "review": "draft"
+     "review": "reviewed"
     },
     {
      "id": "sf-d-0027c",
@@ -3161,10 +3161,10 @@ window.SECURITYFABLES_PREVIEW = {
       }
      ],
      "moral": "Give each account only what its job needs.",
-     "review": "draft"
+     "review": "reviewed"
     }
    ],
-   "puzzleVersion": 1
+   "puzzleVersion": 2
   }
  ],
  "unlimited": [
@@ -5328,8 +5328,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "New privileges, new session ID.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-dv-012",
@@ -5367,8 +5367,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Sign-out happens on the server.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-dv-013",
@@ -5401,8 +5401,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Log the event, not the secret.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-dv-014",
@@ -5435,8 +5435,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "The browser helps the user; the server protects the app.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-dv-015",
@@ -5469,8 +5469,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A reset token should be unguessable and short-lived.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-dv-016",
@@ -5508,8 +5508,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Give each account only what its job needs.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ln-011",
@@ -5550,8 +5550,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "The name in an ad isn't the seller; the address is.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ln-012",
@@ -5587,8 +5587,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Long isn't fake; find the host.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ln-013",
@@ -5629,8 +5629,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "One hyphen, a different owner.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ln-014",
@@ -5668,8 +5668,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "An ad can buy the top spot; your card already has the number.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ln-015",
@@ -5705,8 +5705,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Your email password goes only to your email.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ph-011",
@@ -5744,8 +5744,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Never send money to someone you've only met online.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ph-012",
@@ -5781,8 +5781,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A paycheck that comes with a refund request is the scam.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ph-013",
@@ -5815,8 +5815,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Caller ID shows what the caller typed.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ph-014",
@@ -5857,8 +5857,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A friend's real address can carry a stranger's message.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-ph-015",
@@ -5894,8 +5894,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A prize that costs money isn't a prize.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-pw-012",
@@ -5928,8 +5928,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Your number can be stolen without touching your phone.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-pw-013",
@@ -5962,8 +5962,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Changing the password is the first step, not the last.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-pw-014",
@@ -5996,8 +5996,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A lost phone doesn't have to mean lost passkeys.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-pw-015",
@@ -6033,8 +6033,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Don't cap the length; it's what makes passwords strong.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-pw-016",
@@ -6077,8 +6077,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Random words beat famous ones.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-rr-010",
@@ -6114,8 +6114,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "An old password is not a camera.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-rr-011",
@@ -6148,8 +6148,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A quiz answer can be a password hint.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-rr-012",
@@ -6182,8 +6182,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Small isn't invisible.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-rr-013",
@@ -6221,8 +6221,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "With a stranger's store, a credit card is your safety net.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-rr-014",
@@ -6255,8 +6255,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A guaranteed return is a guaranteed warning.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-up-010",
@@ -6289,8 +6289,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "An app gets only what its job needs.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-up-011",
@@ -6328,8 +6328,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Reset before you resell.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-up-012",
@@ -6365,8 +6365,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "A robot check never asks you to run a command.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-up-013",
@@ -6399,8 +6399,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Allow the camera for the call, not for the news.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   },
   {
    "id": "sf-u-up-014",
@@ -6438,8 +6438,8 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Move the codes before you wipe the phone.",
-   "review": "draft",
-   "puzzleVersion": 1
+   "review": "reviewed",
+   "puzzleVersion": 2
   }
  ]
 };

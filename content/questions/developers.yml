@@ -238,7 +238,8 @@
     session. It also warns that IDs in addresses can leak.
   sources: [owasp-session]
   moral: New privileges, new session ID.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-012
   type: developers
@@ -260,7 +261,8 @@
     under A01, Broken Access Control.
   sources: [owasp-session, owasp-top10-2025-a01]
   moral: Sign-out happens on the server.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-013
   type: developers
@@ -281,7 +283,8 @@
     restricting who can read logs. A failed password is often a typo of the real one.
   sources: [owasp-logging]
   moral: Log the event, not the secret.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-014
   type: developers
@@ -301,7 +304,8 @@
     doesn't replace parameterized queries or output encoding.
   sources: [owasp-input-validation]
   moral: The browser helps the user; the server protects the app.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-015
   type: developers
@@ -324,7 +328,8 @@
     next one.
   sources: [owasp-forgot-password]
   moral: A reset token should be unguessable and short-lived.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-016
   type: developers
@@ -346,4 +351,5 @@
     10:2025 lists violating least privilege under A01, Broken Access Control.
   sources: [owasp-sql-injection, owasp-top10-2025-a01]
   moral: Give each account only what its job needs.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

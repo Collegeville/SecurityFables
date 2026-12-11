@@ -358,7 +358,8 @@
       is: false
   sources: [ftc-social-media-ads, ftc-online-shopping]
   moral: The name in an ad isn't the seller; the address is.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-012
   type: links
@@ -392,7 +393,8 @@
       is: true
   sources: [rfc-3986]
   moral: Long isn't fake; find the host.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-013
   type: links
@@ -426,7 +428,8 @@
       is: false
   sources: [cisa-phishing, ftc-phishing]
   moral: One hyphen, a different owner.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-014
   type: links
@@ -448,7 +451,8 @@
     you know is real, such as the number on your card.
   sources: [ftc-imposter-ads, ftc-phishing]
   moral: An ad can buy the top spot; your card already has the number.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-015
   type: links
@@ -479,4 +483,5 @@
       is: true
   sources: [ftc-invite-scam]
   moral: Your email password goes only to your email.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

@@ -228,7 +228,8 @@
     function.
   sources: [ftc-apps-data]
   moral: An app gets only what its job needs.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-011
   type: updates
@@ -249,7 +250,8 @@
     other personal information. A factory reset is the step that erases the phone as a whole.
   sources: [ftc-upgrade-phone, ftc-old-phone]
   moral: Reset before you resell.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-012
   type: updates
@@ -280,7 +282,8 @@
       is: true
   sources: [ftc-captcha-scam]
   moral: A robot check never asks you to run a command.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-013
   type: updates
@@ -301,7 +304,8 @@
     microphone makes sense.
   sources: [cisa-browser-tips]
   moral: Allow the camera for the call, not for the news.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-014
   type: updates
@@ -324,4 +328,5 @@
     need to get into your own accounts.
   sources: [ftc-upgrade-phone, ftc-old-phone]
   moral: Move the codes before you wipe the phone.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

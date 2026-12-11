@@ -288,7 +288,8 @@
     suggests searching for the profile picture to see whether it appears under other names.
   sources: [ftc-romance, ftc-crypto]
   moral: Never send money to someone you've only met online.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-012
   type: phishing
@@ -314,7 +315,8 @@
     accepting, search the company's name with words like "scam" or "complaint".
   sources: [ftc-job-scams]
   moral: A paycheck that comes with a refund request is the scam.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-013
   type: phishing
@@ -334,7 +336,8 @@
     find, so knowing it proves nothing.
   sources: [ftc-government-impersonation]
   moral: Caller ID shows what the caller typed.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-014
   type: phishing
@@ -361,7 +364,8 @@
     Jordan through a number or channel you already know.
   sources: [ftc-hacked-account, ftc-invite-scam]
   moral: A friend's real address can carry a stranger's message.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-015
   type: phishing
@@ -393,4 +397,5 @@
       is: true
   sources: [ftc-prize-scams]
   moral: A prize that costs money isn't a prize.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

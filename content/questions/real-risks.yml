@@ -208,7 +208,8 @@
     password and consider updating others too.
   sources: [ftc-blackmail-email]
   moral: An old password is not a camera.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-011
   type: real-risks
@@ -227,7 +228,8 @@
     long, and kept in a password manager.
   sources: [ftc-online-quiz]
   moral: A quiz answer can be a password hint.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-012
   type: real-risks
@@ -246,7 +248,8 @@
     for their jobs.
   sources: [ftc-small-business]
   moral: Small isn't invisible.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-013
   type: real-risks
@@ -266,7 +269,8 @@
     "complaint".
   sources: [ftc-online-shopping, ftc-social-media-ads]
   moral: With a stranger's store, a credit card is your safety net.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-014
   type: real-risks
@@ -285,4 +289,5 @@
     details about how the money is made.
   sources: [ftc-crypto]
   moral: A guaranteed return is a guaranteed warning.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

@@ -399,3 +399,140 @@
   moral: A prize that costs money isn't a prize.
   review: reviewed
   reviewed_by: MAH
+
+- id: ph-016
+  type: phishing
+  style: scene
+  prompt: >
+    A storm has just flooded towns along the coast, and you'd like to help. This text arrives from
+    a number you don't know.
+  scene:
+    kind: text
+    from: "555-0142"
+    body: "Storm victims need you NOW. Families have lost everything. Donate in the next hour: buy gift cards or send crypto, then text the codes to this number. Every minute counts."
+  choices:
+    - text: "Don't give through the text: it rushes you and wants gift cards or crypto. Choose a charity you've looked into and give through its own website."
+      best: true
+    - text: "Give a small amount by gift card; even if some is lost, most of it will help."
+    - text: "Reply to ask for the charity's name and registration details first."
+    - text: "Give, since a real disaster really did just happen."
+  research_shows: >
+    The FTC says scammers try to rush you into donating, so you don't have time to research their
+    claims, and that a charity asking you to pay by cryptocurrency, wire, payment app or gift card
+    is likely a scam. For an unexpected text asking you to donate, its advice is not to use the
+    information in the text, but to contact the charity or go to its website yourself. Before you
+    give, search the charity's name with words like "complaint" or "scam".
+  sources: [ftc-charity]
+  moral: A real charity can wait while you check; a scammer can't.
+  review: draft
+
+- id: ph-017
+  type: phishing
+  style: scene
+  prompt: >
+    Your phone shows a call from North Bank, where you have your savings. The caller says he's on
+    the bank's fraud team: criminals are about to drain your account, and to protect your money you
+    must move it right now into a new secure account he'll set up for you. He asks you to stay on
+    the line while you open your banking app.
+  choices:
+    - text: "Don't move anything; anyone who tells you to move your money to protect it is a scammer. End the call and phone the bank at the number on your statement."
+      best: true
+    - text: "Move it, since caller ID shows the bank's name."
+    - text: "Move only half of it, to be on the safe side."
+    - text: "Ask him to read out your account number first, to prove he's really from the bank."
+  research_shows: >
+    The FTC is blunt: don't move or transfer your money to protect it. Your money is fine where it
+    is, and anyone who tells you otherwise is a scammer, however urgent they sound. Its advice is
+    to stop and call your real bank using the number on your statement, not a number the caller
+    gives you, and to tell the bank right away if you already moved money or shared a code. Caller
+    ID is easy to fake, so the bank's name on the screen proves nothing.
+  sources: [ftc-bank-fraud-call, ftc-robocalls]
+  moral: Money is never safer because a caller told you to move it.
+  review: draft
+
+- id: ph-018
+  type: phishing
+  style: spot-the-flaw
+  prompt: >
+    You listed a used bike for 300 on a local marketplace. A buyer you've never met sends this
+    message.
+  scene:
+    kind: text
+    from: "Buyer: Chris (marketplace message)"
+    body: "I'll take it! I'm traveling, so I'm mailing you a check for 800. Please deposit it and send me back the extra 500 by payment app. My cousin will pick up the bike."
+  choices:
+    - text: "A check for more than the price, with the extra sent back: it's a fake-check scam. Turn it down, and sell for the exact price, in cash, in person."
+      best: true
+    - text: "Nothing, as long as you wait until your bank shows the money in your account before sending anything back."
+    - text: "Only that the buyer is traveling."
+    - text: "Only that 500 is a lot; ask for a smaller overpayment."
+  research_shows: >
+    The FTC describes this exact pattern: a buyer "accidentally" sends a check for too much and asks
+    you to send back the difference. By law, banks have to make deposited money available quickly,
+    but seeing the funds in your account doesn't mean the check is good. It can take weeks for the
+    bank to find out it's fake, and then you have to pay the money back. The FTC's advice: never
+    deposit a check for more than the selling price, and with local buyers, meet in person and
+    take cash.
+  sources: [ftc-fake-checks, ftc-selling-online]
+  moral: A stranger who overpays is paying with a fake check.
+  review: draft
+
+- id: ph-019
+  type: phishing
+  style: spot-the-flaw
+  prompt: >
+    You posted a lost-dog notice with your phone number. This text arrives, and a moment later a
+    second text gives you a six-digit verification code and says not to share it.
+  scene:
+    kind: text
+    from: "555-0167"
+    body: "I think I found your dog! Before we meet, I need to be sure you're the real owner. I just had a code sent to your phone. Please text it back to me."
+  choices:
+    - text: "The request for the code: never share a verification code with someone who contacted you. They can use it to set up a phone number or account tied to yours."
+      best: true
+    - text: "Nothing; sending the code just proves you're the owner."
+    - text: "Only that they texted instead of calling."
+    - text: "Nothing, as long as they send a photo of the dog first."
+  research_shows: >
+    The FTC describes scammers who contact people selling things online or who posted about a lost
+    pet. They say they want to verify you're a real person, or the pet's true owner, and ask for a
+    verification code they had sent to your phone. With it they try to set up a phone number linked
+    to yours, which they can use to hide who they are, and they may gather more to get into your
+    accounts. The rule: don't share a verification code with someone if you didn't contact them
+    first. That's a scam, every time.
+  sources: [ftc-verification-code-scam, ftc-selling-online, ftc-2fa]
+  moral: A code sent to you is for you alone.
+  review: draft
+
+- id: ph-020
+  type: phishing
+  style: scene
+  prompt: >
+    Last month you lost 3,000 to a fake investment website. Today this email arrives.
+  scene:
+    kind: email
+    from: "Funds Recovery Unit <claims@asset-recovery-unit.example>"
+    subject: "We can get your 3,000 back"
+    body: "Our agents have traced your lost funds. Pay a 400 processing fee today and we will return your money within 10 days. We work closely with government agencies."
+    links:
+      - text: "Pay the processing fee"
+        href: "https://asset-recovery-unit.example/fee"
+  choices:
+    - text: "Don't pay; anyone who wants a fee up front to recover money you lost to a scam is another scammer. Report the loss to the FTC instead."
+      best: true
+    - text: "Pay, since they know exactly how much you lost."
+    - text: "Pay half now and the rest when your money comes back."
+    - text: "Pay, because they say they work with government agencies."
+  research_shows: >
+    The FTC warns about people who say they can recover money you lost in a scam, for a fee.
+    Government agencies and legitimate organizations will never ask for money to help you get a
+    refund, so never pay up front for a refund or for help getting one; anyone who asks is a
+    scammer. If you've paid a scammer, act quickly: report it to the FTC and to your state attorney
+    general.
+  link_claims:
+    - link: 1
+      host: asset-recovery-unit.example
+      is: true
+  sources: [ftc-recovery]
+  moral: Help that costs a fee up front is the second scam.
+  review: draft

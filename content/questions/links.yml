@@ -485,3 +485,183 @@
   moral: Your email password goes only to your email.
   review: reviewed
   reviewed_by: MAH
+
+- id: ln-016
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    Your email comes from Lakeview Mail, whose site is lakeviewmail.example. This email arrives
+    with a QR code. When you point your phone's camera at it, the phone shows the address the code
+    would open.
+  scene:
+    kind: email
+    from: "Lakeview Mail Security <security@lakeview-mail-check.example>"
+    subject: "Action required: re-verify your sign-in today"
+    body: "Your two-step sign-in expires today. Scan the QR code with your phone to re-verify, or your mailbox will be locked."
+    links:
+      - text: "QR code (the address your camera shows)"
+        href: "https://lakeview-mail-check.example/verify"
+  ask: What gives it away?
+  choices:
+    - text: "An unexpected code that pushes you to act today, opening lakeview-mail-check.example instead of lakeviewmail.example."
+      best: true
+    - text: "Nothing; a QR code is safer than a link because it can't be faked."
+    - text: "Only that it came by email instead of by text."
+    - text: "Nothing, since it's about keeping your account secure."
+  research_shows: >
+    The FTC warns that scammers send QR codes by email and text, not just on parking meters. Its
+    advice: don't scan an unexpected QR code, especially one that urges you to act now; look at the
+    address it shows before opening it; and contact the company through a website you know is
+    real. This code opens lakeview-mail-check.example, a different site from lakeviewmail.example.
+  link_claims:
+    - link: 1
+      host: lakeview-mail-check.example
+      is: true
+    - link: 1
+      host: lakeviewmail.example
+      is: false
+  sources: [ftc-qr-codes]
+  moral: A QR code is a link you can't read until you look.
+  review: draft
+
+- id: ln-017
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    North Bank's website is northbank.example. You asked for a copy of your statement, and this
+    email arrives. Its link is written partly in capital letters.
+  scene:
+    kind: email
+    from: "North Bank <statements@northbank.example>"
+    subject: "The statement you asked for"
+    body: "The statement you asked for is ready. Sign in to view it."
+    links:
+      - text: "View statement"
+        href: "https://NorthBank.EXAMPLE/statements"
+  ask: Which site does the link open?
+  choices:
+    - text: "northbank.example: capital letters don't change a site's name, so this is the bank's own address."
+      best: true
+    - text: "A different site from northbank.example, because the capitals don't match."
+    - text: "No site at all; capital letters make the link broken."
+    - text: "There's no way to tell without opening it."
+  research_shows: >
+    Here the odd-looking link is the genuine one. The internet standard for web addresses says the
+    site part (the host) is case-insensitive, so NorthBank.EXAMPLE and northbank.example name the
+    same site. Lowercase is the usual way to write it, but capitals don't change where a link goes.
+    Spelling does: a swapped letter, a hyphen or an extra word makes a different site.
+  link_claims:
+    - link: 1
+      host: northbank.example
+      is: true
+  sources: [rfc-3986]
+  moral: Capitals don't change the site; spelling does.
+  review: draft
+
+- id: ln-018
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    North Bank's website is northbank.example. A text says you've earned a reward, with the link
+    below.
+  scene:
+    kind: text
+    from: "555-0119"
+    body: "North Bank Rewards: you've earned a 100 bonus! Claim it here before Friday:"
+    links:
+      - text: "Claim reward"
+        href: "https://northbank.example/out?to=https://bonus-claim.example/signin"
+  ask: What should you notice about this link?
+  choices:
+    - text: "It opens northbank.example, but asks that site to send you on to bonus-claim.example; if the bank's site forwards you, you end up somewhere else."
+      best: true
+    - text: "It's safe: the site right after https:// is northbank.example, and that's all that counts."
+    - text: "It opens bonus-claim.example directly, without touching the bank's site."
+    - text: "It's safe, because a bank's site never forwards anyone anywhere."
+  research_shows: >
+    The site this link opens really is northbank.example; everything after the first single slash
+    is a path and query on that site. But OWASP warns about sites that forward visitors to an
+    address given in the link (unvalidated redirects): attackers use them to build links that start
+    with a trusted site's name and end somewhere else, which makes phishing look legitimate. A
+    reward you didn't expect, sent by text, is reason enough to go to the bank's site yourself.
+  link_claims:
+    - link: 1
+      host: northbank.example
+      is: true
+    - link: 1
+      host: bonus-claim.example
+      is: false
+  sources: [owasp-redirects, rfc-3986, cisa-phishing]
+  moral: A trusted name at the front doesn't promise where you'll end up.
+  review: draft
+
+- id: ln-019
+  type: links
+  style: scene
+  prompt: >
+    Harbor Relief, a charity you've given to before, has its site at harborrelief.example. After a
+    storm, a friend shares this message. You'd like to help.
+  scene:
+    kind: text
+    from: "Your friend Robin"
+    body: "Please give to Harbor Relief's storm fund! Every bit helps families who lost their homes."
+    links:
+      - text: "Donate"
+        href: "https://givetogether.example/campaigns/harbor-relief-storm-fund"
+  choices:
+    - text: "The link goes to a crowdfunding page on givetogether.example, not harborrelief.example, so the money goes to whoever set it up. To be sure it reaches Harbor Relief, give on harborrelief.example."
+      best: true
+    - text: "Give through the link; Robin shared it, so it must be Harbor Relief's."
+    - text: "Give through the link, because the page uses Harbor Relief's name."
+    - text: "Don't give to anyone; every fund set up after a storm is a scam."
+  research_shows: >
+    The FTC says to check where a donation link really goes. If it leads to a crowdfunding
+    campaign, any money you give goes directly to the campaign's organizer, who may or may not be
+    the charity it names. Don't trust a request just because a friend shared it; ask whether they
+    know who is behind it. Giving through the charity's own website is how you know who gets the
+    money.
+  link_claims:
+    - link: 1
+      host: givetogether.example
+      is: true
+    - link: 1
+      host: harborrelief.example
+      is: false
+  sources: [ftc-charity]
+  moral: Check whose page the Donate button opens.
+  review: draft
+
+- id: ln-020
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    North Bank's website is northbank.example. This text arrives.
+  scene:
+    kind: text
+    from: "555-0158"
+    body: "North Bank: a hold has been placed on your account. Review it today to avoid closure:"
+    links:
+      - text: "Review hold"
+        href: "https://northbank.test/review"
+  ask: Does this link open the bank's site?
+  choices:
+    - text: "No: northbank.test has the same first word but a different ending, so it's a different site, one anyone could have set up."
+      best: true
+    - text: "Yes: the name northbank is right there."
+    - text: "Yes, because it uses https."
+    - text: "Only if the text came from a number saved in your phone as North Bank."
+  research_shows: >
+    CISA lists addresses that are slightly off as a sign of phishing, along with urgent threats like
+    this one. A site's name includes its ending: northbank.test and northbank.example are two
+    separate names, and the bank controls only its own. Don't use the link; go to the bank's site
+    yourself, or call the number on your card.
+  link_claims:
+    - link: 1
+      host: northbank.test
+      is: true
+    - link: 1
+      host: northbank.example
+      is: false
+  sources: [cisa-phishing, ftc-phishing]
+  moral: The ending is part of the name.
+  review: draft

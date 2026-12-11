@@ -291,3 +291,104 @@
   moral: A guaranteed return is a guaranteed warning.
   review: reviewed
   reviewed_by: MAH
+
+- id: rr-015
+  type: real-risks
+  style: scene
+  prompt: >
+    A package arrives with your name and address on it: a cheap phone stand you never ordered.
+  choices:
+    - text: "Keep it; you don't have to pay for it or send it back. Since someone may have your details, change your online shopping passwords and check your credit reports."
+      best: true
+    - text: "Send it back at your own cost, or you could be billed for it."
+    - text: "Pay for it if a bill turns up later, since you did receive it."
+    - text: "Throw it away and forget it; it doesn't mean anything."
+  research_shows: >
+    Here the cautious-sounding steps aren't needed. The FTC says the law doesn't require you to
+    return things you didn't order, and you don't have to pay for them either. The package may be a
+    "brushing" scam, where someone uses your name to post fake reviews, and it can be a sign that
+    someone has, or is trying to get, your personal information. So change the passwords on your
+    online shopping accounts and check your credit reports, which you can do free every week. Be
+    careful using the item, and don't scan any QR code that comes with it.
+  sources: [ftc-brushing]
+  moral: An unordered package is yours to keep, and a reason to check your accounts.
+  review: draft
+
+- id: rr-016
+  type: real-risks
+  style: assumption-check
+  prompt: "When a robocall says \"press 1 to be removed from our list,\" pressing 1 is the quickest way to stop the calls."
+  choices:
+    - text: "No. Hang up without pressing anything; pressing numbers will probably only lead to more robocalls."
+      best: true
+    - text: "Yes. Callers have to take you off their list once you ask."
+    - text: "Yes, as long as caller ID shows a local number."
+    - text: "No. Press the number to talk to a real person instead, and ask them to stop."
+  research_shows: >
+    The FTC's advice is to hang up. Pressing a number to be taken off a list or to reach a person
+    will probably only lead to more robocalls. A robocall trying to sell you something is illegal
+    unless the company has your written permission, caller ID is easy to fake, and call blocking
+    from your phone company or an app can cut down unwanted calls.
+  sources: [ftc-robocalls]
+  moral: The only safe button on a robocall is hang up.
+  review: draft
+
+- id: rr-017
+  type: real-risks
+  style: assumption-check
+  prompt: "If a stranger texts \"hi, how are you?\", it's polite and harmless to reply that they have the wrong number."
+  choices:
+    - text: "No. Don't reply to texts from unknown numbers: even a short answer confirms your number works, and these chats often lead to a fake investment pitch."
+      best: true
+    - text: "Yes. It's only polite, and they'll stop texting."
+    - text: "Yes, as long as you don't give your name."
+    - text: "No. Call the number back instead, to sort it out."
+  research_shows: >
+    The FTC says these texts look harmless, but the sender apologizes and keeps the conversation
+    going to befriend you, then pitches cryptocurrency investing; it's all a scam. Its advice:
+    don't reply to text messages from unknown numbers. Even if you stop after one reply, you've
+    confirmed they reached a working number. Use your phone's option to report it as junk, and
+    delete it.
+  sources: [ftc-hi-texts]
+  moral: A friendly text from a stranger needs no answer.
+  review: draft
+
+- id: rr-018
+  type: real-risks
+  style: scene
+  prompt: >
+    A caller from the Coastal Children's Fund thanks you for pledging 100 last year and asks you to
+    pay it now, by card, over the phone. You don't remember pledging anything.
+  choices:
+    - text: "Don't pay on this call; scammers often claim you pledged or gave before. Look the charity up yourself, and if you want to give, give directly."
+      best: true
+    - text: "Pay, since anyone can forget a pledge, and it's for children."
+    - text: "Pay half, to be fair to both sides."
+    - text: "Give your card number, but ask them not to charge it until you check."
+  research_shows: >
+    The FTC warns that a caller or mailer may lie and say you already pledged to donate, or that you
+    gave to them last year, and that scammers rush you so you don't have time to research. Before
+    you give, search the charity's name with words like "complaint" or "scam", and check that it's
+    registered with your state's charity regulator.
+  sources: [ftc-charity]
+  moral: A pledge you don't remember is one you probably never made.
+  review: draft
+
+- id: rr-019
+  type: real-risks
+  style: assumption-check
+  prompt: "To watch for signs of identity theft, you have to pay for a credit monitoring service."
+  choices:
+    - text: "No. You can check your credit report from each of the three nationwide credit bureaus for free, every week, through the one website authorized to provide them."
+      best: true
+    - text: "Yes. Free credit reports are available only once every few years."
+    - text: "No, but you can see your credit report only after your identity has been stolen."
+    - text: "Yes. Only banks are allowed to see your credit report."
+  research_shows: >
+    The FTC says the three nationwide credit bureaus have permanently extended a program that lets
+    you check your credit report from each of them once a week for free, and that only one website
+    is authorized to fill orders for the free reports. Mistakes on your credit report might be a
+    sign of identity theft, so look for accounts or details you don't recognize.
+  sources: [ftc-credit-reports]
+  moral: Your credit reports are free to check, every week.
+  review: draft

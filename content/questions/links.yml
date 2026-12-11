@@ -323,3 +323,160 @@
   moral: Find the host first; the rest is decoration.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 3: drafts for Mike's review (2026-12-11).
+
+- id: ln-011
+  type: links
+  style: scene
+  prompt: >
+    Northfield Outfitters sells jackets at northfieldoutfitters.example. You tap a social media ad
+    for their jackets at 85 percent off, and this page opens.
+  scene:
+    kind: page
+    url: "https://northfield-outlet-deals.example/jackets"
+    title: "Northfield Outfitters Winter Clearance: 85% off"
+    body: "Every jacket 85% off, today only. Checkout accepts payment apps and gift cards."
+  choices:
+    - text: "Don't buy; the site isn't northfieldoutfitters.example, and the seller may not be the brand at all. Search the seller's name with scam or complaint first, and pay only by credit card."
+      best: true
+    - text: "Buy now; the page uses the brand's name and the ad was on a big platform."
+    - text: "Buy, but pay with a gift card so the store never sees your card number."
+    - text: "Buy, since the page uses https."
+  research_shows: >
+    The FTC warns that scammers impersonate real companies in social media ads with steep
+    discounts, leading to fake sites that send a knockoff or nothing. Don't assume the seller is
+    the brand named in the ad: check who is selling and search its name with scam, complaint or
+    review. Pay by credit card, which best protects you; only scammers demand gift cards, wires,
+    payment apps or cryptocurrency. This page is at northfield-outlet-deals.example.
+  link_claims:
+    - link: page
+      host: northfield-outlet-deals.example
+      is: true
+    - link: page
+      host: northfieldoutfitters.example
+      is: false
+  sources: [ftc-social-media-ads, ftc-online-shopping]
+  moral: The name in an ad isn't the seller; the address is.
+  review: draft
+
+- id: ln-012
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    North Bank's website is northbank.example. This email's link is long and full of codes.
+  scene:
+    kind: email
+    from: "North Bank <offers@northbank.example>"
+    subject: "Your December rewards"
+    body: "See this month's rewards offers."
+    links:
+      - text: "See offers"
+        href: "https://northbank.example/rewards/december?src=email&campaign=holiday-2026&ref=88213"
+  ask: Which site does the link really open?
+  choices:
+    - text: "northbank.example; everything after the first single slash is a path and query on the bank's own site, however long."
+      best: true
+    - text: "A tracking company's site, because of the codes after the question mark."
+    - text: "No site; an address that long can't be real."
+    - text: "It can't be told from the address."
+  research_shows: >
+    Here the host is northbank.example. The standard for web addresses (RFC 3986) puts the host
+    between // and the next slash, question mark or #; the path and the query after ? come after
+    it and don't change which site opens. Long, messy links are common in real marketing email.
+    Being the real site is still no reason to sign in from an email: going to the site yourself
+    is always fine.
+  link_claims:
+    - link: 1
+      host: northbank.example
+      is: true
+  sources: [rfc-3986]
+  moral: Long isn't fake; find the host.
+  review: draft
+
+- id: ln-013
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    North Bank's website is northbank.example. You typed the address from memory, and this sign-in
+    page opened. It looks just like the bank's.
+  scene:
+    kind: page
+    url: "https://north-bank.example/signin"
+    title: "North Bank: sign in"
+    body: "Welcome back. Sign in to your accounts."
+  ask: Should you sign in here?
+  choices:
+    - text: "No: north-bank.example, with a hyphen, is a different name from northbank.example. Close it and go to the bank's site a way you know is right, such as a bookmark."
+      best: true
+    - text: "Yes: it has the bank's name and looks the same."
+    - text: "Yes: a hyphen is just punctuation, and browsers ignore it."
+    - text: "Yes, as long as it uses https."
+  research_shows: >
+    A hyphen makes a different domain name: north-bank.example and northbank.example are two
+    separate names, and whoever registered the hyphenated one controls it. CISA lists addresses
+    that are slightly off, lookalike names, as a sign of phishing, and the FTC's advice is to reach
+    a company through a website you know is real. A copied design costs a scammer nothing.
+  link_claims:
+    - link: page
+      host: north-bank.example
+      is: true
+    - link: page
+      host: northbank.example
+      is: false
+  sources: [cisa-phishing, ftc-phishing]
+  moral: One hyphen, a different owner.
+  review: draft
+
+- id: ln-014
+  type: links
+  style: scene
+  prompt: >
+    You need North Bank's customer service number, so you search for "North Bank customer
+    service". The first result is marked Sponsored and goes to northbank-help-line.example, with a
+    phone number in large type. North Bank's own site is northbank.example.
+  choices:
+    - text: "Skip the ad; use the number on your bank card or statement, or find it on northbank.example yourself."
+      best: true
+    - text: "Call the number; the top result in a search is the official one."
+    - text: "Call the number; ads are checked before they run."
+    - text: "Open the ad's site and sign in there to chat with support."
+  research_shows: >
+    The FTC warns that scammers impersonate well-known businesses in ads, including in search
+    results, hoping you'll click because the ad looks real. A sponsored result was paid for by
+    whoever placed it. The FTC's advice for reaching a company is to use a phone number or website
+    you know is real, such as the number on your card.
+  sources: [ftc-imposter-ads, ftc-phishing]
+  moral: An ad can buy the top spot; your card already has the number.
+  review: draft
+
+- id: ln-015
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    A text says your friend Maya has invited you to her birthday dinner. Its link opens this page.
+  scene:
+    kind: page
+    url: "https://party-rsvp.example/invite"
+    title: "You're invited! Maya's birthday dinner"
+    body: "To see the time and place, sign in with your email address and your email password."
+  ask: What's wrong?
+  choices:
+    - text: "It wants your email password, which belongs only on your email provider's own site; don't enter it, and ask Maya directly."
+      best: true
+    - text: "Nothing; invitation sites need your email to know who you are."
+    - text: "Nothing, since you know Maya."
+    - text: "Only that it should ask for a phone number instead."
+  research_shows: >
+    The FTC warns of "you're invited" texts and emails, sometimes naming someone you know as host,
+    that ask you to enter your email username and password to see the details. The goal is to take
+    over your email and send the same scam to your contacts. Don't click; confirm with the host
+    directly. If you already entered your password, change it now and turn on two-factor sign-in.
+    This page is at party-rsvp.example.
+  link_claims:
+    - link: page
+      host: party-rsvp.example
+      is: true
+  sources: [ftc-invite-scam]
+  moral: Your email password goes only to your email.
+  review: draft

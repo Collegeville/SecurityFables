@@ -24,7 +24,10 @@
     phishing-resistant option. Read on 2026-12-11 in 3.1.1.2: verifiers shall allow password
     managers and autofill, should permit paste, should offer to display the password, and shall
     rate-limit failed attempts (3.2.2: no more than 100 in a row). 3.1.3.3: codes sent over the
-    phone network (such as SMS) are a restricted authenticator.
+    phone network (such as SMS) are a restricted authenticator. Read again on 2026-12-11 in
+    3.1.1.2: verifiers should permit a maximum length of at least 64 characters, should accept all
+    printing ASCII characters and the space (and Unicode), and shall verify the entire password,
+    not truncate it.
 
 - id: cisa-phishing
   kind: guideline
@@ -97,7 +100,11 @@
     "Passkeys are phishing resistant and secure by design"; there are no shared secrets to steal.
     Read on 2026-12-11: the biometric data that unlocks a passkey stays on the device and is never
     sent to a server, which sees only that the check succeeded; passkeys can sync across a user's
-    devices, or be used from a nearby device to sign in on another.
+    devices, or be used from a nearby device to sign in on another. Read again on 2026-12-11: on
+    a new device set up with the same passkey provider, the user's passkeys are synced and
+    available; with the old device still in hand, it can sign in on the new one; otherwise the
+    site treats it as normal account recovery, and FIDO security keys can serve as a recovery
+    credential.
 
 - id: ftc-public-wifi
   kind: guideline
@@ -367,3 +374,327 @@
     so on; start with the framework's automatic escaping and know where it can be bypassed. Input
     validation does not replace these protections; filtering alone is insufficient (see the XSS
     Filter Evasion cheat sheet).
+
+# Added for batch 3 (2026-12-11). Each page was fetched and read on that date.
+
+- id: ftc-romance
+  kind: guideline
+  citation: Federal Trade Commission. "What To Know About Romance Scams." Consumer Advice, August 2022.
+  url: https://consumer.ftc.gov/articles/what-know-about-romance-scams
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Romance scammers say they can't meet in person (they live or work far away) and ask for money
+    for travel, visas, medical bills or legal trouble, by wire, gift cards and the like; some offer
+    to help you start investing in cryptocurrency. Never send money or gifts to a sweetheart you
+    haven't met in person; talk to someone you trust; reverse-search the profile picture.
+
+- id: ftc-job-scams
+  kind: guideline
+  citation: Federal Trade Commission. "Job Scams." Consumer Advice, March 2023.
+  url: https://consumer.ftc.gov/articles/job-scams
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    No honest potential employer will ever send you a check to deposit and then tell you to send
+    on part of the money; the check will bounce and the bank will want you to repay the full
+    amount. Honest employers never ask you to pay to get a job. Reshipping goods is never a real
+    job. Search the company's name with "scam", "review" or "complaint"; talk to someone you trust.
+
+- id: ftc-prize-scams
+  kind: guideline
+  citation: Federal Trade Commission. "Fake Prize, Sweepstakes, and Lottery Scams." Consumer Advice, September 2025.
+  url: https://consumer.ftc.gov/articles/fake-prize-sweepstakes-and-lottery-scams
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    If you have to pay to get your prize, it's a scam; real prizes are free. Fees for "taxes" or
+    "shipping and handling" are a sign of a scammer. Don't respond to or click links in unexpected
+    prize messages; don't let pressure to act now rush you; never give bank or card numbers to
+    claim a prize; contact the real company using contact details you find yourself.
+
+- id: ftc-government-impersonation
+  kind: guideline
+  citation: Federal Trade Commission. "How To Avoid a Government Impersonation Scam." Consumer Advice, November 2023.
+  url: https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Don't trust your caller ID: it can be faked, and the caller could be anyone, anywhere.
+    Government agencies will never call, email, text or message you on social media to ask for
+    money or personal information, and none will demand payment by wire, gift card,
+    cryptocurrency or payment app. Hang up and call the agency at a number you know is correct.
+
+- id: ftc-hacked-account
+  kind: guideline
+  citation: Federal Trade Commission. "How To Recover Your Hacked Email or Social Media Account." Consumer Advice, August 2023.
+  url: https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    After getting back in: update security software and scan; change the password; sign out of
+    all devices; turn on two-factor authentication; make sure the recovery email addresses and
+    phone numbers are ones you entered and can use; delete forwarding rules you didn't create;
+    check sent and deleted folders. Tell friends and family not to click links in messages from
+    you and to ignore pleas for help or money.
+
+- id: ftc-sim-swap
+  kind: statement
+  citation: Federal Trade Commission. "SIM Swap Scams: How to Protect Yourself." Consumer Alert, October 23, 2019.
+  url: https://consumer.ftc.gov/consumer-alerts/2019/10/sim-swap-scams-how-protect-yourself
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    A scammer takes over your phone number by getting your carrier to activate a new SIM. Signs:
+    the phone suddenly loses service (no data, texts or calls), or a notice that your SIM was
+    activated on a new device. Contact your carrier immediately to take back your number, then
+    change your account passwords and check financial accounts. Prevention: set up a PIN or
+    password on your cellular account; text-message verification may not stop a SIM swap, so use
+    an authenticator app or security key for sensitive accounts.
+
+- id: ftc-online-quiz
+  kind: statement
+  citation: Federal Trade Commission. "Don't answer another online quiz question until you read this." Consumer Alert, January 11, 2023.
+  url: https://consumer.ftc.gov/consumer-alerts/2023/01/dont-answer-another-online-quiz-question-until-you-read
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Online quizzes often ask the same things as account security questions (first car, the high
+    school you went to). Steer clear of them, or don't answer truthfully. Treat security-question
+    answers like extra passwords: random, preferably long, or a unique answer kept in a password
+    manager.
+
+- id: ftc-blackmail-email
+  kind: statement
+  citation: Federal Trade Commission. "Scam emails demand Bitcoin, threaten blackmail." Consumer Alert, April 29, 2020.
+  url: https://consumer.ftc.gov/consumer-alerts/2020/04/scam-emails-demand-bitcoin-threaten-blackmail
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    The emails claim the sender hacked your computer and recorded you, and threaten to send the
+    video to friends and family unless you pay in cryptocurrency. Claims of access to your
+    computer or webcam are "all talk". The sender may really know an old or recent password,
+    probably from a data breach. Don't pay, delete the message; update that password and consider
+    updating others.
+
+- id: ftc-crypto
+  kind: guideline
+  citation: Federal Trade Commission. "What To Know About Cryptocurrency and Scams." Consumer Advice, May 2022.
+  url: https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Only scammers guarantee profits or big returns; nobody can make those guarantees. Only
+    scammers demand payment in cryptocurrency. Investment scams often start on social media or
+    dating apps: never mix online dating and investment advice. Search the company or person's
+    name with words like "scam" before investing.
+
+- id: ftc-online-shopping
+  kind: guideline
+  citation: Federal Trade Commission. "Online Shopping." Consumer Advice, May 2023.
+  url: https://consumer.ftc.gov/articles/online-shopping
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Search an unfamiliar seller's name with "complaint" or "scam"; don't rely on star ratings
+    alone. Paying by credit card best protects you if it's a scam or something goes wrong;
+    scammers ask you to pay by gift card, wire, payment app or cryptocurrency, which are hard to
+    get back. Brand-name items at bargain prices may be counterfeit. https means encrypted, not
+    legitimate.
+
+- id: ftc-social-media-ads
+  kind: statement
+  citation: Federal Trade Commission. "That social media ad with super low prices on well-known brands could be a scam." Consumer Alert, August 26, 2025.
+  url: https://consumer.ftc.gov/consumer-alerts/2025/08/social-media-ad-super-low-prices-well-known-brands-could-be-scam
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Scammers impersonate real companies in social media ads with steep discounts; the ad leads to
+    a fake site, and you get a knockoff or nothing. Don't assume the seller is the brand named in
+    the ad: find out who the seller is and search its name with scam, complaint or review; compare
+    prices. Pay by credit card; only scammers demand gift cards, wires, payment apps or crypto.
+
+- id: ftc-imposter-ads
+  kind: statement
+  citation: Federal Trade Commission. "Tell the FTC about imposter ads online." Consumer Alert, November 2, 2026.
+  url: https://consumer.ftc.gov/consumer-alerts/2026/11/tell-ftc-about-imposter-ads-online
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Scammers impersonate well-known businesses and government agencies in ads in social media
+    feeds, in search results and on shopping platforms, hoping you'll click believing the ad is
+    real. (The alert is mainly a call for comments; it doesn't itself give the "go to the company
+    yourself" advice, which comes from ftc-phishing.)
+
+- id: ftc-invite-scam
+  kind: statement
+  citation: 'Federal Trade Commission. "Asked to enter your email address and password to open a party invite? That''s a scam." Consumer Alert, May 26, 2026.'
+  url: https://consumer.ftc.gov/consumer-alerts/2026/05/asked-enter-your-email-address-and-password-open-party-invite-thats-scam
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Unexpected "You're invited" texts and emails, sometimes naming someone you know as host, ask
+    you to enter your email username and password to see the details. Scammers want to take over
+    your email and send the same scam to your contacts. Don't click; confirm with the host
+    directly; turn on two-factor authentication; if you entered your password, change it now.
+
+- id: ftc-captcha-scam
+  kind: statement
+  citation: Federal Trade Commission. "How to spot a CAPTCHA scam." Consumer Alert, June 8, 2026.
+  url: https://consumer.ftc.gov/consumer-alerts/2026/06/how-spot-captcha-scam
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    A fake "security verification" tells you to press a series of keys that open a run box,
+    paste a hidden command and run it, installing malware that steals logins. Real CAPTCHAs won't
+    ask you to run commands on your device. If you did: disconnect from the internet, run a
+    security scan, update software, and change passwords and turn on two-factor authentication
+    from a different device.
+
+- id: ftc-apps-data
+  kind: guideline
+  citation: Federal Trade Commission. "How Websites and Apps Collect and Use Your Information." Consumer Advice, September 2023.
+  url: https://consumer.ftc.gov/articles/how-websites-and-apps-collect-and-use-your-information
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Some apps ask for access to your location, contacts or photos. Check the phone's privacy
+    settings to see what each app can access; consider turning off unnecessary permissions or
+    deleting apps that request a lot of permissions they don't need to function. (Reached from the
+    older address consumer.ftc.gov/articles/how-protect-your-privacy-apps.) Doesn't discuss
+    checking before installing, or app stores.
+
+- id: ftc-old-phone
+  kind: guideline
+  citation: Federal Trade Commission. "How To Remove Your Personal Information Before You Get Rid of Your Phone." Consumer Advice, July 2022.
+  url: https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-phone
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Back up the phone; take out the SIM card and any SD card; restore or reset it to erase its
+    data (contacts, messages, photos, browsing history). If you're not keeping the number, update
+    it with accounts that use it to identify you; you may need to reactivate an authenticator app.
+    Doesn't say whether deleting files by hand is enough.
+
+- id: ftc-upgrade-phone
+  kind: statement
+  citation: Federal Trade Commission. "What to know before you upgrade your phone. And how to protect your new one." Consumer Alert, January 3, 2025.
+  url: https://consumer.ftc.gov/consumer-alerts/2025/01/what-know-you-upgrade-your-phone-how-protect-your-new-one
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Before getting rid of the old phone: back up; remove the SIM and SD cards; remove the phone
+    from the trusted-device lists of accounts that use multifactor authentication and confirm it's
+    no longer connected; restore factory settings. New phone: lock automatically, keep updated,
+    back up, and set up your authenticator app on it.
+
+- id: cisa-browser-tips
+  kind: guideline
+  citation: 'Cybersecurity and Infrastructure Security Agency. "Tips to Stay Safe while Surfing the Web, Part 1: Web Browser Settings." Training resource.'
+  url: https://www.cisa.gov/resources-tools/training/tips-stay-safe-while-surfing-web-part-1-web-browser-settings
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Undated, not marked archived. Do not give websites access to your location, camera or
+    microphone unless required for the site to function properly; properly vet browser
+    extensions before installing; keep the browser up to date. (It also warns about storing
+    passwords in the browser, which no question uses: NIST says sites shall allow password
+    managers and autofill.)
+
+- id: ftc-small-business
+  kind: guideline
+  citation: Federal Trade Commission. "Cybersecurity for Small Business." Business Guidance.
+  url: https://www.ftc.gov/business-guidance/small-businesses/cybersecurity
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    "Cybercriminals target companies of all sizes." Back up important files regularly, with
+    backups off the network; limit access to sensitive information to those who need it to do
+    their jobs; set a schedule for updates and turn on automatic updates.
+
+- id: ftc-protect-info
+  kind: guideline
+  citation: Federal Trade Commission. "Protect Your Personal Information From Hackers and Scammers." Consumer Advice, November 2024.
+  url: https://consumer.ftc.gov/articles/protect-your-personal-information-hackers-and-scammers
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Long passwords, ideally at least 15 characters; a passphrase should consist of random words;
+    or use the browser's password generator or a password manager. Authenticator apps or security
+    keys are better than text or email codes. Pick security questions only you can answer, and
+    treat unavoidable ones like passwords. Turn on automatic updates.
+
+- id: owasp-session
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "Session Management Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    The session ID must be renewed after any privilege level change, such as signing in;
+    regeneration is mandatory to prevent session fixation. Every session needs an idle timeout
+    and an absolute timeout, enforced on the server. Logout must invalidate the session at least
+    on the server side, the part that matters for security. Session IDs in URLs can be disclosed.
+    Cookies: Secure, HttpOnly, SameSite.
+
+- id: owasp-logging
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "Logging Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Don't record directly: authentication passwords, session identifiers (hash them if needed),
+    access tokens, encryption keys and other primary secrets, bank account or payment card data;
+    remove, mask, sanitize, hash or encrypt them. Do log authentication successes and failures,
+    access control failures and input validation failures. Sanitize event data against log
+    injection; restrict and review who can read logs; detect tampering.
+
+- id: owasp-input-validation
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "Input Validation Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Validate on the server even when the browser checks the same fields: client-side validation
+    is bypassable and is for user feedback only. Define what the application accepts (allowlist)
+    rather than trying to recognize every malicious string. Validation doesn't replace
+    parameterized queries or output encoding.
+
+- id: owasp-forgot-password
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "Forgot Password Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Return a consistent message (and timing) for existing and non-existent accounts. Reset tokens:
+    randomly generated with a cryptographically safe algorithm, long enough to resist brute force,
+    stored securely, single use, expiring. Don't change the account until a valid token is
+    presented. Don't email the password. Offer to end existing sessions after a reset. Protect
+    against excessive automated requests.
+
+- id: owasp-sql-injection
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "SQL Injection Prevention Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Least privilege: minimize the privileges of every database account to limit the damage of a
+    successful injection; never give application accounts DBA or admin access; read-only access,
+    to only the tables needed, for accounts that only read; a separate database account for each
+    web application.
+
+- id: owasp-top10-2025-a01
+  kind: consensus
+  citation: OWASP Foundation. "A01:2025 Broken Access Control." OWASP Top 10:2025.
+  url: https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Includes violation of the principle of least privilege (deny by default). Prevention: except
+    for public resources, deny by default; rate-limit API access; log access control failures and
+    alert; invalidate stateful session identifiers on the server after logout; keep stateless
+    tokens short-lived.

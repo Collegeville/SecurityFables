@@ -95,3 +95,109 @@
   moral: Updates come from the software, not from a pop-up.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 2: drafts for Mike's review (2026-12-11).
+
+- id: up-005
+  type: updates
+  style: scene
+  prompt: >
+    Your old tablet shows a notice: "This device will no longer receive software updates." It
+    still works fine, and you use it for banking and email.
+  choices:
+    - text: "Move banking and email to a device that still gets updates, and plan to replace the tablet; new weak spots on it will never be fixed."
+      best: true
+    - text: "Keep using it as before; it still works, so it's still safe."
+    - text: "Install an antivirus app, which makes up for the missing updates."
+    - text: "Keep using it but avoid public Wi-Fi, which is the main risk."
+  research_shows: >
+    The FTC notes that software updates help keep devices protected against security threats, and
+    that when a maker stops providing them a product may become insecure or stop working. A device
+    that works but no longer gets security fixes keeps every weak spot found from now on. CISA's
+    advice to install updates promptly assumes there are updates to install.
+  sources: [ftc-smart-device-updates, cisa-updates]
+  moral: Working isn't the same as safe once the fixes stop.
+  review: draft
+
+- id: up-006
+  type: updates
+  style: spot-the-flaw
+  prompt: >
+    You set up a new home Wi-Fi router. You gave the network a strong Wi-Fi password, but the
+    router's settings page still uses the admin password printed on its label, remote management
+    is on, and you haven't checked for router software updates.
+  choices:
+    - text: "Change the router's default admin password, turn off remote management, and check the maker's site for newer router software."
+      best: true
+    - text: "Nothing; the strong Wi-Fi password protects the router too."
+    - text: "Only that you should hide the network's name."
+    - text: "Only that the label should be peeled off the router."
+  research_shows: >
+    The FTC's advice for home Wi-Fi is to change the router's default administrative username and
+    password to something unique, turn off remote management, check the maker's website for
+    newer router software, and use WPA3 or WPA2 encryption. The Wi-Fi password controls who joins
+    the network; the admin password controls the router itself.
+  sources: [ftc-home-wifi]
+  moral: The router has its own password; change it.
+  review: draft
+
+- id: up-007
+  type: updates
+  style: scene
+  prompt: >
+    In the office parking lot you find a USB drive labeled "Salaries 2026".
+  choices:
+    - text: "Don't plug it in anywhere; hand it to your IT or security team."
+      best: true
+    - text: "Plug it into your work computer to find out whose it is."
+    - text: "Plug it into your home computer instead, so work is safe."
+    - text: "Plug it in, but only open the files, not any programs."
+  research_shows: >
+    CISA's advice is not to plug an unknown USB drive into your computer, and to give a found
+    drive to the appropriate people, such as security staff or the IT department, rather than
+    plugging it in to see what's on it or whose it is. A drive can carry malicious code that runs
+    when it's connected, and a tempting label is part of the bait.
+  sources: [cisa-usb]
+  moral: A found drive goes to IT, not into a computer.
+  review: draft
+
+- id: up-008
+  type: updates
+  style: assumption-check
+  prompt: "A backup drive that stays plugged into your computer all the time protects your files from ransomware."
+  choices:
+    - text: "No. Keep backups on a separate device stored offline, and test that you can restore them; attackers go after backups they can reach."
+      best: true
+    - text: "Yes. Any backup means you can always get your files back."
+    - text: "Yes, as long as the backup drive has a password."
+    - text: "No. Backups don't help against ransomware; only antivirus does."
+  research_shows: >
+    CISA's ransomware advice is to back up data regularly, keep it on a separate device, and store
+    it offline, noting that attackers increasingly delete the backups they find. Its ransomware
+    guide adds: keep offline, encrypted backups of critical data and regularly test that they can
+    be restored. A drive that's always connected can be encrypted along with everything else.
+  sources: [cisa-ransomware-faq, cisa-ransomware-guide]
+  moral: A backup the attacker can reach is not a backup.
+  review: draft
+
+- id: up-009
+  type: updates
+  style: scene
+  prompt: >
+    Your phone's Settings app shows a system update from the phone's maker, waiting to install.
+    The same day, a text from an unknown number says "Your phone needs an urgent security update:
+    tap here to install."
+  choices:
+    - text: "Install the one in Settings, and ignore the text's link; real updates come through the phone's own update setting."
+      best: true
+    - text: "Ignore both; one of them is probably fake."
+    - text: "Tap the text's link, since it says the update is urgent."
+    - text: "Install both, to be extra safe."
+  research_shows: >
+    Here the safe move is to update. The FTC says phone updates often include critical security
+    patches and recommends setting the phone to update automatically, apps too. CISA advises
+    installing updates as soon as possible. Updates arrive through the phone's own settings or app
+    store, never through a link in a text from a stranger.
+  sources: [ftc-phone, cisa-updates]
+  moral: Update from Settings, not from a text.
+  review: draft

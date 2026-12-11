@@ -105,3 +105,109 @@
   moral: Encrypt everything that travels.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 2: drafts for Mike's review (2026-12-11). Defense only.
+
+- id: dv-006
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    When a database query fails, a web app's error page shows users the full database error
+    message, the failing query, and a stack trace with the server's file paths.
+  choices:
+    - text: "Show users a short, generic message and log the details on the server; error details tell an attacker about the system and where injection might work."
+      best: true
+    - text: "Nothing; detailed errors help users report problems."
+    - text: "Only that the stack trace should be shown in a smaller font."
+    - text: "Nothing, as long as the site uses https."
+  research_shows: >
+    OWASP's Error Handling Cheat Sheet says stack traces and SQL errors can reveal technologies,
+    versions, paths and even injection points, so details should be logged on the server and the
+    user given a message without implementation details. The OWASP Top 10:2025 lists showing users
+    a full database error under A10, Mishandling of Exceptional Conditions.
+  sources: [owasp-error-handling, owasp-top10-2025-a10]
+  moral: Tell users little, log a lot.
+  review: draft
+
+- id: dv-007
+  type: developers
+  style: scene
+  prompt: >
+    An hour ago you pushed a commit to a public repository. You've just noticed it includes a
+    configuration file with your app's live API key for its payment service.
+  choices:
+    - text: "Revoke the key and issue a new one right away, then move secrets out of the code into a secrets store."
+      best: true
+    - text: "Delete the file in a new commit; that removes the key."
+    - text: "Make the repository private and keep using the key."
+    - text: "Leave it; nobody looks at a new commit within an hour."
+  research_shows: >
+    OWASP's Secrets Management Cheat Sheet says exposed keys should be revoked immediately and a
+    new secret created and deployed, and that secrets should be rotated or revoked on any
+    suspicion of compromise. Deleting the file in a later commit leaves the key in the
+    repository's history, and a public key may already have been copied, so only revoking it
+    makes it useless.
+  sources: [owasp-secrets]
+  moral: A leaked key is a burned key; revoke it.
+  review: draft
+
+- id: dv-008
+  type: developers
+  style: assumption-check
+  prompt: "Removing <script> tags from what users type is enough to stop cross-site scripting."
+  choices:
+    - text: "No. Encode each value for the place it's shown (HTML, attribute, JavaScript and so on), starting with your framework's automatic escaping; filters are easy to slip past."
+      best: true
+    - text: "Yes. Cross-site scripting always needs a script tag."
+    - text: "Yes, as long as the filter also removes the word javascript."
+    - text: "No. The only fix is to stop users from typing anything at all."
+  research_shows: >
+    OWASP's Cross Site Scripting Prevention Cheat Sheet makes context-specific output encoding the
+    main defense, and recommends starting with a framework that escapes every value it shows by
+    default, while knowing where that can be bypassed. It says input validation doesn't replace
+    these protections and that filtering alone is insufficient.
+  sources: [owasp-xss]
+  moral: Encode on the way out, for where it lands.
+  review: draft
+
+- id: dv-009
+  type: developers
+  style: assumption-check
+  prompt: "A popular, widely used open-source library is safe to add to your app and then forget about."
+  choices:
+    - text: "No. Keep an inventory of your components, including the ones they pull in, watch for reported vulnerabilities, and remove what you don't use."
+      best: true
+    - text: "Yes. Popular libraries have so many users that any problem is fixed before it matters."
+    - text: "Yes, as long as you copied it from a well-known site."
+    - text: "No. Open-source libraries should never be used in production."
+  research_shows: >
+    Software supply chain failures are A03 in the OWASP Top 10:2025. OWASP's prevention advice is
+    to keep a software bill of materials, track direct and transitive dependencies, continuously
+    monitor sources of vulnerability reports, remove unused dependencies, and get components only
+    from official sources. A fix does you no good until you know you need it and upgrade.
+  sources: [owasp-top10-2025-a03]
+  moral: You're responsible for the code you didn't write, too.
+  review: draft
+
+- id: dv-010
+  type: developers
+  style: scene
+  prompt: >
+    Your app's logs show thousands of sign-in attempts an hour across many accounts, each trying an
+    email and password pair that matches a breach at another site. The sign-in page allows
+    unlimited attempts.
+  choices:
+    - text: "Limit or increasingly delay failed attempts, offer multifactor sign-in, check passwords against breach lists, and alert on these patterns."
+      best: true
+    - text: "Nothing; users who reuse passwords are responsible for their own accounts."
+    - text: "Force every user to change their password every 30 days."
+    - text: "Make the error say whether the email or the password was wrong, so real users can fix typos faster."
+  research_shows: >
+    This is credential stuffing, which OWASP's Top 10:2025 lists under A07, Authentication
+    Failures. OWASP advises limiting or increasingly delaying failed sign-ins, multifactor
+    authentication to stop automated attacks, checking passwords against lists of breached ones,
+    and logging failures with alerts. NIST also requires sites to rate-limit failed attempts, and
+    advises against forced periodic password changes.
+  sources: [owasp-top10-2025-a07, nist-800-63b-4]
+  moral: Unlimited guesses are an open door.
+  review: draft

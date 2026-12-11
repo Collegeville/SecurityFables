@@ -12,7 +12,7 @@
     National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and
     Authenticator Management, NIST SP 800-63B-4. July 2025.
   url: https://pages.nist.gov/800-63-4/sp800-63b.html
-  checked: 2026-12-08
+  checked: 2026-12-11
   verified: yes
   notes: >
     Final 2025-07-31, superseding SP 800-63B (2020). Read in section 3.1.1: passwords used alone
@@ -21,8 +21,10 @@
     periodic changes, but shall force a change on evidence of compromise; shall check new
     passwords against a blocklist of common, expected or compromised values; no hints, no
     security questions. "Passwords are not phishing-resistant." At AAL2, verifiers shall offer a
-    phishing-resistant option. Not used yet (seen only in a summary): the rules on paste and
-    password managers, and SMS codes as a restricted authenticator.
+    phishing-resistant option. Read on 2026-12-11 in 3.1.1.2: verifiers shall allow password
+    managers and autofill, should permit paste, should offer to display the password, and shall
+    rate-limit failed attempts (3.2.2: no more than 100 in a row). 3.1.3.3: codes sent over the
+    phone network (such as SMS) are a restricted authenticator.
 
 - id: cisa-phishing
   kind: guideline
@@ -87,12 +89,15 @@
   kind: statement
   citation: FIDO Alliance. "Passkeys."
   url: https://fidoalliance.org/passkeys/
-  checked: 2026-12-08
+  checked: 2026-12-11
   verified: yes
   notes: >
     A passkey is a FIDO sign-in credential on a phone, computer or security key, approved with the
     device's unlock (biometric, PIN or pattern), tied to the user's account on a site or app.
     "Passkeys are phishing resistant and secure by design"; there are no shared secrets to steal.
+    Read on 2026-12-11: the biometric data that unlocks a passkey stays on the device and is never
+    sent to a server, which sees only that the check succeeded; passkeys can sync across a user's
+    devices, or be used from a nearby device to sign in on another.
 
 - id: ftc-public-wifi
   kind: guideline
@@ -114,3 +119,251 @@
   notes: >
     Reserves .test, .example, .invalid and .localhost, and example.com, example.net and
     example.org, for testing and documentation. Every address in SecurityFables uses these.
+
+# Added for batch 2 (2026-12-11). Each page was fetched and read on that date.
+
+- id: ftc-phishing
+  kind: guideline
+  citation: Federal Trade Commission. "How To Recognize and Avoid Phishing Scams." Consumer Advice, September 2022.
+  url: https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Phishing messages may look like they come from a company you know or trust. Signs include
+    claims of account problems, unfamiliar invoices, and links to pay or update information;
+    legitimate companies generally won't ask you to update payment details through a link in an
+    email or text. If you have an account with the company, contact it using a phone number or
+    website you know is real. Also: multifactor authentication, automatic updates, backups.
+
+- id: ftc-gift-cards
+  kind: guideline
+  citation: Federal Trade Commission. "Avoiding and Reporting Gift Card Scams." Consumer Advice, July 2023.
+  url: https://consumer.ftc.gov/articles/avoiding-and-reporting-gift-card-scams
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Only scammers tell you to pay with a gift card; no real business or agency will. Scammers ask
+    for the card number and PIN (or a photo of the card), which lets them take the money. Check any
+    emergency or payment request by contacting the person through a number you already trust. If
+    you already gave the numbers, contact the gift card company right away, ask for your money
+    back, keep the card and receipt, and report it.
+
+- id: ftc-voice-cloning
+  kind: statement
+  citation: Federal Trade Commission. "Scammers use AI to enhance their family emergency schemes." Consumer Alert, March 20, 2023.
+  url: https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    A short recording of a relative's voice, such as one posted online, can be cloned so a call
+    sounds just like them. Don't trust the voice: hang up and call the person at a number you know
+    is theirs, or check with another relative. Requests to wire money, send cryptocurrency or buy
+    gift cards are warning signs.
+
+- id: ftc-tech-support
+  kind: guideline
+  citation: Federal Trade Commission. "How To Spot, Avoid, and Report Tech Support Scams." Consumer Advice, September 2025.
+  url: https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Tech support scams often start with a fake pop-up urging you to call a number; real security
+    warnings never ask you to call a phone number. Legitimate tech companies won't contact you by
+    phone, email or text to say there's a problem with your computer. For renewal notices, don't
+    use the number in the message. If worried, update your security software and run a scan, or
+    ask someone you trust.
+
+- id: ftc-qr-codes
+  kind: statement
+  citation: Federal Trade Commission. "Scammers hide harmful links in QR codes to steal your information." Consumer Alert, December 6, 2023.
+  url: https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Scammers have covered the QR codes on parking meters with their own, and send QR codes by email
+    or text. Before opening the address a code shows, inspect it for misspellings or a switched
+    letter. Don't scan an unexpected code, especially one that urges you to act now; contact the
+    company through a number or website you know is real.
+
+- id: ftc-2fa
+  kind: guideline
+  citation: Federal Trade Commission. "Use Two-Factor Authentication To Protect Your Accounts." Consumer Advice, September 2022.
+  url: https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Scammers try to trick you into giving them your verification code; whatever the story, don't
+    share it with someone if you didn't contact them first. Text and email codes are convenient
+    but open to SIM swaps; authenticator apps are safer; security keys are the strongest method.
+
+- id: rfc-3986
+  kind: guideline
+  citation: Berners-Lee, T., Fielding, R., and Masinter, L. "Uniform Resource Identifier (URI): Generic Syntax." RFC 3986 (STD 66), 2005.
+  url: https://www.rfc-editor.org/rfc/rfc3986
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Section 3: scheme, then (after //) the authority, then the path, an optional query after ?,
+    and an optional fragment after #. 3.2: the authority ends at the next /, ? or #. 3.2.1: user
+    information comes before an @ that separates it from the host, and it has been misleadingly
+    crafted to look like a trusted domain name. 3.3 and 3.4: the path and query come after the
+    authority and do not change the host.
+
+- id: ftc-home-wifi
+  kind: guideline
+  citation: Federal Trade Commission. "How To Secure Your Home Wi-Fi Network." Consumer Advice, December 2022.
+  url: https://consumer.ftc.gov/articles/how-secure-your-home-wi-fi-network
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Change the router's default administrative username and password (and network name) to
+    something unique; check the maker's site for newer router software; encrypt with WPA3
+    Personal or WPA2 Personal; turn off remote management.
+
+- id: cisa-usb
+  kind: guideline
+  citation: Cybersecurity and Infrastructure Security Agency. "Using Caution with USB Drives." February 2021.
+  url: https://www.cisa.gov/news-events/news/using-caution-usb-drives
+  checked: 2026-12-11
+  verified: partial
+  notes: >
+    Marked "archived content" on 2026-12-11. Don't plug an unknown USB drive into your computer;
+    if you find one, give it to the appropriate authorities (security staff or the IT
+    department) rather than plugging it in to see what's on it or whose it is. Malware on a drive
+    can infect a computer when it's plugged in. Disable Autorun; keep software patched.
+
+- id: ftc-malware
+  kind: guideline
+  citation: Federal Trade Commission. "Malware: How To Protect Against, Detect, and Remove It." Consumer Advice, April 2025.
+  url: https://consumer.ftc.gov/articles/malware-how-protect-against-detect-and-remove-it
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Malware is one of the biggest threats to the security of computers, tablets, phones and other
+    devices. Don't download free things from unfamiliar sites or install software from ads; don't
+    click links in unexpected emails; keep security software updated, ideally automatically.
+    Does not mention app stores or backups.
+
+- id: ftc-phone
+  kind: guideline
+  citation: Federal Trade Commission. "How To Protect Your Phone From Hackers." Consumer Advice, July 2022.
+  url: https://consumer.ftc.gov/articles/how-protect-your-phone-and-data-it
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Updates often include critical patches against security threats: set the phone to update
+    automatically, and update apps too. Lock the phone with a PIN or passcode. Back up the phone's
+    data regularly.
+
+- id: ftc-smart-device-updates
+  kind: statement
+  citation: Federal Trade Commission. "Smart products surveyed fail to provide consumers information on how long companies will provide software updates." Press release, November 26, 2024.
+  url: https://www.ftc.gov/news-events/news/press-releases/2024/11/smart-products-surveyed-fail-provide-consumers-information-how-long-companies-will-provide-software
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Updates help keep devices protected against security threats and working properly; when a
+    maker stops providing them, a product may lose its smart features or become insecure or stop
+    working.
+
+- id: ftc-credit-freeze
+  kind: guideline
+  citation: Federal Trade Commission. "Credit Freezes and Fraud Alerts." Consumer Advice, August 2025.
+  url: https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Placing or lifting a credit freeze costs nothing, and a freeze doesn't affect your credit
+    score. You can lift it temporarily when you need new credit, a job, an apartment or insurance.
+    Contact all three national credit bureaus.
+
+- id: cisa-ransomware-faq
+  kind: guideline
+  citation: 'Cybersecurity and Infrastructure Security Agency. "Ransomware FAQs." StopRansomware.gov pages.' 
+  url: https://www.cisa.gov/stopransomware/ransomware-faqs
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Victims who pay have no guarantee they will recover their files. Back up data regularly, keep
+    it on a separate device and store it offline; attackers increasingly delete system backups.
+
+- id: cisa-ransomware-guide
+  kind: guideline
+  citation: 'CISA, MS-ISAC, NSA and FBI. "StopRansomware Guide." September 2023.' 
+  url: https://www.cisa.gov/stopransomware/ransomware-guide
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Maintain offline, encrypted backups of critical data, and regularly test that they are
+    available and intact in a recovery scenario. (The web page read does not itself discuss
+    paying a ransom; that point is cited to the FAQ.)
+
+- id: owasp-top10-2025-a03
+  kind: consensus
+  citation: OWASP Foundation. "A03:2025 Software Supply Chain Failures." OWASP Top 10:2025.
+  url: https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Prevention: keep a software bill of materials; track direct and transitive dependencies;
+    continuously monitor vulnerability sources such as CVE, NVD and OSV; remove unused
+    dependencies; get components only from official, trusted sources over secure links; fix or
+    upgrade in a risk-based, timely way.
+
+- id: owasp-top10-2025-a07
+  kind: consensus
+  citation: OWASP Foundation. "A07:2025 Authentication Failures." OWASP Top 10:2025.
+  url: https://top10.owasp.org/2025/A07_2025-Authentication_Failures/
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Weaknesses include permitting credential stuffing and brute force that aren't quickly
+    blocked, and default credentials. Prevention: MFA to stop automated credential stuffing;
+    check new passwords against lists of breached ones; limit or increasingly delay failed
+    sign-ins without causing a denial of service; log failures and alert administrators.
+
+- id: owasp-top10-2025-a10
+  kind: consensus
+  citation: OWASP Foundation. "A10:2025 Mishandling of Exceptional Conditions." OWASP Top 10:2025.
+  url: https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Includes showing users the full system error from a database (CWE-209, error messages with
+    sensitive information), and failing open. Advice: tell the user in an understandable way, log
+    the event, and fail closed.
+
+- id: owasp-error-handling
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "Error Handling Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Error details such as stack traces and SQL errors reveal technology, versions, paths and
+    injection points. Log the details on the server, return a generic message without
+    implementation details, and keep detailed exception pages to development.
+
+- id: owasp-secrets
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "Secrets Management Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    9.2: exposed keys should be revoked immediately and a new secret created and deployed, and
+    secrets found in code or logs removed. 2.4 and 2.7: rotate or revoke on any suspicion of
+    compromise. Rewriting git history is possible but has its own problems; the page does not say
+    whether removal alone is enough.
+
+- id: owasp-xss
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "Cross Site Scripting Prevention Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Use context-specific output encoding wherever data goes into HTML, attributes, JavaScript and
+    so on; start with the framework's automatic escaping and know where it can be bypassed. Input
+    validation does not replace these protections; filtering alone is insufficient (see the XSS
+    Filter Evasion cheat sheet).

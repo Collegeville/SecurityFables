@@ -178,3 +178,143 @@
   moral: A name in front of the bank's domain is still the bank.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 2: drafts for Mike's review (2026-12-11).
+
+- id: ln-006
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    Your water company, Harbor Water, has its site at harborwater.example. This text arrives.
+  scene:
+    kind: text
+    from: "+1 555 0120"
+    body: "Harbor Water: your bill is past due and service will be shut off tonight. Pay now:"
+    links:
+      - text: "https://shrt.example/4kQ9"
+        href: "https://shrt.example/4kQ9"
+  ask: What can you tell about where the link goes?
+  choices:
+    - text: "Only that it opens shrt.example, a link shortener; where it sends you next is hidden, so go to harborwater.example yourself."
+      best: true
+    - text: "It goes to Harbor Water, since the message says it's from them."
+    - text: "It's safe, since real companies use short links to save space."
+    - text: "It's safe, since it starts with https."
+  research_shows: >
+    The link opens shrt.example, which then forwards you somewhere you can't see in advance. CISA
+    lists untrusted shortened links among the signs of phishing, along with urgency such as a
+    shut-off tonight. Check the bill on harborwater.example or by the number on a past bill.
+  link_claims:
+    - link: 1
+      host: shrt.example
+      is: true
+    - link: 1
+      host: harborwater.example
+      is: false
+  sources: [cisa-phishing]
+  moral: A short link hides where it goes.
+  review: draft
+
+- id: ln-007
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    North Bank's website is northbank.example. An email asks you to sign in at this link.
+  scene:
+    kind: email
+    from: "North Bank <alerts@northbank-alerts.example>"
+    subject: "Unusual sign-in attempt"
+    body: "We blocked a sign-in attempt. Sign in to review your recent activity."
+    links:
+      - text: "Review activity"
+        href: "https://secure-signin.example/northbank.example/login"
+  ask: Which site does the link really open?
+  choices:
+    - text: "secure-signin.example; northbank.example appears only in the path, after the site's name has ended."
+      best: true
+    - text: "northbank.example, since the bank's address is in the link."
+    - text: "northbank.example, since secure-signin is just a security step in front of it."
+    - text: "Both sites, one after the other."
+  research_shows: >
+    In a web address, the site (the host) runs from just after // to the next slash, question mark
+    or #. Everything after that slash is the path: a location on that same site, which its owner
+    can name anything. Here the host is secure-signin.example. CISA lists links that are slightly
+    off as a sign of phishing.
+  link_claims:
+    - link: 1
+      host: secure-signin.example
+      is: true
+    - link: 1
+      host: northbank.example
+      is: false
+  sources: [rfc-3986, cisa-phishing]
+  moral: The site's name ends at the first single slash.
+  review: draft
+
+- id: ln-008
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    North Bank's website is northbank.example. Look at who this email says it's from.
+  scene:
+    kind: email
+    from: "North Bank <northbank.example@notice-mail.example>"
+    subject: "Your statement is ready"
+    body: "Your December statement is ready. Sign in to view it."
+  ask: Which domain did the email really come from?
+  choices:
+    - text: "notice-mail.example; everything before the @ is just a name the sender chose."
+      best: true
+    - text: "northbank.example, since the bank's address is in the sender's address."
+    - text: "northbank.example, since the display name says North Bank."
+    - text: "No domain at all; the address is invalid."
+  research_shows: >
+    An email address's domain is the part after the @. The display name and the part before the
+    @ can be anything the sender types, so northbank.example here is decoration on an address at
+    notice-mail.example. CISA lists incorrect addresses as a sign of phishing. Even a sender that
+    looks right can be faked, so the FTC's advice stands: reach the bank through a site or number
+    you know is real.
+  sources: [cisa-phishing, ftc-phishing]
+  moral: The domain after the @ is the sender.
+  review: draft
+
+- id: ln-009
+  type: links
+  style: scene
+  prompt: >
+    At a city parking lot, the meter has a QR code to pay. The city's parking site is
+    ridgeport-parking.example. You scan the code and your phone offers to open
+    https://parkpay-citations.example/pay.
+  choices:
+    - text: "Don't open it; that isn't the city's site, and scammers paste their own codes over real ones. Pay at the meter or on the city's site."
+      best: true
+    - text: "Open it; QR codes on city meters are put there by the city."
+    - text: "Open it, but pay with a credit card so you can dispute it."
+    - text: "Open it, since it uses https."
+  research_shows: >
+    The FTC reports scammers covering the QR codes on parking meters with codes of their own. Its
+    advice: look at the address a code shows before opening it, and if it isn't the organization's,
+    pay through a site or app you know is real. Here the address is parkpay-citations.example,
+    not ridgeport-parking.example.
+  sources: [ftc-qr-codes]
+  moral: Read the address a QR code offers before you go.
+  review: draft
+
+- id: ln-010
+  type: links
+  style: assumption-check
+  prompt: "In a web address, the site you'll reach is whatever word comes right after https://."
+  choices:
+    - text: "No. The site is the host: what runs from the // to the next /, ? or #, not counting any name before an @."
+      best: true
+    - text: "Yes. The first name after https:// is always the site."
+    - text: "No. The site is the last word of the whole address, after the final slash."
+    - text: "No. The site is whatever the link's text says."
+  research_shows: >
+    The standard for web addresses (RFC 3986) puts the host between the // and the next slash,
+    question mark or # sign; a name followed by @ before it is user information, not the site, and
+    the standard warns this has been used to mislead. Everything after the host (the path, the
+    query after ?, the fragment after #) is a place on that same site, whatever names it holds.
+  sources: [rfc-3986]
+  moral: Find the host first; the rest is decoration.
+  review: draft

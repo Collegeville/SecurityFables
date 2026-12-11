@@ -143,3 +143,119 @@
   moral: A small bill with a deadline and a link is still a hook.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 2: drafts for Mike's review (2026-12-11).
+
+- id: ph-006
+  type: phishing
+  style: scene
+  prompt: >
+    You work at Bluepine Supply, whose email addresses end in bluepine.example. Your manager is
+    Dana Ortiz. This email arrives on a busy afternoon.
+  scene:
+    kind: email
+    from: "Dana Ortiz <dana-ortiz-office@freemail.example>"
+    subject: "Quick favor, keep this between us"
+    body: "I'm in meetings all afternoon. Please buy five 100-dollar gift cards for a client today and email me the card numbers and PINs. I'll pay you back tomorrow."
+  choices:
+    - text: "Don't buy anything; check with Dana by a phone number or work channel you already know. Only scammers ask to be paid in gift cards."
+      best: true
+    - text: "Buy them; it's your manager and it's urgent."
+    - text: "Reply to the email to ask whether it's really Dana."
+    - text: "Buy them, but keep the receipts in case it turns out to be a scam."
+  research_shows: >
+    The FTC says plainly that only scammers tell you to pay with gift cards, and that they ask for
+    the card numbers and PINs because those let them spend the money at once. Its advice is to
+    check any such request through a number you already trust. Replying goes back to whoever wrote
+    the email, and this one comes from freemail.example, not bluepine.example.
+  sources: [ftc-gift-cards]
+  moral: A gift card request is the scam, whoever seems to send it.
+  review: draft
+
+- id: ph-007
+  type: phishing
+  style: assumption-check
+  prompt: "If an email looks like it's from a company you do business with, its link to update your payment details is safe to use."
+  choices:
+    - text: "No. Real companies generally don't ask you to update payment details through a link; sign in through a website or number you know is real."
+      best: true
+    - text: "Yes, as long as the email has the company's logo and colors."
+    - text: "Yes, if the email greets you by your full name."
+    - text: "No. Companies never send email of any kind."
+  research_shows: >
+    The FTC notes that phishing messages often look like they come from a company you know or
+    trust, such as a bank or a utility, and that legitimate companies generally won't ask you to
+    update payment information through a link in an email or text. If you have an account, reach
+    the company through a phone number or website you know is real.
+  sources: [ftc-phishing]
+  moral: Update payment details where you'd go anyway, not where the email sends you.
+  review: draft
+
+- id: ph-008
+  type: phishing
+  style: scene
+  prompt: >
+    Your phone rings. It's your nephew's voice, upset: he's been in a car accident, needs money
+    wired right away, and asks you not to tell his parents.
+  choices:
+    - text: "Hang up and call him, or another relative, at a number you already know; a voice can be copied."
+      best: true
+    - text: "Send the money; you'd know his voice anywhere."
+    - text: "Ask him to confirm his birthday, then send the money."
+    - text: "Send a smaller amount by gift card instead of a wire, to be safe."
+  research_shows: >
+    The FTC warns that a short recording, such as a video posted online, is enough to clone a
+    voice, so a caller can sound just like a relative. Its advice: don't trust the voice; hang up
+    and call the person at a number you know is theirs, or check with someone else in the family.
+    Requests for wires, cryptocurrency or gift cards are warning signs. A birthday is easy to look
+    up.
+  sources: [ftc-voice-cloning]
+  moral: Call back on a number you know.
+  review: draft
+
+- id: ph-009
+  type: phishing
+  style: spot-the-flaw
+  prompt: >
+    While you browse, a full-screen warning appears: "Your computer is infected. Do not shut down.
+    Call Certified Support at 1-555-0136 immediately."
+  ask: What gives it away?
+  choices:
+    - text: "It asks you to call a phone number; real security warnings never do. Close the browser, and run your own security software if you're worried."
+      best: true
+    - text: "Nothing; it says it's certified support."
+    - text: "Only that it is full-screen; real warnings are small."
+    - text: "Only that it says not to shut down; otherwise you should call."
+  research_shows: >
+    The FTC describes tech support scams that begin with a fake pop-up urging you to call a number
+    for help, and says real security warnings never ask you to call a phone number. If you think
+    something is wrong, update your security software and run a scan, or ask someone you trust.
+  sources: [ftc-tech-support]
+  moral: A warning with a phone number is the scam.
+  review: draft
+
+- id: ph-010
+  type: phishing
+  style: spot-the-flaw
+  prompt: >
+    You don't remember subscribing to anything from Quillcrest Software. This email arrives.
+  scene:
+    kind: email
+    from: "Quillcrest Billing <billing@renewal-center.example>"
+    subject: "Your subscription renewed: 399.99 charged"
+    body: "Thank you for renewing. If you did not authorize this charge, call our cancellation desk at 1-555-0188 within 24 hours for a full refund."
+  ask: What is the hook?
+  choices:
+    - text: "A charge you don't recognize, a deadline, and a phone number to call; check your card statement or accounts yourself instead."
+      best: true
+    - text: "Nothing; it offers a refund, so there's no harm in calling."
+    - text: "Only that the amount ends in .99."
+    - text: "Nothing; it has no links, so it can't be phishing."
+  research_shows: >
+    The FTC lists unfamiliar invoices among the signs of phishing, and for renewal notices it says
+    not to use the number in the message. A surprise charge is meant to make you call quickly.
+    Check your bank or card statement, or the company's site you find yourself. A message doesn't
+    need a link to be phishing; a phone number works too.
+  sources: [ftc-phishing, ftc-tech-support]
+  moral: The number in a surprise bill is the scammer's.
+  review: draft

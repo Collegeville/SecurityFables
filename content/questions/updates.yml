@@ -117,7 +117,8 @@
     advice to install updates promptly assumes there are updates to install.
   sources: [ftc-smart-device-updates, cisa-updates]
   moral: Working isn't the same as safe once the fixes stop.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-006
   type: updates
@@ -139,7 +140,8 @@
     the network; the admin password controls the router itself.
   sources: [ftc-home-wifi]
   moral: The router has its own password; change it.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-007
   type: updates
@@ -159,7 +161,8 @@
     when it's connected, and a tempting label is part of the bait.
   sources: [cisa-usb]
   moral: A found drive goes to IT, not into a computer.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-008
   type: updates
@@ -178,7 +181,8 @@
     be restored. A drive that's always connected can be encrypted along with everything else.
   sources: [cisa-ransomware-faq, cisa-ransomware-guide]
   moral: A backup the attacker can reach is not a backup.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-009
   type: updates
@@ -200,4 +204,5 @@
     store, never through a link in a text from a stranger.
   sources: [ftc-phone, cisa-updates]
   moral: Update from Settings, not from a text.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

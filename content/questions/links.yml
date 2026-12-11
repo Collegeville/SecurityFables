@@ -213,7 +213,8 @@
       is: false
   sources: [cisa-phishing]
   moral: A short link hides where it goes.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-007
   type: links
@@ -249,7 +250,8 @@
       is: false
   sources: [rfc-3986, cisa-phishing]
   moral: The site's name ends at the first single slash.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-008
   type: links
@@ -276,7 +278,8 @@
     you know is real.
   sources: [cisa-phishing, ftc-phishing]
   moral: The domain after the @ is the sender.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-009
   type: links
@@ -298,7 +301,8 @@
     not ridgeport-parking.example.
   sources: [ftc-qr-codes]
   moral: Read the address a QR code offers before you go.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-010
   type: links
@@ -317,4 +321,5 @@
     query after ?, the fragment after #) is a place on that same site, whatever names it holds.
   sources: [rfc-3986]
   moral: Find the host first; the rest is decoration.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

@@ -95,7 +95,8 @@
     store it offline, so recovery doesn't depend on the attacker at all.
   sources: [cisa-ransomware-faq]
   moral: A backup is a better plan than a ransom.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-006
   type: real-risks
@@ -114,7 +115,8 @@
     defense to use before anything goes wrong.
   sources: [ftc-credit-freeze]
   moral: A credit freeze is free and harmless; use it early.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-007
   type: real-risks
@@ -133,7 +135,8 @@
     unfamiliar sites.
   sources: [ftc-malware, ftc-phone]
   moral: A phone is a computer in your pocket.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-008
   type: real-risks
@@ -154,7 +157,8 @@
     security software and run a scan, or ask someone you trust.
   sources: [ftc-tech-support]
   moral: Real tech support doesn't call you first.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-009
   type: real-risks
@@ -175,4 +179,5 @@
     loses the money.
   sources: [ftc-gift-cards]
   moral: Act fast; the card company may still stop it.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

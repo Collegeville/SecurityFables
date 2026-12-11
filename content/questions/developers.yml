@@ -127,7 +127,8 @@
     a full database error under A10, Mishandling of Exceptional Conditions.
   sources: [owasp-error-handling, owasp-top10-2025-a10]
   moral: Tell users little, log a lot.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-007
   type: developers
@@ -149,7 +150,8 @@
     makes it useless.
   sources: [owasp-secrets]
   moral: A leaked key is a burned key; revoke it.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-008
   type: developers
@@ -168,7 +170,8 @@
     these protections and that filtering alone is insufficient.
   sources: [owasp-xss]
   moral: Encode on the way out, for where it lands.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-009
   type: developers
@@ -187,7 +190,8 @@
     from official sources. A fix does you no good until you know you need it and upgrade.
   sources: [owasp-top10-2025-a03]
   moral: You're responsible for the code you didn't write, too.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-010
   type: developers
@@ -210,4 +214,5 @@
     advises against forced periodic password changes.
   sources: [owasp-top10-2025-a07, nist-800-63b-4]
   moral: Unlimited guesses are an open door.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

@@ -170,7 +170,8 @@
     the email, and this one comes from freemail.example, not bluepine.example.
   sources: [ftc-gift-cards]
   moral: A gift card request is the scam, whoever seems to send it.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-007
   type: phishing
@@ -189,7 +190,8 @@
     the company through a phone number or website you know is real.
   sources: [ftc-phishing]
   moral: Update payment details where you'd go anyway, not where the email sends you.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-008
   type: phishing
@@ -211,7 +213,8 @@
     up.
   sources: [ftc-voice-cloning]
   moral: Call back on a number you know.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-009
   type: phishing
@@ -232,7 +235,8 @@
     something is wrong, update your security software and run a scan, or ask someone you trust.
   sources: [ftc-tech-support]
   moral: A warning with a phone number is the scam.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-010
   type: phishing
@@ -258,4 +262,5 @@
     need a link to be phishing; a phone number works too.
   sources: [ftc-phishing, ftc-tech-support]
   moral: The number in a surprise bill is the scammer's.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

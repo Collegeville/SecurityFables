@@ -264,3 +264,138 @@
   moral: The number in a surprise bill is the scammer's.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 3: drafts for Mike's review (2026-12-11).
+
+- id: ph-011
+  type: phishing
+  style: scene
+  prompt: >
+    Three months ago you met Sam on a dating app. Sam works overseas, the video calls never seem to
+    connect, and you've never met. Now Sam asks you to wire 2,000 for a plane ticket to finally
+    visit, and offers to show you a cryptocurrency investment that's "doing really well".
+  choices:
+    - text: "Don't send money or invest; never send money to someone you haven't met in person, and talk it over with a friend or relative you trust."
+      best: true
+    - text: "Send it; after three months of daily messages, you know Sam well."
+    - text: "Send half now and half when Sam arrives."
+    - text: "Skip the plane ticket, but try the investment, since that would make you money."
+  research_shows: >
+    The FTC describes romance scammers who say they can't meet in person because they live or
+    work far away, then ask for money for travel and other needs, by wire or other hard-to-reverse
+    methods; some offer to help you start investing in cryptocurrency. Its advice: never send money
+    or gifts to a sweetheart you haven't met in person, and talk to someone you trust. It also
+    suggests searching for the profile picture to see whether it appears under other names.
+  sources: [ftc-romance, ftc-crypto]
+  moral: Never send money to someone you've only met online.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ph-012
+  type: phishing
+  style: spot-the-flaw
+  prompt: >
+    You applied for several remote jobs last week. This email arrives.
+  scene:
+    kind: email
+    from: "Hiring Team <hr@brightloom-careers.example>"
+    subject: "Offer: remote office assistant"
+    body: "You're hired! We're mailing you a check for 2,400. Deposit it, keep 300 as your first week's pay, and send the other 2,100 to our equipment supplier so they can ship your laptop."
+  ask: What gives it away?
+  choices:
+    - text: "A new employer sending you a check and asking you to send part of the money on; when the check bounces, the bank will want the full amount back from you."
+      best: true
+    - text: "Nothing; the check covers the cost, so you can't lose."
+    - text: "Only that the job is remote."
+    - text: "Nothing, as long as you wait until the check clears before sending money."
+  research_shows: >
+    The FTC says no honest potential employer will ever send you a check to deposit and then tell
+    you to send on part of the money. The check will ultimately bounce, and the bank will want you
+    to repay the full amount. Honest employers also never ask you to pay to get a job. Before
+    accepting, search the company's name with words like "scam" or "complaint".
+  sources: [ftc-job-scams]
+  moral: A paycheck that comes with a refund request is the scam.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ph-013
+  type: phishing
+  style: assumption-check
+  prompt: "If your caller ID shows the name and number of a government agency, the call really is from that agency."
+  choices:
+    - text: "No. Caller ID can be faked; hang up and call the agency at a number you know is correct."
+      best: true
+    - text: "Yes. Phone companies don't let anyone use a government agency's number."
+    - text: "Yes, as long as the caller also knows your address."
+    - text: "No. Government agencies never contact anyone, by any means."
+  research_shows: >
+    The FTC's advice is: don't trust your caller ID. It can be faked, and the caller could be
+    anyone, calling from anywhere. Government agencies won't call, email or text to ask for money
+    or personal information, and none will demand payment by wire, gift card, cryptocurrency or a
+    payment app. Hang up and call the agency at a number you know is right. An address is easy to
+    find, so knowing it proves nothing.
+  sources: [ftc-government-impersonation]
+  moral: Caller ID shows what the caller typed.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ph-014
+  type: phishing
+  style: scene
+  prompt: >
+    This email comes from your friend Jordan's usual address, one you've traded email with for
+    years.
+  scene:
+    kind: email
+    from: "Jordan Lee <jordan-lee@mailbox.example>"
+    subject: "Urgent, please help"
+    body: "I'm stuck at the airport abroad and my wallet was stolen. Can you send 600 by payment app so I can get home? I can't take calls right now. I'll pay you back as soon as I'm home."
+  choices:
+    - text: "Reach Jordan some other way, such as a phone number you already have; the email account may have been taken over."
+      best: true
+    - text: "Send the money; it's Jordan's real address, so it's really Jordan."
+    - text: "Reply to the email and ask a question only Jordan would know."
+    - text: "Send a smaller amount, just in case."
+  research_shows: >
+    A message from a friend's real address can still be a scam if the account was taken over. The
+    FTC's advice after an account is hacked is to warn friends and family to ignore pleas for help
+    or money that seem to come from it, and it notes that scammers who get into an email account
+    send their scams to the owner's contacts. A reply goes to the same account, so check with
+    Jordan through a number or channel you already know.
+  sources: [ftc-hacked-account, ftc-invite-scam]
+  moral: A friend's real address can carry a stranger's message.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ph-015
+  type: phishing
+  style: spot-the-flaw
+  prompt: >
+    You didn't enter any contest. This text message arrives.
+  scene:
+    kind: text
+    from: "+1 555 0163"
+    body: "Congratulations! You've won a 500 shopping voucher. Pay the 4.95 shipping fee within 1 hour to claim it:"
+    links:
+      - text: "https://prize-claims.example/c/7731"
+        href: "https://prize-claims.example/c/7731"
+  ask: What is the hook?
+  choices:
+    - text: "A prize you have to pay to receive; real prizes are free, so a fee, even a small one, means it's a scam."
+      best: true
+    - text: "Nothing; 4.95 is a fair price for shipping a 500 prize."
+    - text: "Only that the deadline is short; with a day to decide it would be fine."
+    - text: "Nothing, as long as you pay by card."
+  research_shows: >
+    The FTC is blunt: if you have to pay to get your prize, it's a scam. Fees for shipping and
+    handling or taxes are a sign of a scammer, and so is pressure to act now. Don't click links in
+    unexpected prize messages, and never give a card or bank number to claim a prize. The small fee
+    gets your card number, which is worth far more than 4.95 to a scammer.
+  link_claims:
+    - link: 1
+      host: prize-claims.example
+      is: true
+  sources: [ftc-prize-scams]
+  moral: A prize that costs money isn't a prize.
+  review: reviewed
+  reviewed_by: MAH

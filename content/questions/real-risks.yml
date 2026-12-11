@@ -181,3 +181,113 @@
   moral: Act fast; the card company may still stop it.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 3: drafts for Mike's review (2026-12-11).
+
+- id: rr-010
+  type: real-risks
+  style: scene
+  prompt: >
+    This email arrives. The password in it is real: you used it on a few sites years ago.
+  scene:
+    kind: email
+    from: "Unknown <watcher7731@anonmail.example>"
+    subject: "I know your password"
+    body: "Your password is bluefinch1987. I put software on your computer and recorded you through your webcam. Pay 1,200 in cryptocurrency within 48 hours or I send the video to all your contacts."
+  choices:
+    - text: "Don't pay; delete it. It's a mass scam using a password from an old breach. Change that password anywhere you still use it."
+      best: true
+    - text: "Pay; they clearly have access to your computer, since they know your password."
+    - text: "Reply and ask for proof before deciding."
+    - text: "Ignore it and keep using that password, since it's old."
+  research_shows: >
+    The FTC describes these blackmail emails: they claim the sender hacked your computer and
+    recorded you, and demand cryptocurrency. It calls the claims about your computer or webcam
+    "all talk". The sender may really know an old or recent password, likely from a data breach,
+    and includes it to seem convincing. Its advice: don't pay, delete the message, update that
+    password and consider updating others too.
+  sources: [ftc-blackmail-email]
+  moral: An old password is not a camera.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: rr-011
+  type: real-risks
+  style: assumption-check
+  prompt: "Fun online quizzes that ask about your first car or your high school are harmless."
+  choices:
+    - text: "No. Those are common security questions, so the answers can help someone get into your accounts; skip the quizzes or don't answer truthfully."
+      best: true
+    - text: "Yes. Nobody could use answers that trivial."
+    - text: "Yes, as long as your profile is set to friends only."
+    - text: "No. Online quizzes install malware just by being opened."
+  research_shows: >
+    The FTC points out that online quizzes often ask the same questions used for account security,
+    such as your first car or the high school you attended. Its advice is to steer clear of them or
+    not answer truthfully, and to treat security-question answers like extra passwords: random,
+    long, and kept in a password manager.
+  sources: [ftc-online-quiz]
+  moral: A quiz answer can be a password hint.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: rr-012
+  type: real-risks
+  style: assumption-check
+  prompt: "A small business with a handful of employees is too small for cybercriminals to bother with."
+  choices:
+    - text: "No. Criminals target companies of all sizes; small ones still need regular backups kept off the network, prompt updates and limited access."
+      best: true
+    - text: "Yes. Attackers only go after large companies with large budgets."
+    - text: "Yes, as long as the business has no website."
+    - text: "No. Small businesses are the only ones criminals target."
+  research_shows: >
+    The FTC's guidance for small businesses says plainly that cybercriminals target companies of
+    all sizes. Its basics: back up important files regularly and keep backups off the network,
+    turn on automatic updates, and limit access to sensitive information to the people who need it
+    for their jobs.
+  sources: [ftc-small-business]
+  moral: Small isn't invisible.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: rr-013
+  type: real-risks
+  style: assumption-check
+  prompt: "When you buy from an online store you don't know, paying by wire or payment app is safer than giving them a credit card number."
+  choices:
+    - text: "No. A credit card best protects you if the order never comes, because you can dispute the charge; wires and payment apps are hard to get back."
+      best: true
+    - text: "Yes. The store never sees your card number, so nothing can go wrong."
+    - text: "Yes, because wires are checked by the bank."
+    - text: "No. You should never buy anything online at all."
+  research_shows: >
+    Here the familiar option is the safe one. The FTC says paying by credit card best protects you
+    and your money if it's a scam or something goes wrong, since you may be able to dispute the
+    charge. Scammers ask for gift cards, wires, payment apps or cryptocurrency because that money
+    is hard to get back. Before buying from an unfamiliar seller, search its name with "scam" or
+    "complaint".
+  sources: [ftc-online-shopping, ftc-social-media-ads]
+  moral: With a stranger's store, a credit card is your safety net.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: rr-014
+  type: real-risks
+  style: assumption-check
+  prompt: "A cryptocurrency platform that guarantees 20 percent returns a month is a sign of a solid investment."
+  choices:
+    - text: "No. Only scammers guarantee profits or big returns; no one can promise them."
+      best: true
+    - text: "Yes. A guarantee means the risk is covered."
+    - text: "Yes, if the platform shows a chart of past returns."
+    - text: "No, but 5 percent a month guaranteed would be believable."
+  research_shows: >
+    The FTC's advice is direct: only scammers guarantee profits or big returns, and nobody can make
+    those guarantees. Such pitches often start on social media or dating apps. Before investing,
+    search the company or person's name with words like "scam", and be wary of big claims with no
+    details about how the money is made.
+  sources: [ftc-crypto]
+  moral: A guaranteed return is a guaranteed warning.
+  review: reviewed
+  reviewed_by: MAH

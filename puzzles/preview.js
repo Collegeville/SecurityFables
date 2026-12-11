@@ -2032,6 +2032,1139 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0018",
+   "serial": 18,
+   "date": "2026-12-31",
+   "difficulty": 4,
+   "capstone": false,
+   "level": 4,
+   "parts": [
+    {
+     "id": "sf-d-0018a",
+     "qid": "ph-011",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "scene",
+     "label": "Phishing",
+     "lead": "The situation",
+     "prompt": "Three months ago you met Sam on a dating app. Sam works overseas, the video calls never seem to connect, and you've never met. Now Sam asks you to wire 2,000 for a plane ticket to finally visit, and offers to show you a cryptocurrency investment that's \"doing really well\".",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Skip the plane ticket, but try the investment, since that would make you money.",
+      "Send it; after three months of daily messages, you know Sam well.",
+      "Send half now and half when Sam arrives.",
+      "Don't send money or invest; never send money to someone you haven't met in person, and talk it over with a friend or relative you trust."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "The FTC describes romance scammers who say they can't meet in person because they live or work far away, then ask for money for travel and other needs, by wire or other hard-to-reverse methods; some offer to help you start investing in cryptocurrency. Its advice: never send money or gifts to a sweetheart you haven't met in person, and talk to someone you trust. It also suggests searching for the profile picture to see whether it appears under other names.",
+     "sources": [
+      {
+       "id": "ftc-romance",
+       "citation": "Federal Trade Commission. \"What To Know About Romance Scams.\" Consumer Advice, August 2022.",
+       "url": "https://consumer.ftc.gov/articles/what-know-about-romance-scams"
+      },
+      {
+       "id": "ftc-crypto",
+       "citation": "Federal Trade Commission. \"What To Know About Cryptocurrency and Scams.\" Consumer Advice, May 2022.",
+       "url": "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams"
+      }
+     ],
+     "moral": "Never send money to someone you've only met online.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0018b",
+     "qid": "pw-012",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "scene",
+     "label": "Passwords and Sign-in",
+     "lead": "The situation",
+     "prompt": "Your phone suddenly shows \"No service\": no calls, no texts, no data, though people nearby on the same carrier are fine. A few minutes later, on your laptop, an email says your SIM card was activated on a new device.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Restart the phone and wait until tomorrow; outages fix themselves.",
+      "Reply to the email to say you didn't make the change.",
+      "Ignore the email; your phone is still in your hand, so nobody can have your number.",
+      "Contact your carrier right away, from another phone, to take back your number; then change your passwords and check your bank accounts."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "The FTC describes SIM swaps: a scammer gets your carrier to move your phone number to a SIM they control, often to receive your sign-in codes. The signs are sudden loss of service and an unexpected notice that your SIM was activated on a new device. Contact your carrier immediately to take back your number, then change account passwords and check financial accounts. To prevent it, set up a PIN or password with your carrier, and use an authenticator app or security key instead of text codes for important accounts.",
+     "sources": [
+      {
+       "id": "ftc-sim-swap",
+       "citation": "Federal Trade Commission. \"SIM Swap Scams: How to Protect Yourself.\" Consumer Alert, October 23, 2019.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2019/10/sim-swap-scams-how-protect-yourself"
+      }
+     ],
+     "moral": "Your number can be stolen without touching your phone.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0018c",
+     "qid": "ln-011",
+     "kind": "choice",
+     "type": "links",
+     "style": "scene",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "Northfield Outfitters sells jackets at northfieldoutfitters.example. You tap a social media ad for their jackets at 85 percent off, and this page opens.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Buy, since the page uses https.",
+      "Buy now; the page uses the brand's name and the ad was on a big platform.",
+      "Buy, but pay with a gift card so the store never sees your card number.",
+      "Don't buy; the site isn't northfieldoutfitters.example, and the seller may not be the brand at all. Search the seller's name with scam or complaint first, and pay only by credit card."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "The FTC warns that scammers impersonate real companies in social media ads with steep discounts, leading to fake sites that send a knockoff or nothing. Don't assume the seller is the brand named in the ad: check who is selling and search its name with scam, complaint or review. Pay by credit card, which best protects you; only scammers demand gift cards, wires, payment apps or cryptocurrency. This page is at northfield-outlet-deals.example.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-page\"><p class=\"sf-tag\">Illustration: a web page (a drawing, not a working form)</p><p class=\"sf-bar\"><code>https://northfield-outlet-deals.example/jackets</code></p><p class=\"sf-title\">Northfield Outfitters Winter Clearance: 85% off</p><p class=\"sf-body\">Every jacket 85% off, today only. Checkout accepts payment apps and gift cards.</p><div class=\"sf-fake\" aria-hidden=\"true\"><span>Email</span><span>Password</span><span class=\"sf-fake-button\">Sign in</span></div></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-social-media-ads",
+       "citation": "Federal Trade Commission. \"That social media ad with super low prices on well-known brands could be a scam.\" Consumer Alert, August 26, 2025.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2025/08/social-media-ad-super-low-prices-well-known-brands-could-be-scam"
+      },
+      {
+       "id": "ftc-online-shopping",
+       "citation": "Federal Trade Commission. \"Online Shopping.\" Consumer Advice, May 2023.",
+       "url": "https://consumer.ftc.gov/articles/online-shopping"
+      }
+     ],
+     "moral": "The name in an ad isn't the seller; the address is.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0018d",
+     "qid": "up-010",
+     "kind": "choice",
+     "type": "updates",
+     "style": "scene",
+     "label": "Updates and Devices",
+     "lead": "The situation",
+     "prompt": "You install a simple flashlight app. On first launch it asks for access to your contacts, your location and your photos.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Allow it now and change your phone's passcode later.",
+      "Deny the access it doesn't need, or delete the app; a flashlight has no use for your contacts, location or photos.",
+      "Allow everything; apps need these to run.",
+      "Allow everything, since you got it from a real app store."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "The FTC notes that some apps ask for access to your location, contacts or photos. Its advice: check your phone's privacy settings to see what each app can access, and consider turning off unnecessary permissions or deleting apps that request a lot of permissions they don't need to function.",
+     "sources": [
+      {
+       "id": "ftc-apps-data",
+       "citation": "Federal Trade Commission. \"How Websites and Apps Collect and Use Your Information.\" Consumer Advice, September 2023.",
+       "url": "https://consumer.ftc.gov/articles/how-websites-and-apps-collect-and-use-your-information"
+      }
+     ],
+     "moral": "An app gets only what its job needs.",
+     "review": "reviewed"
+    }
+   ],
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0019",
+   "serial": 19,
+   "date": "2027-01-01",
+   "difficulty": 5,
+   "capstone": false,
+   "level": 5,
+   "parts": [
+    {
+     "id": "sf-d-0019a",
+     "qid": "rr-010",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "scene",
+     "label": "Real or Imagined",
+     "lead": "The situation",
+     "prompt": "This email arrives. The password in it is real: you used it on a few sites years ago.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Don't pay; delete it. It's a mass scam using a password from an old breach. Change that password anywhere you still use it.",
+      "Reply and ask for proof before deciding.",
+      "Pay; they clearly have access to your computer, since they know your password.",
+      "Ignore it and keep using that password, since it's old."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "The FTC describes these blackmail emails: they claim the sender hacked your computer and recorded you, and demand cryptocurrency. It calls the claims about your computer or webcam \"all talk\". The sender may really know an old or recent password, likely from a data breach, and includes it to seem convincing. Its advice: don't pay, delete the message, update that password and consider updating others too.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Unknown &lt;watcher7731@anonmail.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> I know your password</p><p class=\"sf-body\">Your password is bluefinch1987. I put software on your computer and recorded you through your webcam. Pay 1,200 in cryptocurrency within 48 hours or I send the video to all your contacts.</p></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-blackmail-email",
+       "citation": "Federal Trade Commission. \"Scam emails demand Bitcoin, threaten blackmail.\" Consumer Alert, April 29, 2020.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2020/04/scam-emails-demand-bitcoin-threaten-blackmail"
+      }
+     ],
+     "moral": "An old password is not a camera.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0019b",
+     "qid": "dv-010",
+     "kind": "choice",
+     "type": "developers",
+     "style": "scene",
+     "label": "For Developers",
+     "lead": "The situation",
+     "prompt": "Your app's logs show thousands of sign-in attempts an hour across many accounts, each trying an email and password pair that matches a breach at another site. The sign-in page allows unlimited attempts.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Make the error say whether the email or the password was wrong, so real users can fix typos faster.",
+      "Force every user to change their password every 30 days.",
+      "Limit or increasingly delay failed attempts, offer multifactor sign-in, check passwords against breach lists, and alert on these patterns.",
+      "Nothing; users who reuse passwords are responsible for their own accounts."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "This is credential stuffing, which OWASP's Top 10:2025 lists under A07, Authentication Failures. OWASP advises limiting or increasingly delaying failed sign-ins, multifactor authentication to stop automated attacks, checking passwords against lists of breached ones, and logging failures with alerts. NIST also requires sites to rate-limit failed attempts, and advises against forced periodic password changes.",
+     "sources": [
+      {
+       "id": "owasp-top10-2025-a07",
+       "citation": "OWASP Foundation. \"A07:2025 Authentication Failures.\" OWASP Top 10:2025.",
+       "url": "https://top10.owasp.org/2025/A07_2025-Authentication_Failures/"
+      },
+      {
+       "id": "nist-800-63b-4",
+       "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+       "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+      }
+     ],
+     "moral": "Unlimited guesses are an open door.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0019c",
+     "qid": "ph-012",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "spot-the-flaw",
+     "label": "Phishing",
+     "lead": "Look closely",
+     "prompt": "You applied for several remote jobs last week. This email arrives.",
+     "ask": "What gives it away?",
+     "choices": [
+      "Nothing; the check covers the cost, so you can't lose.",
+      "Nothing, as long as you wait until the check clears before sending money.",
+      "A new employer sending you a check and asking you to send part of the money on; when the check bounces, the bank will want the full amount back from you.",
+      "Only that the job is remote."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The FTC says no honest potential employer will ever send you a check to deposit and then tell you to send on part of the money. The check will ultimately bounce, and the bank will want you to repay the full amount. Honest employers also never ask you to pay to get a job. Before accepting, search the company's name with words like \"scam\" or \"complaint\".",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Hiring Team &lt;hr@brightloom-careers.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Offer: remote office assistant</p><p class=\"sf-body\">You're hired! We're mailing you a check for 2,400. Deposit it, keep 300 as your first week's pay, and send the other 2,100 to our equipment supplier so they can ship your laptop.</p></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-job-scams",
+       "citation": "Federal Trade Commission. \"Job Scams.\" Consumer Advice, March 2023.",
+       "url": "https://consumer.ftc.gov/articles/job-scams"
+      }
+     ],
+     "moral": "A paycheck that comes with a refund request is the scam.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0019d",
+     "qid": "pw-013",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "spot-the-flaw",
+     "label": "Passwords and Sign-in",
+     "lead": "Look closely",
+     "prompt": "You got back into your hacked email account and changed the password. Its settings now show: two-factor sign-in is off; the recovery phone is a number you don't recognize; a rule forwards a copy of every message to an address you don't know; and the account is signed in on three devices.",
+     "ask": "What's still wrong?",
+     "choices": [
+      "Only the forwarding rule; the rest is normal.",
+      "Nothing; the new password locks the intruder out.",
+      "Everything else: remove the unknown recovery phone and the forwarding rule, sign out of all devices, and turn on two-factor sign-in.",
+      "Only the devices; recovery numbers don't matter once the password is changed."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's checklist after recovering a hacked account goes beyond the password: sign out of all devices so anyone still signed in gets kicked out, turn on two-factor authentication, make sure the recovery email addresses and phone numbers are ones you entered and can use, and delete forwarding rules you didn't create. An intruder's recovery number would let them reset the new password, and a forwarding rule keeps sending them your mail.",
+     "sources": [
+      {
+       "id": "ftc-hacked-account",
+       "citation": "Federal Trade Commission. \"How To Recover Your Hacked Email or Social Media Account.\" Consumer Advice, August 2023.",
+       "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+      }
+     ],
+     "moral": "Changing the password is the first step, not the last.",
+     "review": "reviewed"
+    }
+   ],
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0020",
+   "serial": 20,
+   "date": "2027-01-02",
+   "difficulty": 6,
+   "capstone": false,
+   "level": 6,
+   "parts": [
+    {
+     "id": "sf-d-0020a",
+     "qid": "ln-012",
+     "kind": "choice",
+     "type": "links",
+     "style": "spot-the-flaw",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "North Bank's website is northbank.example. This email's link is long and full of codes.",
+     "ask": "Which site does the link really open?",
+     "choices": [
+      "northbank.example; everything after the first single slash is a path and query on the bank's own site, however long.",
+      "It can't be told from the address.",
+      "A tracking company's site, because of the codes after the question mark.",
+      "No site; an address that long can't be real."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "Here the host is northbank.example. The standard for web addresses (RFC 3986) puts the host between // and the next slash, question mark or #; the path and the query after ? come after it and don't change which site opens. Long, messy links are common in real marketing email. Being the real site is still no reason to sign in from an email: going to the site yourself is always fine.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> North Bank &lt;offers@northbank.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Your December rewards</p><p class=\"sf-body\">See this month's rewards offers.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://northbank.example/rewards/december?src=email&amp;campaign=holiday-2026&amp;ref=88213\">See offers</span></p><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://northbank.example/rewards/december?src=email&amp;campaign=holiday-2026&amp;ref=88213</code></span></p></div>"
+     },
+     "sources": [
+      {
+       "id": "rfc-3986",
+       "citation": "Berners-Lee, T., Fielding, R., and Masinter, L. \"Uniform Resource Identifier (URI): Generic Syntax.\" RFC 3986 (STD 66), 2005.",
+       "url": "https://www.rfc-editor.org/rfc/rfc3986"
+      }
+     ],
+     "moral": "Long isn't fake; find the host.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0020b",
+     "qid": "up-011",
+     "kind": "choice",
+     "type": "updates",
+     "style": "scene",
+     "label": "Updates and Devices",
+     "lead": "The situation",
+     "prompt": "You're selling your old phone online. You've already deleted your photos, messages and apps by hand.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Nothing more; deleting the files by hand removed everything.",
+      "Back it up, remove it from your accounts' trusted devices, take out the SIM and any memory card, and reset it to factory settings.",
+      "Just take out the SIM card; that's where your data is.",
+      "Sign out of your email app, then ship it."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's steps before getting rid of a phone are: back it up; remove the SIM card and any SD card; remove the phone from the trusted-device lists of accounts that use multifactor sign-in; and restore it to factory settings, which erases contacts, messages, photos, passwords and other personal information. A factory reset is the step that erases the phone as a whole.",
+     "sources": [
+      {
+       "id": "ftc-upgrade-phone",
+       "citation": "Federal Trade Commission. \"What to know before you upgrade your phone. And how to protect your new one.\" Consumer Alert, January 3, 2025.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2025/01/what-know-you-upgrade-your-phone-how-protect-your-new-one"
+      },
+      {
+       "id": "ftc-old-phone",
+       "citation": "Federal Trade Commission. \"How To Remove Your Personal Information Before You Get Rid of Your Phone.\" Consumer Advice, July 2022.",
+       "url": "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-phone"
+      }
+     ],
+     "moral": "Reset before you resell.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0020c",
+     "qid": "rr-011",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "assumption-check",
+     "label": "Real or Imagined",
+     "lead": "Common belief",
+     "prompt": "Fun online quizzes that ask about your first car or your high school are harmless.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes. Nobody could use answers that trivial.",
+      "No. Online quizzes install malware just by being opened.",
+      "Yes, as long as your profile is set to friends only.",
+      "No. Those are common security questions, so the answers can help someone get into your accounts; skip the quizzes or don't answer truthfully."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "The FTC points out that online quizzes often ask the same questions used for account security, such as your first car or the high school you attended. Its advice is to steer clear of them or not answer truthfully, and to treat security-question answers like extra passwords: random, long, and kept in a password manager.",
+     "sources": [
+      {
+       "id": "ftc-online-quiz",
+       "citation": "Federal Trade Commission. \"Don't answer another online quiz question until you read this.\" Consumer Alert, January 11, 2023.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2023/01/dont-answer-another-online-quiz-question-until-you-read"
+      }
+     ],
+     "moral": "A quiz answer can be a password hint.",
+     "review": "reviewed"
+    }
+   ],
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0021",
+   "serial": 21,
+   "date": "2027-01-03",
+   "difficulty": 7,
+   "capstone": true,
+   "level": "capstone",
+   "parts": [
+    {
+     "id": "sf-d-0021a",
+     "qid": "dv-011",
+     "kind": "choice",
+     "type": "developers",
+     "style": "spot-the-flaw",
+     "label": "For Developers",
+     "lead": "Look closely",
+     "prompt": "A web app gives each visitor a session ID when they first arrive, and keeps using that same ID after they sign in.",
+     "ask": "What is the main flaw, or the best next step?",
+     "choices": [
+      "Only that the ID should be longer.",
+      "Nothing; the ID is random, so it doesn't matter when it was made.",
+      "Only that the ID should be shown in the address bar so users can check it.",
+      "Issue a new session ID at sign-in (and at any change in privileges), so an ID someone knew before sign-in is worthless after it."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's Session Management Cheat Sheet says the session ID must be renewed after any privilege level change, such as signing in, and calls this mandatory to prevent session fixation: if an attacker can plant or learn the ID before sign-in, keeping it lets them share the signed-in session. It also warns that IDs in addresses can leak.",
+     "sources": [
+      {
+       "id": "owasp-session",
+       "citation": "OWASP Cheat Sheet Series. \"Session Management Cheat Sheet.\"",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "New privileges, new session ID.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0021b",
+     "qid": "ph-013",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "assumption-check",
+     "label": "Phishing",
+     "lead": "Common belief",
+     "prompt": "If your caller ID shows the name and number of a government agency, the call really is from that agency.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "No. Government agencies never contact anyone, by any means.",
+      "Yes, as long as the caller also knows your address.",
+      "No. Caller ID can be faked; hang up and call the agency at a number you know is correct.",
+      "Yes. Phone companies don't let anyone use a government agency's number."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's advice is: don't trust your caller ID. It can be faked, and the caller could be anyone, calling from anywhere. Government agencies won't call, email or text to ask for money or personal information, and none will demand payment by wire, gift card, cryptocurrency or a payment app. Hang up and call the agency at a number you know is right. An address is easy to find, so knowing it proves nothing.",
+     "sources": [
+      {
+       "id": "ftc-government-impersonation",
+       "citation": "Federal Trade Commission. \"How To Avoid a Government Impersonation Scam.\" Consumer Advice, November 2023.",
+       "url": "https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam"
+      }
+     ],
+     "moral": "Caller ID shows what the caller typed.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0021c",
+     "qid": "pw-014",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "assumption-check",
+     "label": "Passwords and Sign-in",
+     "lead": "Common belief",
+     "prompt": "If you lose your phone, you lose every passkey on it and are locked out of those accounts for good.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "No. Passkeys are stored on the website, so the phone doesn't matter.",
+      "Yes, which is why passwords are safer than passkeys.",
+      "No. Passkeys usually sync through your passkey provider, so they're available on a new device you set up; if not, sites fall back to account recovery.",
+      "Yes. A passkey lives on one device only and can never be replaced."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The FIDO Alliance explains that when you set up a new device with the same passkey provider, your passkeys are synced and available there. If you still have the old device, you can use it to sign in on the new one. Without either, the site treats it as an ordinary account recovery, and a FIDO security key can serve as a backup credential. The site itself never holds the private part of a passkey.",
+     "sources": [
+      {
+       "id": "fido-passkeys",
+       "citation": "FIDO Alliance. \"Passkeys.\"",
+       "url": "https://fidoalliance.org/passkeys/"
+      }
+     ],
+     "moral": "A lost phone doesn't have to mean lost passkeys.",
+     "review": "reviewed"
+    }
+   ],
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0022",
+   "serial": 22,
+   "date": "2027-01-04",
+   "difficulty": 1,
+   "capstone": false,
+   "level": 1,
+   "parts": [
+    {
+     "id": "sf-d-0022a",
+     "qid": "ln-013",
+     "kind": "choice",
+     "type": "links",
+     "style": "spot-the-flaw",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "North Bank's website is northbank.example. You typed the address from memory, and this sign-in page opened. It looks just like the bank's.",
+     "ask": "Should you sign in here?",
+     "choices": [
+      "Yes: a hyphen is just punctuation, and browsers ignore it.",
+      "Yes, as long as it uses https.",
+      "No: north-bank.example, with a hyphen, is a different name from northbank.example. Close it and go to the bank's site a way you know is right, such as a bookmark.",
+      "Yes: it has the bank's name and looks the same."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "A hyphen makes a different domain name: north-bank.example and northbank.example are two separate names, and whoever registered the hyphenated one controls it. CISA lists addresses that are slightly off, lookalike names, as a sign of phishing, and the FTC's advice is to reach a company through a website you know is real. A copied design costs a scammer nothing.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-page\"><p class=\"sf-tag\">Illustration: a web page (a drawing, not a working form)</p><p class=\"sf-bar\"><code>https://north-bank.example/signin</code></p><p class=\"sf-title\">North Bank: sign in</p><p class=\"sf-body\">Welcome back. Sign in to your accounts.</p><div class=\"sf-fake\" aria-hidden=\"true\"><span>Email</span><span>Password</span><span class=\"sf-fake-button\">Sign in</span></div></div>"
+     },
+     "sources": [
+      {
+       "id": "cisa-phishing",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+       "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+      },
+      {
+       "id": "ftc-phishing",
+       "citation": "Federal Trade Commission. \"How To Recognize and Avoid Phishing Scams.\" Consumer Advice, September 2022.",
+       "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+      }
+     ],
+     "moral": "One hyphen, a different owner.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0022b",
+     "qid": "up-012",
+     "kind": "choice",
+     "type": "updates",
+     "style": "spot-the-flaw",
+     "label": "Updates and Devices",
+     "lead": "Look closely",
+     "prompt": "You open a recipe site, and before it shows anything, this check appears.",
+     "ask": "What is going on?",
+     "choices": [
+      "It's a fake check that has you paste and run a hidden command, which installs malware; real CAPTCHAs never ask you to run anything. Close the page.",
+      "Nothing, as long as the site uses https.",
+      "Nothing; it's a new, stronger kind of robot check.",
+      "It's fine on a home computer, but not on a work one."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "The FTC describes fake CAPTCHA pages whose \"security verification\" tells you to press keys that open a run box, paste a command the page has quietly copied, and run it. That installs malware that can steal email and banking logins. Real CAPTCHAs won't ask you to run commands on your device. If you already did: disconnect from the internet, run a security scan, and change passwords and turn on two-factor sign-in from a different device.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-page\"><p class=\"sf-tag\">Illustration: a web page (a drawing, not a working form)</p><p class=\"sf-bar\"><code>https://recipe-box.example/verify</code></p><p class=\"sf-title\">Verify you are human</p><p class=\"sf-body\">To prove you're not a robot: press the two keys shown to open the Run box, paste with Ctrl and V, then press Enter.</p><div class=\"sf-fake\" aria-hidden=\"true\"><span>Email</span><span>Password</span><span class=\"sf-fake-button\">Sign in</span></div></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-captcha-scam",
+       "citation": "Federal Trade Commission. \"How to spot a CAPTCHA scam.\" Consumer Alert, June 8, 2026.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2026/06/how-spot-captcha-scam"
+      }
+     ],
+     "moral": "A robot check never asks you to run a command.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0022c",
+     "qid": "rr-012",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "assumption-check",
+     "label": "Real or Imagined",
+     "lead": "Common belief",
+     "prompt": "A small business with a handful of employees is too small for cybercriminals to bother with.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "No. Criminals target companies of all sizes; small ones still need regular backups kept off the network, prompt updates and limited access.",
+      "Yes, as long as the business has no website.",
+      "No. Small businesses are the only ones criminals target.",
+      "Yes. Attackers only go after large companies with large budgets."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's guidance for small businesses says plainly that cybercriminals target companies of all sizes. Its basics: back up important files regularly and keep backups off the network, turn on automatic updates, and limit access to sensitive information to the people who need it for their jobs.",
+     "sources": [
+      {
+       "id": "ftc-small-business",
+       "citation": "Federal Trade Commission. \"Cybersecurity for Small Business.\" Business Guidance.",
+       "url": "https://www.ftc.gov/business-guidance/small-businesses/cybersecurity"
+      }
+     ],
+     "moral": "Small isn't invisible.",
+     "review": "reviewed"
+    }
+   ],
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0023",
+   "serial": 23,
+   "date": "2027-01-05",
+   "difficulty": 2,
+   "capstone": false,
+   "level": 2,
+   "parts": [
+    {
+     "id": "sf-d-0023a",
+     "qid": "dv-012",
+     "kind": "choice",
+     "type": "developers",
+     "style": "spot-the-flaw",
+     "label": "For Developers",
+     "lead": "Look closely",
+     "prompt": "An app's Sign out button deletes the session cookie in the browser. On the server, the session stays valid, and sessions never expire.",
+     "ask": "What is the main flaw, or the best next step?",
+     "choices": [
+      "Sign-out must end the session on the server, and every session needs idle and absolute timeouts enforced on the server.",
+      "Only that the cookie should be deleted twice.",
+      "Nothing; once the cookie is deleted, nobody can use the session.",
+      "Only that the button should be easier to find."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "OWASP says logout must invalidate the session at least on the server side, the part that matters for security, and that every session needs an idle timeout and an absolute timeout, enforced on the server. A copy of the session ID taken earlier still works if only the browser forgets it. OWASP's Top 10:2025 lists invalidating sessions on the server after logout under A01, Broken Access Control.",
+     "sources": [
+      {
+       "id": "owasp-session",
+       "citation": "OWASP Cheat Sheet Series. \"Session Management Cheat Sheet.\"",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      },
+      {
+       "id": "owasp-top10-2025-a01",
+       "citation": "OWASP Foundation. \"A01:2025 Broken Access Control.\" OWASP Top 10:2025.",
+       "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"
+      }
+     ],
+     "moral": "Sign-out happens on the server.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0023b",
+     "qid": "ph-014",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "scene",
+     "label": "Phishing",
+     "lead": "The situation",
+     "prompt": "This email comes from your friend Jordan's usual address, one you've traded email with for years.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Send a smaller amount, just in case.",
+      "Reply to the email and ask a question only Jordan would know.",
+      "Send the money; it's Jordan's real address, so it's really Jordan.",
+      "Reach Jordan some other way, such as a phone number you already have; the email account may have been taken over."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "A message from a friend's real address can still be a scam if the account was taken over. The FTC's advice after an account is hacked is to warn friends and family to ignore pleas for help or money that seem to come from it, and it notes that scammers who get into an email account send their scams to the owner's contacts. A reply goes to the same account, so check with Jordan through a number or channel you already know.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Jordan Lee &lt;jordan-lee@mailbox.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Urgent, please help</p><p class=\"sf-body\">I'm stuck at the airport abroad and my wallet was stolen. Can you send 600 by payment app so I can get home? I can't take calls right now. I'll pay you back as soon as I'm home.</p></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-hacked-account",
+       "citation": "Federal Trade Commission. \"How To Recover Your Hacked Email or Social Media Account.\" Consumer Advice, August 2023.",
+       "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+      },
+      {
+       "id": "ftc-invite-scam",
+       "citation": "Federal Trade Commission. \"Asked to enter your email address and password to open a party invite? That's a scam.\" Consumer Alert, May 26, 2026.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2026/05/asked-enter-your-email-address-and-password-open-party-invite-thats-scam"
+      }
+     ],
+     "moral": "A friend's real address can carry a stranger's message.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0023c",
+     "qid": "pw-015",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "spot-the-flaw",
+     "label": "Passwords and Sign-in",
+     "lead": "Look closely",
+     "prompt": "A sign-up page for Fernhill Library's online catalog shows these password rules.",
+     "ask": "What does current federal guidance say about these rules?",
+     "choices": [
+      "The limits are too tight: NIST says sites should allow passwords of at least 64 characters and accept spaces, so people can use long passphrases.",
+      "Nothing; a 12-character limit keeps passwords easy to remember.",
+      "Only that the page should also require a symbol.",
+      "Nothing; spaces make passwords weaker."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "NIST SP 800-63B-4 (2025) says verifiers should permit a maximum length of at least 64 characters, should accept all printing characters and the space, and shall check the whole password rather than cutting it short. Length is what makes a password strong, and spaces let people use passphrases. NIST also requires at least 15 characters for a password used on its own, so a 12-character cap rules out a long enough one.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-page\"><p class=\"sf-tag\">Illustration: a web page (a drawing, not a working form)</p><p class=\"sf-bar\"><code>https://catalog.fernhill-library.example/join</code></p><p class=\"sf-title\">Create your library account</p><p class=\"sf-body\">Your password must be 8 to 12 characters long. Spaces are not allowed.</p><div class=\"sf-fake\" aria-hidden=\"true\"><span>Email</span><span>Password</span><span class=\"sf-fake-button\">Sign in</span></div></div>"
+     },
+     "sources": [
+      {
+       "id": "nist-800-63b-4",
+       "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+       "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+      }
+     ],
+     "moral": "Don't cap the length; it's what makes passwords strong.",
+     "review": "reviewed"
+    }
+   ],
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0024",
+   "serial": 24,
+   "date": "2027-01-06",
+   "difficulty": 3,
+   "capstone": false,
+   "level": 3,
+   "parts": [
+    {
+     "id": "sf-d-0024a",
+     "qid": "ln-014",
+     "kind": "choice",
+     "type": "links",
+     "style": "scene",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "You need North Bank's customer service number, so you search for \"North Bank customer service\". The first result is marked Sponsored and goes to northbank-help-line.example, with a phone number in large type. North Bank's own site is northbank.example.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Skip the ad; use the number on your bank card or statement, or find it on northbank.example yourself.",
+      "Call the number; the top result in a search is the official one.",
+      "Open the ad's site and sign in there to chat with support.",
+      "Call the number; ads are checked before they run."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "The FTC warns that scammers impersonate well-known businesses in ads, including in search results, hoping you'll click because the ad looks real. A sponsored result was paid for by whoever placed it. The FTC's advice for reaching a company is to use a phone number or website you know is real, such as the number on your card.",
+     "sources": [
+      {
+       "id": "ftc-imposter-ads",
+       "citation": "Federal Trade Commission. \"Tell the FTC about imposter ads online.\" Consumer Alert, November 2, 2026.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/tell-ftc-about-imposter-ads-online"
+      },
+      {
+       "id": "ftc-phishing",
+       "citation": "Federal Trade Commission. \"How To Recognize and Avoid Phishing Scams.\" Consumer Advice, September 2022.",
+       "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+      }
+     ],
+     "moral": "An ad can buy the top spot; your card already has the number.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0024b",
+     "qid": "up-013",
+     "kind": "choice",
+     "type": "updates",
+     "style": "scene",
+     "label": "Updates and Devices",
+     "lead": "The situation",
+     "prompt": "You open a news site for the first time. Your browser asks whether to let it use your camera, your microphone and your location.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Allow them, but cover the camera with tape.",
+      "Block them; give a site camera, microphone or location access only when it needs it to work, such as a video call you started.",
+      "Allow them; sites ask only for what they need.",
+      "Allow them, since you can always change your mind next year."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "CISA's browser tips say not to give websites access to your location, camera or microphone unless that's required for the site to function properly. A news page works fine without them. A video-call site you chose to use is the kind of case where allowing the camera and microphone makes sense.",
+     "sources": [
+      {
+       "id": "cisa-browser-tips",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Tips to Stay Safe while Surfing the Web, Part 1: Web Browser Settings.\" Training resource.",
+       "url": "https://www.cisa.gov/resources-tools/training/tips-stay-safe-while-surfing-web-part-1-web-browser-settings"
+      }
+     ],
+     "moral": "Allow the camera for the call, not for the news.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0024c",
+     "qid": "rr-013",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "assumption-check",
+     "label": "Real or Imagined",
+     "lead": "Common belief",
+     "prompt": "When you buy from an online store you don't know, paying by wire or payment app is safer than giving them a credit card number.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "No. A credit card best protects you if the order never comes, because you can dispute the charge; wires and payment apps are hard to get back.",
+      "Yes. The store never sees your card number, so nothing can go wrong.",
+      "Yes, because wires are checked by the bank.",
+      "No. You should never buy anything online at all."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "Here the familiar option is the safe one. The FTC says paying by credit card best protects you and your money if it's a scam or something goes wrong, since you may be able to dispute the charge. Scammers ask for gift cards, wires, payment apps or cryptocurrency because that money is hard to get back. Before buying from an unfamiliar seller, search its name with \"scam\" or \"complaint\".",
+     "sources": [
+      {
+       "id": "ftc-online-shopping",
+       "citation": "Federal Trade Commission. \"Online Shopping.\" Consumer Advice, May 2023.",
+       "url": "https://consumer.ftc.gov/articles/online-shopping"
+      },
+      {
+       "id": "ftc-social-media-ads",
+       "citation": "Federal Trade Commission. \"That social media ad with super low prices on well-known brands could be a scam.\" Consumer Alert, August 26, 2025.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2025/08/social-media-ad-super-low-prices-well-known-brands-could-be-scam"
+      }
+     ],
+     "moral": "With a stranger's store, a credit card is your safety net.",
+     "review": "reviewed"
+    }
+   ],
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0025",
+   "serial": 25,
+   "date": "2027-01-07",
+   "difficulty": 4,
+   "capstone": false,
+   "level": 4,
+   "parts": [
+    {
+     "id": "sf-d-0025a",
+     "qid": "dv-013",
+     "kind": "choice",
+     "type": "developers",
+     "style": "scene",
+     "label": "For Developers",
+     "lead": "The situation",
+     "prompt": "To track down a sign-in bug, a teammate turned on logging of every request's full body and headers in production. You notice the logs now hold users' passwords and session cookies.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Keep it, but log only the passwords that failed.",
+      "Turn it off, remove the secrets from the stored logs, and log sign-in events (success, failure, who and when) without the secrets themselves.",
+      "Leave it on until the bug is fixed, then turn it off.",
+      "Leave it; the logs are on our own servers."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's Logging Cheat Sheet lists data that shouldn't be recorded directly, including authentication passwords, session identifiers, access tokens and encryption keys: remove, mask, hash or encrypt them. It does recommend logging authentication successes and failures, and restricting who can read logs. A failed password is often a typo of the real one.",
+     "sources": [
+      {
+       "id": "owasp-logging",
+       "citation": "OWASP Cheat Sheet Series. \"Logging Cheat Sheet.\"",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "Log the event, not the secret.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0025b",
+     "qid": "ph-015",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "spot-the-flaw",
+     "label": "Phishing",
+     "lead": "Look closely",
+     "prompt": "You didn't enter any contest. This text message arrives.",
+     "ask": "What is the hook?",
+     "choices": [
+      "Nothing, as long as you pay by card.",
+      "Nothing; 4.95 is a fair price for shipping a 500 prize.",
+      "A prize you have to pay to receive; real prizes are free, so a fee, even a small one, means it's a scam.",
+      "Only that the deadline is short; with a day to decide it would be fine."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The FTC is blunt: if you have to pay to get your prize, it's a scam. Fees for shipping and handling or taxes are a sign of a scammer, and so is pressure to act now. Don't click links in unexpected prize messages, and never give a card or bank number to claim a prize. The small fee gets your card number, which is worth far more than 4.95 to a scammer.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> +1 555 0163</p><div class=\"sf-bubble\"><p class=\"sf-body\">Congratulations! You've won a 500 shopping voucher. Pay the 4.95 shipping fee within 1 hour to claim it:</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://prize-claims.example/c/7731\">https://prize-claims.example/c/7731</span></p></div><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://prize-claims.example/c/7731</code></span></p></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-prize-scams",
+       "citation": "Federal Trade Commission. \"Fake Prize, Sweepstakes, and Lottery Scams.\" Consumer Advice, September 2025.",
+       "url": "https://consumer.ftc.gov/articles/fake-prize-sweepstakes-and-lottery-scams"
+      }
+     ],
+     "moral": "A prize that costs money isn't a prize.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0025c",
+     "qid": "pw-016",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "assumption-check",
+     "label": "Passwords and Sign-in",
+     "lead": "Common belief",
+     "prompt": "A favorite song lyric or famous quote makes an excellent passphrase, because it's long and easy to remember.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes. Any phrase over 15 characters is strong.",
+      "No. Use several random words, or let a password manager make one; a well-known phrase is predictable, however long it is.",
+      "No. Passphrases are always weaker than short, complex passwords.",
+      "Yes, as long as you replace the letter o with a zero."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "The FTC says a passphrase should consist of random words, and suggests letting the browser's password generator or a password manager create passwords. CISA describes a passphrase as four to seven unrelated words. NIST requires sites to reject commonly used and expected passwords, and a famous line is the sort of thing an attacker's list would include.",
+     "sources": [
+      {
+       "id": "ftc-protect-info",
+       "citation": "Federal Trade Commission. \"Protect Your Personal Information From Hackers and Scammers.\" Consumer Advice, November 2024.",
+       "url": "https://consumer.ftc.gov/articles/protect-your-personal-information-hackers-and-scammers"
+      },
+      {
+       "id": "cisa-passwords",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Use Strong Passwords.\" Secure Our World.",
+       "url": "https://www.cisa.gov/secure-our-world/use-strong-passwords"
+      },
+      {
+       "id": "nist-800-63b-4",
+       "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+       "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+      }
+     ],
+     "moral": "Random words beat famous ones.",
+     "review": "reviewed"
+    }
+   ],
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0026",
+   "serial": 26,
+   "date": "2027-01-08",
+   "difficulty": 5,
+   "capstone": false,
+   "level": 5,
+   "parts": [
+    {
+     "id": "sf-d-0026a",
+     "qid": "ln-015",
+     "kind": "choice",
+     "type": "links",
+     "style": "spot-the-flaw",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "A text says your friend Maya has invited you to her birthday dinner. Its link opens this page.",
+     "ask": "What's wrong?",
+     "choices": [
+      "Nothing, since you know Maya.",
+      "Only that it should ask for a phone number instead.",
+      "Nothing; invitation sites need your email to know who you are.",
+      "It wants your email password, which belongs only on your email provider's own site; don't enter it, and ask Maya directly."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "The FTC warns of \"you're invited\" texts and emails, sometimes naming someone you know as host, that ask you to enter your email username and password to see the details. The goal is to take over your email and send the same scam to your contacts. Don't click; confirm with the host directly. If you already entered your password, change it now and turn on two-factor sign-in. This page is at party-rsvp.example.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-page\"><p class=\"sf-tag\">Illustration: a web page (a drawing, not a working form)</p><p class=\"sf-bar\"><code>https://party-rsvp.example/invite</code></p><p class=\"sf-title\">You're invited! Maya's birthday dinner</p><p class=\"sf-body\">To see the time and place, sign in with your email address and your email password.</p><div class=\"sf-fake\" aria-hidden=\"true\"><span>Email</span><span>Password</span><span class=\"sf-fake-button\">Sign in</span></div></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-invite-scam",
+       "citation": "Federal Trade Commission. \"Asked to enter your email address and password to open a party invite? That's a scam.\" Consumer Alert, May 26, 2026.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2026/05/asked-enter-your-email-address-and-password-open-party-invite-thats-scam"
+      }
+     ],
+     "moral": "Your email password goes only to your email.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0026b",
+     "qid": "up-014",
+     "kind": "choice",
+     "type": "updates",
+     "style": "scene",
+     "label": "Updates and Devices",
+     "lead": "The situation",
+     "prompt": "You're switching to a new phone. Your bank and work accounts use an authenticator app on the old phone for sign-in codes. You plan to factory-reset the old phone tonight and set up the new one tomorrow.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Set up the authenticator on the new phone first and check you can sign in; then remove the old phone from your accounts and reset it.",
+      "Keep the old phone forever without resetting it, just in case.",
+      "Turn off two-factor sign-in on every account until the new phone is ready.",
+      "Reset the old phone tonight; the codes will move over by themselves."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's advice when upgrading is to set up your authenticator app on the new phone, remove the old phone from the trusted-device lists of accounts that use multifactor sign-in, and then restore the old phone to factory settings. Its guide to getting rid of a phone warns you may need to reactivate an authenticator app. Resetting first can leave you without the codes you need to get into your own accounts.",
+     "sources": [
+      {
+       "id": "ftc-upgrade-phone",
+       "citation": "Federal Trade Commission. \"What to know before you upgrade your phone. And how to protect your new one.\" Consumer Alert, January 3, 2025.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2025/01/what-know-you-upgrade-your-phone-how-protect-your-new-one"
+      },
+      {
+       "id": "ftc-old-phone",
+       "citation": "Federal Trade Commission. \"How To Remove Your Personal Information Before You Get Rid of Your Phone.\" Consumer Advice, July 2022.",
+       "url": "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-phone"
+      }
+     ],
+     "moral": "Move the codes before you wipe the phone.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0026c",
+     "qid": "rr-014",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "assumption-check",
+     "label": "Real or Imagined",
+     "lead": "Common belief",
+     "prompt": "A cryptocurrency platform that guarantees 20 percent returns a month is a sign of a solid investment.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "No, but 5 percent a month guaranteed would be believable.",
+      "Yes. A guarantee means the risk is covered.",
+      "Yes, if the platform shows a chart of past returns.",
+      "No. Only scammers guarantee profits or big returns; no one can promise them."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's advice is direct: only scammers guarantee profits or big returns, and nobody can make those guarantees. Such pitches often start on social media or dating apps. Before investing, search the company or person's name with words like \"scam\", and be wary of big claims with no details about how the money is made.",
+     "sources": [
+      {
+       "id": "ftc-crypto",
+       "citation": "Federal Trade Commission. \"What To Know About Cryptocurrency and Scams.\" Consumer Advice, May 2022.",
+       "url": "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams"
+      }
+     ],
+     "moral": "A guaranteed return is a guaranteed warning.",
+     "review": "reviewed"
+    }
+   ],
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0027",
+   "serial": 27,
+   "date": "2027-01-09",
+   "difficulty": 6,
+   "capstone": false,
+   "level": 6,
+   "parts": [
+    {
+     "id": "sf-d-0027a",
+     "qid": "dv-014",
+     "kind": "choice",
+     "type": "developers",
+     "style": "assumption-check",
+     "label": "For Developers",
+     "lead": "Common belief",
+     "prompt": "If the sign-up form checks every field in the browser, the server doesn't need to check them again.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes. Users can't change the code that runs in their own browser.",
+      "Yes, as long as the form uses https.",
+      "No. The browser shouldn't check anything at all.",
+      "No. Browser checks are for quick feedback and can be bypassed; validate on the server too, against what the app accepts."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's Input Validation Cheat Sheet says to validate on the server even when the browser checks the same fields, because client-side validation is bypassable and is only for user feedback. Anyone can send requests straight to the server. It advises defining what the application accepts rather than trying to list every bad input, and notes that validation doesn't replace parameterized queries or output encoding.",
+     "sources": [
+      {
+       "id": "owasp-input-validation",
+       "citation": "OWASP Cheat Sheet Series. \"Input Validation Cheat Sheet.\"",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "The browser helps the user; the server protects the app.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0027b",
+     "qid": "dv-015",
+     "kind": "choice",
+     "type": "developers",
+     "style": "spot-the-flaw",
+     "label": "For Developers",
+     "lead": "Look closely",
+     "prompt": "An app's Forgot password page answers \"No account uses that email\" for unknown addresses. For known ones, it sends a link like https://app.example/reset?token=1044, where each new token is one more than the last and never expires.",
+     "ask": "What is the main flaw, or the best next step?",
+     "choices": [
+      "Give the same answer whether or not the account exists, and make reset tokens long, random, single-use and short-lived.",
+      "Only that the token should start at a higher number.",
+      "Only that the link should use a different parameter name than token.",
+      "Nothing; telling people their email is wrong is helpful."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's Forgot Password Cheat Sheet says to return a consistent message for existing and non-existent accounts, so the page can't be used to find out who has an account. Reset tokens should be randomly generated with a cryptographically safe method, long enough to resist guessing, stored securely, single use, and expiring. A counting token lets anyone guess the next one.",
+     "sources": [
+      {
+       "id": "owasp-forgot-password",
+       "citation": "OWASP Cheat Sheet Series. \"Forgot Password Cheat Sheet.\"",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "A reset token should be unguessable and short-lived.",
+     "review": "reviewed"
+    },
+    {
+     "id": "sf-d-0027c",
+     "qid": "dv-016",
+     "kind": "choice",
+     "type": "developers",
+     "style": "scene",
+     "label": "For Developers",
+     "lead": "The situation",
+     "prompt": "Your web shop's code connects to its database with the database's admin account, because that was easiest during setup. The app only reads product listings and adds orders.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Give the app its own database account with only the access it needs: read on products, add on orders, and no admin rights.",
+      "Share the admin account with the other apps too, so there's only one to manage.",
+      "Keep admin; the app's queries are parameterized, so it doesn't matter.",
+      "Keep admin, but give the account a longer password."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's SQL Injection Prevention Cheat Sheet says to minimize the privileges of every database account, never to give application accounts admin access, to grant read-only access to just the tables needed where that's all an account does, and to give each web application its own database account. Then if something does go wrong, the damage is limited. The OWASP Top 10:2025 lists violating least privilege under A01, Broken Access Control.",
+     "sources": [
+      {
+       "id": "owasp-sql-injection",
+       "citation": "OWASP Cheat Sheet Series. \"SQL Injection Prevention Cheat Sheet.\"",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+      },
+      {
+       "id": "owasp-top10-2025-a01",
+       "citation": "OWASP Foundation. \"A01:2025 Broken Access Control.\" OWASP Top 10:2025.",
+       "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"
+      }
+     ],
+     "moral": "Give each account only what its job needs.",
+     "review": "reviewed"
+    }
+   ],
+   "puzzleVersion": 2
   }
  ],
  "unlimited": [
@@ -4161,6 +5294,1150 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "moral": "Unlimited guesses are an open door.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-dv-011",
+   "serial": 60,
+   "concept": "developers",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "dv-011",
+   "kind": "choice",
+   "type": "developers",
+   "style": "spot-the-flaw",
+   "label": "For Developers",
+   "lead": "Look closely",
+   "prompt": "A web app gives each visitor a session ID when they first arrive, and keeps using that same ID after they sign in.",
+   "ask": "What is the main flaw, or the best next step?",
+   "choices": [
+    "Only that the ID should be longer.",
+    "Nothing; the ID is random, so it doesn't matter when it was made.",
+    "Only that the ID should be shown in the address bar so users can check it.",
+    "Issue a new session ID at sign-in (and at any change in privileges), so an ID someone knew before sign-in is worthless after it."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's Session Management Cheat Sheet says the session ID must be renewed after any privilege level change, such as signing in, and calls this mandatory to prevent session fixation: if an attacker can plant or learn the ID before sign-in, keeping it lets them share the signed-in session. It also warns that IDs in addresses can leak.",
+   "sources": [
+    {
+     "id": "owasp-session",
+     "citation": "OWASP Cheat Sheet Series. \"Session Management Cheat Sheet.\"",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "New privileges, new session ID.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-dv-012",
+   "serial": 61,
+   "concept": "developers",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "dv-012",
+   "kind": "choice",
+   "type": "developers",
+   "style": "spot-the-flaw",
+   "label": "For Developers",
+   "lead": "Look closely",
+   "prompt": "An app's Sign out button deletes the session cookie in the browser. On the server, the session stays valid, and sessions never expire.",
+   "ask": "What is the main flaw, or the best next step?",
+   "choices": [
+    "Sign-out must end the session on the server, and every session needs idle and absolute timeouts enforced on the server.",
+    "Only that the cookie should be deleted twice.",
+    "Nothing; once the cookie is deleted, nobody can use the session.",
+    "Only that the button should be easier to find."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "OWASP says logout must invalidate the session at least on the server side, the part that matters for security, and that every session needs an idle timeout and an absolute timeout, enforced on the server. A copy of the session ID taken earlier still works if only the browser forgets it. OWASP's Top 10:2025 lists invalidating sessions on the server after logout under A01, Broken Access Control.",
+   "sources": [
+    {
+     "id": "owasp-session",
+     "citation": "OWASP Cheat Sheet Series. \"Session Management Cheat Sheet.\"",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+    },
+    {
+     "id": "owasp-top10-2025-a01",
+     "citation": "OWASP Foundation. \"A01:2025 Broken Access Control.\" OWASP Top 10:2025.",
+     "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"
+    }
+   ],
+   "moral": "Sign-out happens on the server.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-dv-013",
+   "serial": 62,
+   "concept": "developers",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "dv-013",
+   "kind": "choice",
+   "type": "developers",
+   "style": "scene",
+   "label": "For Developers",
+   "lead": "The situation",
+   "prompt": "To track down a sign-in bug, a teammate turned on logging of every request's full body and headers in production. You notice the logs now hold users' passwords and session cookies.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Keep it, but log only the passwords that failed.",
+    "Turn it off, remove the secrets from the stored logs, and log sign-in events (success, failure, who and when) without the secrets themselves.",
+    "Leave it on until the bug is fixed, then turn it off.",
+    "Leave it; the logs are on our own servers."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's Logging Cheat Sheet lists data that shouldn't be recorded directly, including authentication passwords, session identifiers, access tokens and encryption keys: remove, mask, hash or encrypt them. It does recommend logging authentication successes and failures, and restricting who can read logs. A failed password is often a typo of the real one.",
+   "sources": [
+    {
+     "id": "owasp-logging",
+     "citation": "OWASP Cheat Sheet Series. \"Logging Cheat Sheet.\"",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "Log the event, not the secret.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-dv-014",
+   "serial": 63,
+   "concept": "developers",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "dv-014",
+   "kind": "choice",
+   "type": "developers",
+   "style": "assumption-check",
+   "label": "For Developers",
+   "lead": "Common belief",
+   "prompt": "If the sign-up form checks every field in the browser, the server doesn't need to check them again.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes. Users can't change the code that runs in their own browser.",
+    "Yes, as long as the form uses https.",
+    "No. The browser shouldn't check anything at all.",
+    "No. Browser checks are for quick feedback and can be bypassed; validate on the server too, against what the app accepts."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's Input Validation Cheat Sheet says to validate on the server even when the browser checks the same fields, because client-side validation is bypassable and is only for user feedback. Anyone can send requests straight to the server. It advises defining what the application accepts rather than trying to list every bad input, and notes that validation doesn't replace parameterized queries or output encoding.",
+   "sources": [
+    {
+     "id": "owasp-input-validation",
+     "citation": "OWASP Cheat Sheet Series. \"Input Validation Cheat Sheet.\"",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "The browser helps the user; the server protects the app.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-dv-015",
+   "serial": 64,
+   "concept": "developers",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "dv-015",
+   "kind": "choice",
+   "type": "developers",
+   "style": "spot-the-flaw",
+   "label": "For Developers",
+   "lead": "Look closely",
+   "prompt": "An app's Forgot password page answers \"No account uses that email\" for unknown addresses. For known ones, it sends a link like https://app.example/reset?token=1044, where each new token is one more than the last and never expires.",
+   "ask": "What is the main flaw, or the best next step?",
+   "choices": [
+    "Give the same answer whether or not the account exists, and make reset tokens long, random, single-use and short-lived.",
+    "Only that the token should start at a higher number.",
+    "Only that the link should use a different parameter name than token.",
+    "Nothing; telling people their email is wrong is helpful."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's Forgot Password Cheat Sheet says to return a consistent message for existing and non-existent accounts, so the page can't be used to find out who has an account. Reset tokens should be randomly generated with a cryptographically safe method, long enough to resist guessing, stored securely, single use, and expiring. A counting token lets anyone guess the next one.",
+   "sources": [
+    {
+     "id": "owasp-forgot-password",
+     "citation": "OWASP Cheat Sheet Series. \"Forgot Password Cheat Sheet.\"",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "A reset token should be unguessable and short-lived.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-dv-016",
+   "serial": 65,
+   "concept": "developers",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "dv-016",
+   "kind": "choice",
+   "type": "developers",
+   "style": "scene",
+   "label": "For Developers",
+   "lead": "The situation",
+   "prompt": "Your web shop's code connects to its database with the database's admin account, because that was easiest during setup. The app only reads product listings and adds orders.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Give the app its own database account with only the access it needs: read on products, add on orders, and no admin rights.",
+    "Share the admin account with the other apps too, so there's only one to manage.",
+    "Keep admin; the app's queries are parameterized, so it doesn't matter.",
+    "Keep admin, but give the account a longer password."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's SQL Injection Prevention Cheat Sheet says to minimize the privileges of every database account, never to give application accounts admin access, to grant read-only access to just the tables needed where that's all an account does, and to give each web application its own database account. Then if something does go wrong, the damage is limited. The OWASP Top 10:2025 lists violating least privilege under A01, Broken Access Control.",
+   "sources": [
+    {
+     "id": "owasp-sql-injection",
+     "citation": "OWASP Cheat Sheet Series. \"SQL Injection Prevention Cheat Sheet.\"",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+    },
+    {
+     "id": "owasp-top10-2025-a01",
+     "citation": "OWASP Foundation. \"A01:2025 Broken Access Control.\" OWASP Top 10:2025.",
+     "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/"
+    }
+   ],
+   "moral": "Give each account only what its job needs.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-ln-011",
+   "serial": 66,
+   "concept": "links",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "ln-011",
+   "kind": "choice",
+   "type": "links",
+   "style": "scene",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "Northfield Outfitters sells jackets at northfieldoutfitters.example. You tap a social media ad for their jackets at 85 percent off, and this page opens.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Buy, since the page uses https.",
+    "Buy now; the page uses the brand's name and the ad was on a big platform.",
+    "Buy, but pay with a gift card so the store never sees your card number.",
+    "Don't buy; the site isn't northfieldoutfitters.example, and the seller may not be the brand at all. Search the seller's name with scam or complaint first, and pay only by credit card."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "The FTC warns that scammers impersonate real companies in social media ads with steep discounts, leading to fake sites that send a knockoff or nothing. Don't assume the seller is the brand named in the ad: check who is selling and search its name with scam, complaint or review. Pay by credit card, which best protects you; only scammers demand gift cards, wires, payment apps or cryptocurrency. This page is at northfield-outlet-deals.example.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-page\"><p class=\"sf-tag\">Illustration: a web page (a drawing, not a working form)</p><p class=\"sf-bar\"><code>https://northfield-outlet-deals.example/jackets</code></p><p class=\"sf-title\">Northfield Outfitters Winter Clearance: 85% off</p><p class=\"sf-body\">Every jacket 85% off, today only. Checkout accepts payment apps and gift cards.</p><div class=\"sf-fake\" aria-hidden=\"true\"><span>Email</span><span>Password</span><span class=\"sf-fake-button\">Sign in</span></div></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-social-media-ads",
+     "citation": "Federal Trade Commission. \"That social media ad with super low prices on well-known brands could be a scam.\" Consumer Alert, August 26, 2025.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2025/08/social-media-ad-super-low-prices-well-known-brands-could-be-scam"
+    },
+    {
+     "id": "ftc-online-shopping",
+     "citation": "Federal Trade Commission. \"Online Shopping.\" Consumer Advice, May 2023.",
+     "url": "https://consumer.ftc.gov/articles/online-shopping"
+    }
+   ],
+   "moral": "The name in an ad isn't the seller; the address is.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-ln-012",
+   "serial": 67,
+   "concept": "links",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ln-012",
+   "kind": "choice",
+   "type": "links",
+   "style": "spot-the-flaw",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "North Bank's website is northbank.example. This email's link is long and full of codes.",
+   "ask": "Which site does the link really open?",
+   "choices": [
+    "northbank.example; everything after the first single slash is a path and query on the bank's own site, however long.",
+    "It can't be told from the address.",
+    "A tracking company's site, because of the codes after the question mark.",
+    "No site; an address that long can't be real."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "Here the host is northbank.example. The standard for web addresses (RFC 3986) puts the host between // and the next slash, question mark or #; the path and the query after ? come after it and don't change which site opens. Long, messy links are common in real marketing email. Being the real site is still no reason to sign in from an email: going to the site yourself is always fine.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> North Bank &lt;offers@northbank.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Your December rewards</p><p class=\"sf-body\">See this month's rewards offers.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://northbank.example/rewards/december?src=email&amp;campaign=holiday-2026&amp;ref=88213\">See offers</span></p><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://northbank.example/rewards/december?src=email&amp;campaign=holiday-2026&amp;ref=88213</code></span></p></div>"
+   },
+   "sources": [
+    {
+     "id": "rfc-3986",
+     "citation": "Berners-Lee, T., Fielding, R., and Masinter, L. \"Uniform Resource Identifier (URI): Generic Syntax.\" RFC 3986 (STD 66), 2005.",
+     "url": "https://www.rfc-editor.org/rfc/rfc3986"
+    }
+   ],
+   "moral": "Long isn't fake; find the host.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-ln-013",
+   "serial": 68,
+   "concept": "links",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ln-013",
+   "kind": "choice",
+   "type": "links",
+   "style": "spot-the-flaw",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "North Bank's website is northbank.example. You typed the address from memory, and this sign-in page opened. It looks just like the bank's.",
+   "ask": "Should you sign in here?",
+   "choices": [
+    "Yes: a hyphen is just punctuation, and browsers ignore it.",
+    "Yes, as long as it uses https.",
+    "No: north-bank.example, with a hyphen, is a different name from northbank.example. Close it and go to the bank's site a way you know is right, such as a bookmark.",
+    "Yes: it has the bank's name and looks the same."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "A hyphen makes a different domain name: north-bank.example and northbank.example are two separate names, and whoever registered the hyphenated one controls it. CISA lists addresses that are slightly off, lookalike names, as a sign of phishing, and the FTC's advice is to reach a company through a website you know is real. A copied design costs a scammer nothing.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-page\"><p class=\"sf-tag\">Illustration: a web page (a drawing, not a working form)</p><p class=\"sf-bar\"><code>https://north-bank.example/signin</code></p><p class=\"sf-title\">North Bank: sign in</p><p class=\"sf-body\">Welcome back. Sign in to your accounts.</p><div class=\"sf-fake\" aria-hidden=\"true\"><span>Email</span><span>Password</span><span class=\"sf-fake-button\">Sign in</span></div></div>"
+   },
+   "sources": [
+    {
+     "id": "cisa-phishing",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+     "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    },
+    {
+     "id": "ftc-phishing",
+     "citation": "Federal Trade Commission. \"How To Recognize and Avoid Phishing Scams.\" Consumer Advice, September 2022.",
+     "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+    }
+   ],
+   "moral": "One hyphen, a different owner.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-ln-014",
+   "serial": 69,
+   "concept": "links",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "ln-014",
+   "kind": "choice",
+   "type": "links",
+   "style": "scene",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "You need North Bank's customer service number, so you search for \"North Bank customer service\". The first result is marked Sponsored and goes to northbank-help-line.example, with a phone number in large type. North Bank's own site is northbank.example.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Skip the ad; use the number on your bank card or statement, or find it on northbank.example yourself.",
+    "Call the number; the top result in a search is the official one.",
+    "Open the ad's site and sign in there to chat with support.",
+    "Call the number; ads are checked before they run."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "The FTC warns that scammers impersonate well-known businesses in ads, including in search results, hoping you'll click because the ad looks real. A sponsored result was paid for by whoever placed it. The FTC's advice for reaching a company is to use a phone number or website you know is real, such as the number on your card.",
+   "sources": [
+    {
+     "id": "ftc-imposter-ads",
+     "citation": "Federal Trade Commission. \"Tell the FTC about imposter ads online.\" Consumer Alert, November 2, 2026.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2026/11/tell-ftc-about-imposter-ads-online"
+    },
+    {
+     "id": "ftc-phishing",
+     "citation": "Federal Trade Commission. \"How To Recognize and Avoid Phishing Scams.\" Consumer Advice, September 2022.",
+     "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+    }
+   ],
+   "moral": "An ad can buy the top spot; your card already has the number.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-ln-015",
+   "serial": 70,
+   "concept": "links",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ln-015",
+   "kind": "choice",
+   "type": "links",
+   "style": "spot-the-flaw",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "A text says your friend Maya has invited you to her birthday dinner. Its link opens this page.",
+   "ask": "What's wrong?",
+   "choices": [
+    "Nothing, since you know Maya.",
+    "Only that it should ask for a phone number instead.",
+    "Nothing; invitation sites need your email to know who you are.",
+    "It wants your email password, which belongs only on your email provider's own site; don't enter it, and ask Maya directly."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "The FTC warns of \"you're invited\" texts and emails, sometimes naming someone you know as host, that ask you to enter your email username and password to see the details. The goal is to take over your email and send the same scam to your contacts. Don't click; confirm with the host directly. If you already entered your password, change it now and turn on two-factor sign-in. This page is at party-rsvp.example.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-page\"><p class=\"sf-tag\">Illustration: a web page (a drawing, not a working form)</p><p class=\"sf-bar\"><code>https://party-rsvp.example/invite</code></p><p class=\"sf-title\">You're invited! Maya's birthday dinner</p><p class=\"sf-body\">To see the time and place, sign in with your email address and your email password.</p><div class=\"sf-fake\" aria-hidden=\"true\"><span>Email</span><span>Password</span><span class=\"sf-fake-button\">Sign in</span></div></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-invite-scam",
+     "citation": "Federal Trade Commission. \"Asked to enter your email address and password to open a party invite? That's a scam.\" Consumer Alert, May 26, 2026.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2026/05/asked-enter-your-email-address-and-password-open-party-invite-thats-scam"
+    }
+   ],
+   "moral": "Your email password goes only to your email.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-ph-011",
+   "serial": 71,
+   "concept": "phishing",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "ph-011",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "scene",
+   "label": "Phishing",
+   "lead": "The situation",
+   "prompt": "Three months ago you met Sam on a dating app. Sam works overseas, the video calls never seem to connect, and you've never met. Now Sam asks you to wire 2,000 for a plane ticket to finally visit, and offers to show you a cryptocurrency investment that's \"doing really well\".",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Skip the plane ticket, but try the investment, since that would make you money.",
+    "Send it; after three months of daily messages, you know Sam well.",
+    "Send half now and half when Sam arrives.",
+    "Don't send money or invest; never send money to someone you haven't met in person, and talk it over with a friend or relative you trust."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "The FTC describes romance scammers who say they can't meet in person because they live or work far away, then ask for money for travel and other needs, by wire or other hard-to-reverse methods; some offer to help you start investing in cryptocurrency. Its advice: never send money or gifts to a sweetheart you haven't met in person, and talk to someone you trust. It also suggests searching for the profile picture to see whether it appears under other names.",
+   "sources": [
+    {
+     "id": "ftc-romance",
+     "citation": "Federal Trade Commission. \"What To Know About Romance Scams.\" Consumer Advice, August 2022.",
+     "url": "https://consumer.ftc.gov/articles/what-know-about-romance-scams"
+    },
+    {
+     "id": "ftc-crypto",
+     "citation": "Federal Trade Commission. \"What To Know About Cryptocurrency and Scams.\" Consumer Advice, May 2022.",
+     "url": "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams"
+    }
+   ],
+   "moral": "Never send money to someone you've only met online.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-ph-012",
+   "serial": 72,
+   "concept": "phishing",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ph-012",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "spot-the-flaw",
+   "label": "Phishing",
+   "lead": "Look closely",
+   "prompt": "You applied for several remote jobs last week. This email arrives.",
+   "ask": "What gives it away?",
+   "choices": [
+    "Nothing; the check covers the cost, so you can't lose.",
+    "Nothing, as long as you wait until the check clears before sending money.",
+    "A new employer sending you a check and asking you to send part of the money on; when the check bounces, the bank will want the full amount back from you.",
+    "Only that the job is remote."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The FTC says no honest potential employer will ever send you a check to deposit and then tell you to send on part of the money. The check will ultimately bounce, and the bank will want you to repay the full amount. Honest employers also never ask you to pay to get a job. Before accepting, search the company's name with words like \"scam\" or \"complaint\".",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Hiring Team &lt;hr@brightloom-careers.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Offer: remote office assistant</p><p class=\"sf-body\">You're hired! We're mailing you a check for 2,400. Deposit it, keep 300 as your first week's pay, and send the other 2,100 to our equipment supplier so they can ship your laptop.</p></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-job-scams",
+     "citation": "Federal Trade Commission. \"Job Scams.\" Consumer Advice, March 2023.",
+     "url": "https://consumer.ftc.gov/articles/job-scams"
+    }
+   ],
+   "moral": "A paycheck that comes with a refund request is the scam.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-ph-013",
+   "serial": 73,
+   "concept": "phishing",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "ph-013",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "assumption-check",
+   "label": "Phishing",
+   "lead": "Common belief",
+   "prompt": "If your caller ID shows the name and number of a government agency, the call really is from that agency.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "No. Government agencies never contact anyone, by any means.",
+    "Yes, as long as the caller also knows your address.",
+    "No. Caller ID can be faked; hang up and call the agency at a number you know is correct.",
+    "Yes. Phone companies don't let anyone use a government agency's number."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's advice is: don't trust your caller ID. It can be faked, and the caller could be anyone, calling from anywhere. Government agencies won't call, email or text to ask for money or personal information, and none will demand payment by wire, gift card, cryptocurrency or a payment app. Hang up and call the agency at a number you know is right. An address is easy to find, so knowing it proves nothing.",
+   "sources": [
+    {
+     "id": "ftc-government-impersonation",
+     "citation": "Federal Trade Commission. \"How To Avoid a Government Impersonation Scam.\" Consumer Advice, November 2023.",
+     "url": "https://consumer.ftc.gov/articles/how-avoid-government-impersonation-scam"
+    }
+   ],
+   "moral": "Caller ID shows what the caller typed.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-ph-014",
+   "serial": 74,
+   "concept": "phishing",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "ph-014",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "scene",
+   "label": "Phishing",
+   "lead": "The situation",
+   "prompt": "This email comes from your friend Jordan's usual address, one you've traded email with for years.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Send a smaller amount, just in case.",
+    "Reply to the email and ask a question only Jordan would know.",
+    "Send the money; it's Jordan's real address, so it's really Jordan.",
+    "Reach Jordan some other way, such as a phone number you already have; the email account may have been taken over."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "A message from a friend's real address can still be a scam if the account was taken over. The FTC's advice after an account is hacked is to warn friends and family to ignore pleas for help or money that seem to come from it, and it notes that scammers who get into an email account send their scams to the owner's contacts. A reply goes to the same account, so check with Jordan through a number or channel you already know.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Jordan Lee &lt;jordan-lee@mailbox.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Urgent, please help</p><p class=\"sf-body\">I'm stuck at the airport abroad and my wallet was stolen. Can you send 600 by payment app so I can get home? I can't take calls right now. I'll pay you back as soon as I'm home.</p></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-hacked-account",
+     "citation": "Federal Trade Commission. \"How To Recover Your Hacked Email or Social Media Account.\" Consumer Advice, August 2023.",
+     "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+    },
+    {
+     "id": "ftc-invite-scam",
+     "citation": "Federal Trade Commission. \"Asked to enter your email address and password to open a party invite? That's a scam.\" Consumer Alert, May 26, 2026.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2026/05/asked-enter-your-email-address-and-password-open-party-invite-thats-scam"
+    }
+   ],
+   "moral": "A friend's real address can carry a stranger's message.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-ph-015",
+   "serial": 75,
+   "concept": "phishing",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ph-015",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "spot-the-flaw",
+   "label": "Phishing",
+   "lead": "Look closely",
+   "prompt": "You didn't enter any contest. This text message arrives.",
+   "ask": "What is the hook?",
+   "choices": [
+    "Nothing, as long as you pay by card.",
+    "Nothing; 4.95 is a fair price for shipping a 500 prize.",
+    "A prize you have to pay to receive; real prizes are free, so a fee, even a small one, means it's a scam.",
+    "Only that the deadline is short; with a day to decide it would be fine."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The FTC is blunt: if you have to pay to get your prize, it's a scam. Fees for shipping and handling or taxes are a sign of a scammer, and so is pressure to act now. Don't click links in unexpected prize messages, and never give a card or bank number to claim a prize. The small fee gets your card number, which is worth far more than 4.95 to a scammer.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> +1 555 0163</p><div class=\"sf-bubble\"><p class=\"sf-body\">Congratulations! You've won a 500 shopping voucher. Pay the 4.95 shipping fee within 1 hour to claim it:</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://prize-claims.example/c/7731\">https://prize-claims.example/c/7731</span></p></div><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://prize-claims.example/c/7731</code></span></p></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-prize-scams",
+     "citation": "Federal Trade Commission. \"Fake Prize, Sweepstakes, and Lottery Scams.\" Consumer Advice, September 2025.",
+     "url": "https://consumer.ftc.gov/articles/fake-prize-sweepstakes-and-lottery-scams"
+    }
+   ],
+   "moral": "A prize that costs money isn't a prize.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-pw-012",
+   "serial": 76,
+   "concept": "passwords",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "pw-012",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "scene",
+   "label": "Passwords and Sign-in",
+   "lead": "The situation",
+   "prompt": "Your phone suddenly shows \"No service\": no calls, no texts, no data, though people nearby on the same carrier are fine. A few minutes later, on your laptop, an email says your SIM card was activated on a new device.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Restart the phone and wait until tomorrow; outages fix themselves.",
+    "Reply to the email to say you didn't make the change.",
+    "Ignore the email; your phone is still in your hand, so nobody can have your number.",
+    "Contact your carrier right away, from another phone, to take back your number; then change your passwords and check your bank accounts."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "The FTC describes SIM swaps: a scammer gets your carrier to move your phone number to a SIM they control, often to receive your sign-in codes. The signs are sudden loss of service and an unexpected notice that your SIM was activated on a new device. Contact your carrier immediately to take back your number, then change account passwords and check financial accounts. To prevent it, set up a PIN or password with your carrier, and use an authenticator app or security key instead of text codes for important accounts.",
+   "sources": [
+    {
+     "id": "ftc-sim-swap",
+     "citation": "Federal Trade Commission. \"SIM Swap Scams: How to Protect Yourself.\" Consumer Alert, October 23, 2019.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2019/10/sim-swap-scams-how-protect-yourself"
+    }
+   ],
+   "moral": "Your number can be stolen without touching your phone.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-pw-013",
+   "serial": 77,
+   "concept": "passwords",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "pw-013",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "spot-the-flaw",
+   "label": "Passwords and Sign-in",
+   "lead": "Look closely",
+   "prompt": "You got back into your hacked email account and changed the password. Its settings now show: two-factor sign-in is off; the recovery phone is a number you don't recognize; a rule forwards a copy of every message to an address you don't know; and the account is signed in on three devices.",
+   "ask": "What's still wrong?",
+   "choices": [
+    "Only the forwarding rule; the rest is normal.",
+    "Nothing; the new password locks the intruder out.",
+    "Everything else: remove the unknown recovery phone and the forwarding rule, sign out of all devices, and turn on two-factor sign-in.",
+    "Only the devices; recovery numbers don't matter once the password is changed."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's checklist after recovering a hacked account goes beyond the password: sign out of all devices so anyone still signed in gets kicked out, turn on two-factor authentication, make sure the recovery email addresses and phone numbers are ones you entered and can use, and delete forwarding rules you didn't create. An intruder's recovery number would let them reset the new password, and a forwarding rule keeps sending them your mail.",
+   "sources": [
+    {
+     "id": "ftc-hacked-account",
+     "citation": "Federal Trade Commission. \"How To Recover Your Hacked Email or Social Media Account.\" Consumer Advice, August 2023.",
+     "url": "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account"
+    }
+   ],
+   "moral": "Changing the password is the first step, not the last.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-pw-014",
+   "serial": 78,
+   "concept": "passwords",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "pw-014",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "assumption-check",
+   "label": "Passwords and Sign-in",
+   "lead": "Common belief",
+   "prompt": "If you lose your phone, you lose every passkey on it and are locked out of those accounts for good.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "No. Passkeys are stored on the website, so the phone doesn't matter.",
+    "Yes, which is why passwords are safer than passkeys.",
+    "No. Passkeys usually sync through your passkey provider, so they're available on a new device you set up; if not, sites fall back to account recovery.",
+    "Yes. A passkey lives on one device only and can never be replaced."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The FIDO Alliance explains that when you set up a new device with the same passkey provider, your passkeys are synced and available there. If you still have the old device, you can use it to sign in on the new one. Without either, the site treats it as an ordinary account recovery, and a FIDO security key can serve as a backup credential. The site itself never holds the private part of a passkey.",
+   "sources": [
+    {
+     "id": "fido-passkeys",
+     "citation": "FIDO Alliance. \"Passkeys.\"",
+     "url": "https://fidoalliance.org/passkeys/"
+    }
+   ],
+   "moral": "A lost phone doesn't have to mean lost passkeys.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-pw-015",
+   "serial": 79,
+   "concept": "passwords",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "pw-015",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "spot-the-flaw",
+   "label": "Passwords and Sign-in",
+   "lead": "Look closely",
+   "prompt": "A sign-up page for Fernhill Library's online catalog shows these password rules.",
+   "ask": "What does current federal guidance say about these rules?",
+   "choices": [
+    "The limits are too tight: NIST says sites should allow passwords of at least 64 characters and accept spaces, so people can use long passphrases.",
+    "Nothing; a 12-character limit keeps passwords easy to remember.",
+    "Only that the page should also require a symbol.",
+    "Nothing; spaces make passwords weaker."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "NIST SP 800-63B-4 (2025) says verifiers should permit a maximum length of at least 64 characters, should accept all printing characters and the space, and shall check the whole password rather than cutting it short. Length is what makes a password strong, and spaces let people use passphrases. NIST also requires at least 15 characters for a password used on its own, so a 12-character cap rules out a long enough one.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-page\"><p class=\"sf-tag\">Illustration: a web page (a drawing, not a working form)</p><p class=\"sf-bar\"><code>https://catalog.fernhill-library.example/join</code></p><p class=\"sf-title\">Create your library account</p><p class=\"sf-body\">Your password must be 8 to 12 characters long. Spaces are not allowed.</p><div class=\"sf-fake\" aria-hidden=\"true\"><span>Email</span><span>Password</span><span class=\"sf-fake-button\">Sign in</span></div></div>"
+   },
+   "sources": [
+    {
+     "id": "nist-800-63b-4",
+     "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+     "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    }
+   ],
+   "moral": "Don't cap the length; it's what makes passwords strong.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-pw-016",
+   "serial": 80,
+   "concept": "passwords",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "pw-016",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "assumption-check",
+   "label": "Passwords and Sign-in",
+   "lead": "Common belief",
+   "prompt": "A favorite song lyric or famous quote makes an excellent passphrase, because it's long and easy to remember.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes. Any phrase over 15 characters is strong.",
+    "No. Use several random words, or let a password manager make one; a well-known phrase is predictable, however long it is.",
+    "No. Passphrases are always weaker than short, complex passwords.",
+    "Yes, as long as you replace the letter o with a zero."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "The FTC says a passphrase should consist of random words, and suggests letting the browser's password generator or a password manager create passwords. CISA describes a passphrase as four to seven unrelated words. NIST requires sites to reject commonly used and expected passwords, and a famous line is the sort of thing an attacker's list would include.",
+   "sources": [
+    {
+     "id": "ftc-protect-info",
+     "citation": "Federal Trade Commission. \"Protect Your Personal Information From Hackers and Scammers.\" Consumer Advice, November 2024.",
+     "url": "https://consumer.ftc.gov/articles/protect-your-personal-information-hackers-and-scammers"
+    },
+    {
+     "id": "cisa-passwords",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Use Strong Passwords.\" Secure Our World.",
+     "url": "https://www.cisa.gov/secure-our-world/use-strong-passwords"
+    },
+    {
+     "id": "nist-800-63b-4",
+     "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+     "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    }
+   ],
+   "moral": "Random words beat famous ones.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-rr-010",
+   "serial": 81,
+   "concept": "real-risks",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "rr-010",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "scene",
+   "label": "Real or Imagined",
+   "lead": "The situation",
+   "prompt": "This email arrives. The password in it is real: you used it on a few sites years ago.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Don't pay; delete it. It's a mass scam using a password from an old breach. Change that password anywhere you still use it.",
+    "Reply and ask for proof before deciding.",
+    "Pay; they clearly have access to your computer, since they know your password.",
+    "Ignore it and keep using that password, since it's old."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "The FTC describes these blackmail emails: they claim the sender hacked your computer and recorded you, and demand cryptocurrency. It calls the claims about your computer or webcam \"all talk\". The sender may really know an old or recent password, likely from a data breach, and includes it to seem convincing. Its advice: don't pay, delete the message, update that password and consider updating others too.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Unknown &lt;watcher7731@anonmail.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> I know your password</p><p class=\"sf-body\">Your password is bluefinch1987. I put software on your computer and recorded you through your webcam. Pay 1,200 in cryptocurrency within 48 hours or I send the video to all your contacts.</p></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-blackmail-email",
+     "citation": "Federal Trade Commission. \"Scam emails demand Bitcoin, threaten blackmail.\" Consumer Alert, April 29, 2020.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2020/04/scam-emails-demand-bitcoin-threaten-blackmail"
+    }
+   ],
+   "moral": "An old password is not a camera.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-rr-011",
+   "serial": 82,
+   "concept": "real-risks",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "rr-011",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "assumption-check",
+   "label": "Real or Imagined",
+   "lead": "Common belief",
+   "prompt": "Fun online quizzes that ask about your first car or your high school are harmless.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes. Nobody could use answers that trivial.",
+    "No. Online quizzes install malware just by being opened.",
+    "Yes, as long as your profile is set to friends only.",
+    "No. Those are common security questions, so the answers can help someone get into your accounts; skip the quizzes or don't answer truthfully."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "The FTC points out that online quizzes often ask the same questions used for account security, such as your first car or the high school you attended. Its advice is to steer clear of them or not answer truthfully, and to treat security-question answers like extra passwords: random, long, and kept in a password manager.",
+   "sources": [
+    {
+     "id": "ftc-online-quiz",
+     "citation": "Federal Trade Commission. \"Don't answer another online quiz question until you read this.\" Consumer Alert, January 11, 2023.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2023/01/dont-answer-another-online-quiz-question-until-you-read"
+    }
+   ],
+   "moral": "A quiz answer can be a password hint.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-rr-012",
+   "serial": 83,
+   "concept": "real-risks",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "rr-012",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "assumption-check",
+   "label": "Real or Imagined",
+   "lead": "Common belief",
+   "prompt": "A small business with a handful of employees is too small for cybercriminals to bother with.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "No. Criminals target companies of all sizes; small ones still need regular backups kept off the network, prompt updates and limited access.",
+    "Yes, as long as the business has no website.",
+    "No. Small businesses are the only ones criminals target.",
+    "Yes. Attackers only go after large companies with large budgets."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's guidance for small businesses says plainly that cybercriminals target companies of all sizes. Its basics: back up important files regularly and keep backups off the network, turn on automatic updates, and limit access to sensitive information to the people who need it for their jobs.",
+   "sources": [
+    {
+     "id": "ftc-small-business",
+     "citation": "Federal Trade Commission. \"Cybersecurity for Small Business.\" Business Guidance.",
+     "url": "https://www.ftc.gov/business-guidance/small-businesses/cybersecurity"
+    }
+   ],
+   "moral": "Small isn't invisible.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-rr-013",
+   "serial": 84,
+   "concept": "real-risks",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "rr-013",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "assumption-check",
+   "label": "Real or Imagined",
+   "lead": "Common belief",
+   "prompt": "When you buy from an online store you don't know, paying by wire or payment app is safer than giving them a credit card number.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "No. A credit card best protects you if the order never comes, because you can dispute the charge; wires and payment apps are hard to get back.",
+    "Yes. The store never sees your card number, so nothing can go wrong.",
+    "Yes, because wires are checked by the bank.",
+    "No. You should never buy anything online at all."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "Here the familiar option is the safe one. The FTC says paying by credit card best protects you and your money if it's a scam or something goes wrong, since you may be able to dispute the charge. Scammers ask for gift cards, wires, payment apps or cryptocurrency because that money is hard to get back. Before buying from an unfamiliar seller, search its name with \"scam\" or \"complaint\".",
+   "sources": [
+    {
+     "id": "ftc-online-shopping",
+     "citation": "Federal Trade Commission. \"Online Shopping.\" Consumer Advice, May 2023.",
+     "url": "https://consumer.ftc.gov/articles/online-shopping"
+    },
+    {
+     "id": "ftc-social-media-ads",
+     "citation": "Federal Trade Commission. \"That social media ad with super low prices on well-known brands could be a scam.\" Consumer Alert, August 26, 2025.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2025/08/social-media-ad-super-low-prices-well-known-brands-could-be-scam"
+    }
+   ],
+   "moral": "With a stranger's store, a credit card is your safety net.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-rr-014",
+   "serial": 85,
+   "concept": "real-risks",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "rr-014",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "assumption-check",
+   "label": "Real or Imagined",
+   "lead": "Common belief",
+   "prompt": "A cryptocurrency platform that guarantees 20 percent returns a month is a sign of a solid investment.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "No, but 5 percent a month guaranteed would be believable.",
+    "Yes. A guarantee means the risk is covered.",
+    "Yes, if the platform shows a chart of past returns.",
+    "No. Only scammers guarantee profits or big returns; no one can promise them."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's advice is direct: only scammers guarantee profits or big returns, and nobody can make those guarantees. Such pitches often start on social media or dating apps. Before investing, search the company or person's name with words like \"scam\", and be wary of big claims with no details about how the money is made.",
+   "sources": [
+    {
+     "id": "ftc-crypto",
+     "citation": "Federal Trade Commission. \"What To Know About Cryptocurrency and Scams.\" Consumer Advice, May 2022.",
+     "url": "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams"
+    }
+   ],
+   "moral": "A guaranteed return is a guaranteed warning.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-up-010",
+   "serial": 86,
+   "concept": "updates",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "up-010",
+   "kind": "choice",
+   "type": "updates",
+   "style": "scene",
+   "label": "Updates and Devices",
+   "lead": "The situation",
+   "prompt": "You install a simple flashlight app. On first launch it asks for access to your contacts, your location and your photos.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Allow it now and change your phone's passcode later.",
+    "Deny the access it doesn't need, or delete the app; a flashlight has no use for your contacts, location or photos.",
+    "Allow everything; apps need these to run.",
+    "Allow everything, since you got it from a real app store."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "The FTC notes that some apps ask for access to your location, contacts or photos. Its advice: check your phone's privacy settings to see what each app can access, and consider turning off unnecessary permissions or deleting apps that request a lot of permissions they don't need to function.",
+   "sources": [
+    {
+     "id": "ftc-apps-data",
+     "citation": "Federal Trade Commission. \"How Websites and Apps Collect and Use Your Information.\" Consumer Advice, September 2023.",
+     "url": "https://consumer.ftc.gov/articles/how-websites-and-apps-collect-and-use-your-information"
+    }
+   ],
+   "moral": "An app gets only what its job needs.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-up-011",
+   "serial": 87,
+   "concept": "updates",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "up-011",
+   "kind": "choice",
+   "type": "updates",
+   "style": "scene",
+   "label": "Updates and Devices",
+   "lead": "The situation",
+   "prompt": "You're selling your old phone online. You've already deleted your photos, messages and apps by hand.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Nothing more; deleting the files by hand removed everything.",
+    "Back it up, remove it from your accounts' trusted devices, take out the SIM and any memory card, and reset it to factory settings.",
+    "Just take out the SIM card; that's where your data is.",
+    "Sign out of your email app, then ship it."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's steps before getting rid of a phone are: back it up; remove the SIM card and any SD card; remove the phone from the trusted-device lists of accounts that use multifactor sign-in; and restore it to factory settings, which erases contacts, messages, photos, passwords and other personal information. A factory reset is the step that erases the phone as a whole.",
+   "sources": [
+    {
+     "id": "ftc-upgrade-phone",
+     "citation": "Federal Trade Commission. \"What to know before you upgrade your phone. And how to protect your new one.\" Consumer Alert, January 3, 2025.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2025/01/what-know-you-upgrade-your-phone-how-protect-your-new-one"
+    },
+    {
+     "id": "ftc-old-phone",
+     "citation": "Federal Trade Commission. \"How To Remove Your Personal Information Before You Get Rid of Your Phone.\" Consumer Advice, July 2022.",
+     "url": "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-phone"
+    }
+   ],
+   "moral": "Reset before you resell.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-up-012",
+   "serial": 88,
+   "concept": "updates",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "up-012",
+   "kind": "choice",
+   "type": "updates",
+   "style": "spot-the-flaw",
+   "label": "Updates and Devices",
+   "lead": "Look closely",
+   "prompt": "You open a recipe site, and before it shows anything, this check appears.",
+   "ask": "What is going on?",
+   "choices": [
+    "It's a fake check that has you paste and run a hidden command, which installs malware; real CAPTCHAs never ask you to run anything. Close the page.",
+    "Nothing, as long as the site uses https.",
+    "Nothing; it's a new, stronger kind of robot check.",
+    "It's fine on a home computer, but not on a work one."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "The FTC describes fake CAPTCHA pages whose \"security verification\" tells you to press keys that open a run box, paste a command the page has quietly copied, and run it. That installs malware that can steal email and banking logins. Real CAPTCHAs won't ask you to run commands on your device. If you already did: disconnect from the internet, run a security scan, and change passwords and turn on two-factor sign-in from a different device.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-page\"><p class=\"sf-tag\">Illustration: a web page (a drawing, not a working form)</p><p class=\"sf-bar\"><code>https://recipe-box.example/verify</code></p><p class=\"sf-title\">Verify you are human</p><p class=\"sf-body\">To prove you're not a robot: press the two keys shown to open the Run box, paste with Ctrl and V, then press Enter.</p><div class=\"sf-fake\" aria-hidden=\"true\"><span>Email</span><span>Password</span><span class=\"sf-fake-button\">Sign in</span></div></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-captcha-scam",
+     "citation": "Federal Trade Commission. \"How to spot a CAPTCHA scam.\" Consumer Alert, June 8, 2026.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2026/06/how-spot-captcha-scam"
+    }
+   ],
+   "moral": "A robot check never asks you to run a command.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-up-013",
+   "serial": 89,
+   "concept": "updates",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "up-013",
+   "kind": "choice",
+   "type": "updates",
+   "style": "scene",
+   "label": "Updates and Devices",
+   "lead": "The situation",
+   "prompt": "You open a news site for the first time. Your browser asks whether to let it use your camera, your microphone and your location.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Allow them, but cover the camera with tape.",
+    "Block them; give a site camera, microphone or location access only when it needs it to work, such as a video call you started.",
+    "Allow them; sites ask only for what they need.",
+    "Allow them, since you can always change your mind next year."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "CISA's browser tips say not to give websites access to your location, camera or microphone unless that's required for the site to function properly. A news page works fine without them. A video-call site you chose to use is the kind of case where allowing the camera and microphone makes sense.",
+   "sources": [
+    {
+     "id": "cisa-browser-tips",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Tips to Stay Safe while Surfing the Web, Part 1: Web Browser Settings.\" Training resource.",
+     "url": "https://www.cisa.gov/resources-tools/training/tips-stay-safe-while-surfing-web-part-1-web-browser-settings"
+    }
+   ],
+   "moral": "Allow the camera for the call, not for the news.",
+   "review": "reviewed",
+   "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-up-014",
+   "serial": 90,
+   "concept": "updates",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "up-014",
+   "kind": "choice",
+   "type": "updates",
+   "style": "scene",
+   "label": "Updates and Devices",
+   "lead": "The situation",
+   "prompt": "You're switching to a new phone. Your bank and work accounts use an authenticator app on the old phone for sign-in codes. You plan to factory-reset the old phone tonight and set up the new one tomorrow.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Set up the authenticator on the new phone first and check you can sign in; then remove the old phone from your accounts and reset it.",
+    "Keep the old phone forever without resetting it, just in case.",
+    "Turn off two-factor sign-in on every account until the new phone is ready.",
+    "Reset the old phone tonight; the codes will move over by themselves."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's advice when upgrading is to set up your authenticator app on the new phone, remove the old phone from the trusted-device lists of accounts that use multifactor sign-in, and then restore the old phone to factory settings. Its guide to getting rid of a phone warns you may need to reactivate an authenticator app. Resetting first can leave you without the codes you need to get into your own accounts.",
+   "sources": [
+    {
+     "id": "ftc-upgrade-phone",
+     "citation": "Federal Trade Commission. \"What to know before you upgrade your phone. And how to protect your new one.\" Consumer Alert, January 3, 2025.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2025/01/what-know-you-upgrade-your-phone-how-protect-your-new-one"
+    },
+    {
+     "id": "ftc-old-phone",
+     "citation": "Federal Trade Commission. \"How To Remove Your Personal Information Before You Get Rid of Your Phone.\" Consumer Advice, July 2022.",
+     "url": "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-phone"
+    }
+   ],
+   "moral": "Move the codes before you wipe the phone.",
    "review": "reviewed",
    "puzzleVersion": 2
   }

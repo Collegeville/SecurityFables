@@ -216,3 +216,140 @@
   moral: Unlimited guesses are an open door.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 3: drafts for Mike's review (2026-12-11). Defense only.
+
+- id: dv-011
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    A web app gives each visitor a session ID when they first arrive, and keeps using that same ID
+    after they sign in.
+  choices:
+    - text: "Issue a new session ID at sign-in (and at any change in privileges), so an ID someone knew before sign-in is worthless after it."
+      best: true
+    - text: "Nothing; the ID is random, so it doesn't matter when it was made."
+    - text: "Only that the ID should be shown in the address bar so users can check it."
+    - text: "Only that the ID should be longer."
+  research_shows: >
+    OWASP's Session Management Cheat Sheet says the session ID must be renewed after any privilege
+    level change, such as signing in, and calls this mandatory to prevent session fixation: if an
+    attacker can plant or learn the ID before sign-in, keeping it lets them share the signed-in
+    session. It also warns that IDs in addresses can leak.
+  sources: [owasp-session]
+  moral: New privileges, new session ID.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: dv-012
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    An app's Sign out button deletes the session cookie in the browser. On the server, the session
+    stays valid, and sessions never expire.
+  choices:
+    - text: "Sign-out must end the session on the server, and every session needs idle and absolute timeouts enforced on the server."
+      best: true
+    - text: "Nothing; once the cookie is deleted, nobody can use the session."
+    - text: "Only that the button should be easier to find."
+    - text: "Only that the cookie should be deleted twice."
+  research_shows: >
+    OWASP says logout must invalidate the session at least on the server side, the part that
+    matters for security, and that every session needs an idle timeout and an absolute timeout,
+    enforced on the server. A copy of the session ID taken earlier still works if only the
+    browser forgets it. OWASP's Top 10:2025 lists invalidating sessions on the server after logout
+    under A01, Broken Access Control.
+  sources: [owasp-session, owasp-top10-2025-a01]
+  moral: Sign-out happens on the server.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: dv-013
+  type: developers
+  style: scene
+  prompt: >
+    To track down a sign-in bug, a teammate turned on logging of every request's full body and
+    headers in production. You notice the logs now hold users' passwords and session cookies.
+  choices:
+    - text: "Turn it off, remove the secrets from the stored logs, and log sign-in events (success, failure, who and when) without the secrets themselves."
+      best: true
+    - text: "Leave it; the logs are on our own servers."
+    - text: "Leave it on until the bug is fixed, then turn it off."
+    - text: "Keep it, but log only the passwords that failed."
+  research_shows: >
+    OWASP's Logging Cheat Sheet lists data that shouldn't be recorded directly, including
+    authentication passwords, session identifiers, access tokens and encryption keys: remove, mask,
+    hash or encrypt them. It does recommend logging authentication successes and failures, and
+    restricting who can read logs. A failed password is often a typo of the real one.
+  sources: [owasp-logging]
+  moral: Log the event, not the secret.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: dv-014
+  type: developers
+  style: assumption-check
+  prompt: "If the sign-up form checks every field in the browser, the server doesn't need to check them again."
+  choices:
+    - text: "No. Browser checks are for quick feedback and can be bypassed; validate on the server too, against what the app accepts."
+      best: true
+    - text: "Yes. Users can't change the code that runs in their own browser."
+    - text: "Yes, as long as the form uses https."
+    - text: "No. The browser shouldn't check anything at all."
+  research_shows: >
+    OWASP's Input Validation Cheat Sheet says to validate on the server even when the browser
+    checks the same fields, because client-side validation is bypassable and is only for user
+    feedback. Anyone can send requests straight to the server. It advises defining what the
+    application accepts rather than trying to list every bad input, and notes that validation
+    doesn't replace parameterized queries or output encoding.
+  sources: [owasp-input-validation]
+  moral: The browser helps the user; the server protects the app.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: dv-015
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    An app's Forgot password page answers "No account uses that email" for unknown addresses. For
+    known ones, it sends a link like https://app.example/reset?token=1044, where each new token is
+    one more than the last and never expires.
+  choices:
+    - text: "Give the same answer whether or not the account exists, and make reset tokens long, random, single-use and short-lived."
+      best: true
+    - text: "Nothing; telling people their email is wrong is helpful."
+    - text: "Only that the token should start at a higher number."
+    - text: "Only that the link should use a different parameter name than token."
+  research_shows: >
+    OWASP's Forgot Password Cheat Sheet says to return a consistent message for existing and
+    non-existent accounts, so the page can't be used to find out who has an account. Reset tokens
+    should be randomly generated with a cryptographically safe method, long enough to resist
+    guessing, stored securely, single use, and expiring. A counting token lets anyone guess the
+    next one.
+  sources: [owasp-forgot-password]
+  moral: A reset token should be unguessable and short-lived.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: dv-016
+  type: developers
+  style: scene
+  prompt: >
+    Your web shop's code connects to its database with the database's admin account, because that
+    was easiest during setup. The app only reads product listings and adds orders.
+  choices:
+    - text: "Give the app its own database account with only the access it needs: read on products, add on orders, and no admin rights."
+      best: true
+    - text: "Keep admin; the app's queries are parameterized, so it doesn't matter."
+    - text: "Keep admin, but give the account a longer password."
+    - text: "Share the admin account with the other apps too, so there's only one to manage."
+  research_shows: >
+    OWASP's SQL Injection Prevention Cheat Sheet says to minimize the privileges of every database
+    account, never to give application accounts admin access, to grant read-only access to just
+    the tables needed where that's all an account does, and to give each web application its own
+    database account. Then if something does go wrong, the damage is limited. The OWASP Top
+    10:2025 lists violating least privilege under A01, Broken Access Control.
+  sources: [owasp-sql-injection, owasp-top10-2025-a01]
+  moral: Give each account only what its job needs.
+  review: reviewed
+  reviewed_by: MAH

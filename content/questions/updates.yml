@@ -206,3 +206,127 @@
   moral: Update from Settings, not from a text.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 3: drafts for Mike's review (2026-12-11).
+
+- id: up-010
+  type: updates
+  style: scene
+  prompt: >
+    You install a simple flashlight app. On first launch it asks for access to your contacts, your
+    location and your photos.
+  choices:
+    - text: "Deny the access it doesn't need, or delete the app; a flashlight has no use for your contacts, location or photos."
+      best: true
+    - text: "Allow everything; apps need these to run."
+    - text: "Allow everything, since you got it from a real app store."
+    - text: "Allow it now and change your phone's passcode later."
+  research_shows: >
+    The FTC notes that some apps ask for access to your location, contacts or photos. Its advice:
+    check your phone's privacy settings to see what each app can access, and consider turning off
+    unnecessary permissions or deleting apps that request a lot of permissions they don't need to
+    function.
+  sources: [ftc-apps-data]
+  moral: An app gets only what its job needs.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: up-011
+  type: updates
+  style: scene
+  prompt: >
+    You're selling your old phone online. You've already deleted your photos, messages and apps by
+    hand.
+  choices:
+    - text: "Back it up, remove it from your accounts' trusted devices, take out the SIM and any memory card, and reset it to factory settings."
+      best: true
+    - text: "Nothing more; deleting the files by hand removed everything."
+    - text: "Just take out the SIM card; that's where your data is."
+    - text: "Sign out of your email app, then ship it."
+  research_shows: >
+    The FTC's steps before getting rid of a phone are: back it up; remove the SIM card and any SD
+    card; remove the phone from the trusted-device lists of accounts that use multifactor sign-in;
+    and restore it to factory settings, which erases contacts, messages, photos, passwords and
+    other personal information. A factory reset is the step that erases the phone as a whole.
+  sources: [ftc-upgrade-phone, ftc-old-phone]
+  moral: Reset before you resell.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: up-012
+  type: updates
+  style: spot-the-flaw
+  prompt: >
+    You open a recipe site, and before it shows anything, this check appears.
+  scene:
+    kind: page
+    url: "https://recipe-box.example/verify"
+    title: "Verify you are human"
+    body: "To prove you're not a robot: press the two keys shown to open the Run box, paste with Ctrl and V, then press Enter."
+  ask: What is going on?
+  choices:
+    - text: "It's a fake check that has you paste and run a hidden command, which installs malware; real CAPTCHAs never ask you to run anything. Close the page."
+      best: true
+    - text: "Nothing; it's a new, stronger kind of robot check."
+    - text: "Nothing, as long as the site uses https."
+    - text: "It's fine on a home computer, but not on a work one."
+  research_shows: >
+    The FTC describes fake CAPTCHA pages whose "security verification" tells you to press keys
+    that open a run box, paste a command the page has quietly copied, and run it. That installs
+    malware that can steal email and banking logins. Real CAPTCHAs won't ask you to run commands on
+    your device. If you already did: disconnect from the internet, run a security scan, and change
+    passwords and turn on two-factor sign-in from a different device.
+  link_claims:
+    - link: page
+      host: recipe-box.example
+      is: true
+  sources: [ftc-captcha-scam]
+  moral: A robot check never asks you to run a command.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: up-013
+  type: updates
+  style: scene
+  prompt: >
+    You open a news site for the first time. Your browser asks whether to let it use your camera,
+    your microphone and your location.
+  choices:
+    - text: "Block them; give a site camera, microphone or location access only when it needs it to work, such as a video call you started."
+      best: true
+    - text: "Allow them; sites ask only for what they need."
+    - text: "Allow them, since you can always change your mind next year."
+    - text: "Allow them, but cover the camera with tape."
+  research_shows: >
+    CISA's browser tips say not to give websites access to your location, camera or microphone
+    unless that's required for the site to function properly. A news page works fine without
+    them. A video-call site you chose to use is the kind of case where allowing the camera and
+    microphone makes sense.
+  sources: [cisa-browser-tips]
+  moral: Allow the camera for the call, not for the news.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: up-014
+  type: updates
+  style: scene
+  prompt: >
+    You're switching to a new phone. Your bank and work accounts use an authenticator app on the
+    old phone for sign-in codes. You plan to factory-reset the old phone tonight and set up the new
+    one tomorrow.
+  choices:
+    - text: "Set up the authenticator on the new phone first and check you can sign in; then remove the old phone from your accounts and reset it."
+      best: true
+    - text: "Reset the old phone tonight; the codes will move over by themselves."
+    - text: "Turn off two-factor sign-in on every account until the new phone is ready."
+    - text: "Keep the old phone forever without resetting it, just in case."
+  research_shows: >
+    The FTC's advice when upgrading is to set up your authenticator app on the new phone, remove
+    the old phone from the trusted-device lists of accounts that use multifactor sign-in, and then
+    restore the old phone to factory settings. Its guide to getting rid of a phone warns you may
+    need to reactivate an authenticator app. Resetting first can leave you without the codes you
+    need to get into your own accounts.
+  sources: [ftc-upgrade-phone, ftc-old-phone]
+  moral: Move the codes before you wipe the phone.
+  review: reviewed
+  reviewed_by: MAH

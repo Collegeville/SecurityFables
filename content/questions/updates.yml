@@ -330,3 +330,108 @@
   moral: Move the codes before you wipe the phone.
   review: reviewed
   reviewed_by: MAH
+
+- id: up-015
+  type: updates
+  style: spot-the-flaw
+  prompt: >
+    You've just set up a new smart camera for your front porch. It still uses the username and
+    password printed in its manual; its phone app offers an update you skipped; remote access you
+    never use is turned on; and two-factor sign-in is available but off.
+  choices:
+    - text: "All of it: change the default password to one you use nowhere else, install the update, turn off features you don't use, and turn on two-factor sign-in."
+      best: true
+    - text: "Only the update; the default password is fine, since it's printed only in your manual."
+    - text: "Only the two-factor sign-in; once that's on, the rest doesn't matter."
+    - text: "Nothing, as long as your Wi-Fi has a strong password."
+  research_shows: >
+    The FTC's steps for internet-connected devices at home: if a device came with a default
+    username and password, change them, and don't reuse a password from another account; update
+    the device regularly, along with its phone app; turn off features you won't use; and use
+    two-factor sign-in where the device offers it.
+  sources: [ftc-iot-home]
+  moral: A new gadget's factory settings are where securing it starts.
+  review: draft
+
+- id: up-016
+  type: updates
+  style: scene
+  prompt: >
+    You left your phone in a taxi an hour ago. It locks with a six-digit passcode, and you'd turned
+    on its find-my-phone feature. The taxi company hasn't found it.
+  choices:
+    - text: "Use the find-my-phone feature from another device to locate and lock it, and erase it if you think someone has taken it."
+      best: true
+    - text: "Do nothing; with a passcode, no one can ever get in."
+    - text: "Wait a week in case it turns up, then decide."
+    - text: "Close every one of your online accounts and open new ones."
+  research_shows: >
+    The FTC says phones have a feature that helps you find a lost phone, and lock it or erase it if
+    you think someone stole it; turn it on in settings before you need it. It also advises locking
+    your phone with a passcode of at least six digits, and backing up the phone regularly to the
+    cloud or a computer, so erasing it doesn't cost you your photos and contacts.
+  sources: [ftc-phone]
+  moral: Find it, lock it, and erase it if you must.
+  review: draft
+
+- id: up-017
+  type: updates
+  style: scene
+  prompt: >
+    Over the past week your laptop has slowed to a crawl, pop-up ads keep appearing, and a browser
+    toolbar you never installed has shown up.
+  choices:
+    - text: "Stop signing in to your accounts on it, update your security software, and run a scan to remove the malware."
+      best: true
+    - text: "Keep using it as usual; laptops just slow down as they age."
+    - text: "Do your banking on it quickly, before things get worse."
+    - text: "Click one of the pop-up ads, in case it offers a cleanup tool."
+  research_shows: >
+    The FTC lists signs of malware: a computer that slows down, freezes or crashes; lots of pop-up
+    ads; and new browser toolbars or add-ons you don't recognize. If you think you have malware,
+    immediately stop logging in to online accounts such as shopping or banking sites, update your
+    security software, and run a security scan to remove it.
+  sources: [ftc-malware]
+  moral: Slow, pop-ups and strange toolbars mean stop and scan.
+  review: draft
+
+- id: up-018
+  type: updates
+  style: spot-the-flaw
+  prompt: >
+    A friend sends you a website that streams this week's new movies for free. Before it plays
+    anything, it says you must download and install its own HD video player.
+  choices:
+    - text: "Free movies from an unfamiliar site that wants you to install its software is a common way malware gets in; skip it and watch through a service you know."
+      best: true
+    - text: "Nothing; a friend recommended it."
+    - text: "Only that the player might not really be HD."
+    - text: "Nothing, as long as you run a scan after installing the player."
+  research_shows: >
+    The FTC's advice for avoiding malware: don't use unfamiliar websites to download free stuff
+    like music, movies, shows or games, and avoid peer-to-peer file-sharing sites. Malware can
+    reach your computer, phone or tablet through downloads like these.
+  sources: [ftc-malware]
+  moral: Free movies can cost you a clean computer.
+  review: draft
+
+- id: up-019
+  type: updates
+  style: scene
+  prompt: >
+    You're adding a smart thermostat, a video doorbell and some smart bulbs at home. They only need
+    internet access. Your router can run a separate guest Wi-Fi network.
+  choices:
+    - text: "Put them on the guest network, so they can't reach your other devices or your router's settings."
+      best: true
+    - text: "Put them on your main network, so they can reach your laptop and phone."
+    - text: "It makes no difference; smart bulbs can't affect anything else."
+    - text: "Turn off your Wi-Fi password so they connect more easily."
+  research_shows: >
+    CISA advises connecting smart home and other internet-connected devices to your guest Wi-Fi if
+    internet access is all they need. That stops them from finding the other devices on your
+    network and from reaching your router's settings, and keeps any weak spots they have off your
+    main network.
+  sources: [cisa-home-wifi]
+  moral: Gadgets that only need the internet belong on the guest network.
+  review: draft

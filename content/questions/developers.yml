@@ -353,3 +353,118 @@
   moral: Give each account only what its job needs.
   review: reviewed
   reviewed_by: MAH
+
+- id: dv-017
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    A web app changes a user's email address when the browser requests
+    https://app.example/settings/email?new= followed by the new address. It checks only that the
+    request carries a valid session cookie.
+  choices:
+    - text: "Another site can make a signed-in user's browser send that request, and the cookie goes along automatically. Don't change anything with GET, and require a CSRF token, ideally from your framework's built-in protection."
+      best: true
+    - text: "Nothing; only signed-in users have a valid session cookie."
+    - text: "Switching the request to POST is a complete fix on its own."
+    - text: "Setting the cookie's SameSite attribute is a complete fix, so no token is needed."
+  research_shows: >
+    OWASP describes cross-site request forgery (CSRF): another site tricks a signed-in user's browser
+    into performing an unwanted action on a trusted site. It works because browsers automatically
+    include cookies, session cookies too, with requests. OWASP's advice: don't use GET requests for
+    actions that change anything; check whether your framework has built-in CSRF protection and use
+    it; otherwise use a token pattern, such as the synchronizer token. A plain form POST can also be
+    sent from any site, and SameSite cookies are useful defense in depth but don't replace a proper
+    CSRF defense.
+  sources: [owasp-csrf]
+  moral: A cookie proves who the browser is, not that the user meant it.
+  review: draft
+
+- id: dv-018
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    After sign-in, a web app sends users to whatever address is in the link's next parameter, as in
+    https://app.example/login?next=https://app.example/home. It doesn't check the value.
+  choices:
+    - text: "Anyone can craft a link that starts at app.example and ends on their own site. Don't take the destination from user input; map a short name to a fixed page, or allow only pages you list."
+      best: true
+    - text: "Nothing; the link starts with the app's own name, so users are safe."
+    - text: "Only that the parameter should be called redirect instead of next."
+    - text: "Nothing that TLS doesn't already fix, since the connection is encrypted."
+  research_shows: >
+    OWASP calls this an unvalidated redirect: the app accepts untrusted input that decides where to
+    send users. Because the server name at the start of the link is the real site's, attackers use
+    such links to make phishing look legitimate. Its advice: avoid redirects where you can; don't
+    allow the URL as user input for the destination; if you must, let the user pass a short name or
+    ID that the server maps to the full address, or check that the value is valid, appropriate and
+    allowed for that user.
+  sources: [owasp-redirects]
+  moral: Never let a link choose where your site sends people.
+  review: draft
+
+- id: dv-019
+  type: developers
+  style: scene
+  prompt: >
+    You're adding profile-picture uploads to a web app. A teammate's version keeps each file's
+    original name, checks only the Content-Type header the browser sends, has no size limit, and
+    saves files in the web server's public folder.
+  ask: What is the best plan?
+  choices:
+    - text: "Allow only the image types you need and check the file itself, not the header; give each file a name the app makes up; set a size limit; and store uploads outside the web root."
+      best: true
+    - text: "Ship it; the Content-Type header already says it's an image."
+    - text: "Keep the original names so users can find their files, and add a size limit later."
+    - text: "Just rename the files; the rest doesn't matter."
+  research_shows: >
+    OWASP's File Upload Cheat Sheet: list the allowed extensions, only the ones the feature needs;
+    validate the file type, and don't trust the Content-Type header, which can be spoofed; change
+    the filename to one the application generates; set a file size limit; let only authorized users
+    upload; and store files on a different server, or at least outside the webroot. Checking a
+    file's signature helps but shouldn't be relied on alone.
+  sources: [owasp-file-upload]
+  moral: Treat every uploaded file as hostile until it proves otherwise.
+  review: draft
+
+- id: dv-020
+  type: developers
+  style: assumption-check
+  prompt: "If an AI assistant suggests a package to install, it's safe to install it straight away; the registry would have removed anything harmful."
+  choices:
+    - text: "No. Confirm the package exists and is the one you mean, since attackers publish lookalike names one letter off popular ones, and check its health and history before installing."
+      best: true
+    - text: "Yes. Package registries check every package before publishing it."
+    - text: "Yes. A one-letter difference is just a spelling variant of the same library."
+    - text: "No, but installing it and seeing whether the app runs is the check you need."
+  research_shows: >
+    OWASP's NPM Security Cheat Sheet warns of typosquatting: malicious packages whose names exploit
+    common typing errors or visual similarities to popular ones. Vet third-party modules for health
+    and credibility before you install them, and for a package an AI tool suggests, first confirm
+    that it exists. Installing with third-party scripts turned off reduces the attack surface. The
+    OWASP Top 10 adds: get components only from official, trusted sources.
+  sources: [owasp-npm, owasp-top10-2025-a03]
+  moral: Check a package's name and record before it runs on your machine.
+  review: draft
+
+- id: dv-021
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    A web app served over HTTPS sets its session cookie with no Secure, HttpOnly or SameSite
+    attribute, and with its Domain set to the whole parent domain, so every subdomain receives it.
+  choices:
+    - text: "Set Secure (HTTPS only), HttpOnly (out of reach of page scripts) and SameSite (Strict or Lax), and leave Domain unset so only the app's own host gets the cookie."
+      best: true
+    - text: "Nothing; HTTPS already protects the cookie everywhere."
+    - text: "Only HttpOnly matters; the other attributes are cosmetic."
+    - text: "Make the cookie last a year, so users sign in less often."
+  research_shows: >
+    OWASP's Session Management Cheat Sheet: Secure tells browsers to send the cookie only over
+    HTTPS; without it, a browser can be tricked into sending the session ID over plain HTTP even
+    when the site uses HTTPS. HttpOnly stops page scripts from reading the cookie, which is
+    mandatory to prevent session ID theft through XSS. SameSite (Strict preferred, or Lax) is
+    defense in depth against CSRF. Setting Domain to a broad parent domain sends the cookie to every
+    subdomain, so leave it unset.
+  sources: [owasp-session]
+  moral: A session cookie needs Secure, HttpOnly and SameSite, and a narrow scope.
+  review: draft

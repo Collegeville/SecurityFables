@@ -3165,6 +3165,1053 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0028",
+   "serial": 28,
+   "date": "2027-01-10",
+   "difficulty": 7,
+   "capstone": true,
+   "level": "capstone",
+   "parts": [
+    {
+     "id": "sf-d-0028a",
+     "qid": "ph-016",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "scene",
+     "label": "Phishing",
+     "lead": "The situation",
+     "prompt": "A storm has just flooded towns along the coast, and you'd like to help. This text arrives from a number you don't know.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Don't give through the text: it rushes you and wants gift cards or crypto. Choose a charity you've looked into and give through its own website.",
+      "Give, since a real disaster really did just happen.",
+      "Reply to ask for the charity's name and registration details first.",
+      "Give a small amount by gift card; even if some is lost, most of it will help."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "The FTC says scammers try to rush you into donating, so you don't have time to research their claims, and that a charity asking you to pay by cryptocurrency, wire, payment app or gift card is likely a scam. For an unexpected text asking you to donate, its advice is not to use the information in the text, but to contact the charity or go to its website yourself. Before you give, search the charity's name with words like \"complaint\" or \"scam\".",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> 555-0142</p><div class=\"sf-bubble\"><p class=\"sf-body\">Storm victims need you NOW. Families have lost everything. Donate in the next hour: buy gift cards or send crypto, then text the codes to this number. Every minute counts.</p></div></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-charity",
+       "citation": "Federal Trade Commission. \"Before Giving to a Charity.\" Consumer Advice, September 2025.",
+       "url": "https://consumer.ftc.gov/articles/giving-charity"
+      }
+     ],
+     "moral": "A real charity can wait while you check; a scammer can't.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0028b",
+     "qid": "pw-017",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "assumption-check",
+     "label": "Passwords and Sign-in",
+     "lead": "Common belief",
+     "prompt": "A sign-in page's eye button, which shows your password as you type it, is a security weakness that careful sites should leave out.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "No, and it's fine to leave it on all the time, even in a crowded place.",
+      "Yes. A password should always stay hidden behind dots.",
+      "Yes. Showing the password lets the website see it.",
+      "No. NIST says sites should offer it, so you can check what you typed; just use it where no one can see your screen."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "Here the feature that sounds risky is the recommended one. NIST's guidelines say a site should offer an option to display the password, instead of a row of dots or asterisks, while it's being entered, so you can confirm what you typed when your screen is unlikely to be seen. A site may also show each character briefly as you type it, as phones commonly do.",
+     "sources": [
+      {
+       "id": "nist-800-63b-4",
+       "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+       "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+      }
+     ],
+     "moral": "Check what you typed, when no one's looking.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0028c",
+     "qid": "ln-016",
+     "kind": "choice",
+     "type": "links",
+     "style": "spot-the-flaw",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "Your email comes from Lakeview Mail, whose site is lakeviewmail.example. This email arrives with a QR code. When you point your phone's camera at it, the phone shows the address the code would open.",
+     "ask": "What gives it away?",
+     "choices": [
+      "Only that it came by email instead of by text.",
+      "Nothing, since it's about keeping your account secure.",
+      "Nothing; a QR code is safer than a link because it can't be faked.",
+      "An unexpected code that pushes you to act today, opening lakeview-mail-check.example instead of lakeviewmail.example."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "The FTC warns that scammers send QR codes by email and text, not just on parking meters. Its advice: don't scan an unexpected QR code, especially one that urges you to act now; look at the address it shows before opening it; and contact the company through a website you know is real. This code opens lakeview-mail-check.example, a different site from lakeviewmail.example.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Lakeview Mail Security &lt;security@lakeview-mail-check.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Action required: re-verify your sign-in today</p><p class=\"sf-body\">Your two-step sign-in expires today. Scan the QR code with your phone to re-verify, or your mailbox will be locked.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://lakeview-mail-check.example/verify\">QR code (the address your camera shows)</span></p><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://lakeview-mail-check.example/verify</code></span></p></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-qr-codes",
+       "citation": "Federal Trade Commission. \"Scammers hide harmful links in QR codes to steal your information.\" Consumer Alert, December 6, 2023.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information"
+      }
+     ],
+     "moral": "A QR code is a link you can't read until you look.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0029",
+   "serial": 29,
+   "date": "2027-01-11",
+   "difficulty": 1,
+   "capstone": false,
+   "level": 1,
+   "parts": [
+    {
+     "id": "sf-d-0029a",
+     "qid": "up-015",
+     "kind": "choice",
+     "type": "updates",
+     "style": "spot-the-flaw",
+     "label": "Updates and Devices",
+     "lead": "Look closely",
+     "prompt": "You've just set up a new smart camera for your front porch. It still uses the username and password printed in its manual; its phone app offers an update you skipped; remote access you never use is turned on; and two-factor sign-in is available but off.",
+     "ask": "What is the main flaw, or the best next step?",
+     "choices": [
+      "Nothing, as long as your Wi-Fi has a strong password.",
+      "Only the update; the default password is fine, since it's printed only in your manual.",
+      "All of it: change the default password to one you use nowhere else, install the update, turn off features you don't use, and turn on two-factor sign-in.",
+      "Only the two-factor sign-in; once that's on, the rest doesn't matter."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's steps for internet-connected devices at home: if a device came with a default username and password, change them, and don't reuse a password from another account; update the device regularly, along with its phone app; turn off features you won't use; and use two-factor sign-in where the device offers it.",
+     "sources": [
+      {
+       "id": "ftc-iot-home",
+       "citation": "Federal Trade Commission. \"Securing Your Internet-Connected Devices at Home.\" Consumer Advice, August 2022.",
+       "url": "https://consumer.ftc.gov/articles/securing-your-internet-connected-devices-home"
+      }
+     ],
+     "moral": "A new gadget's factory settings are where securing it starts.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0029b",
+     "qid": "rr-015",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "scene",
+     "label": "Real or Imagined",
+     "lead": "The situation",
+     "prompt": "A package arrives with your name and address on it: a cheap phone stand you never ordered.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Keep it; you don't have to pay for it or send it back. Since someone may have your details, change your online shopping passwords and check your credit reports.",
+      "Pay for it if a bill turns up later, since you did receive it.",
+      "Throw it away and forget it; it doesn't mean anything.",
+      "Send it back at your own cost, or you could be billed for it."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "Here the cautious-sounding steps aren't needed. The FTC says the law doesn't require you to return things you didn't order, and you don't have to pay for them either. The package may be a \"brushing\" scam, where someone uses your name to post fake reviews, and it can be a sign that someone has, or is trying to get, your personal information. So change the passwords on your online shopping accounts and check your credit reports, which you can do free every week. Be careful using the item, and don't scan any QR code that comes with it.",
+     "sources": [
+      {
+       "id": "ftc-brushing",
+       "citation": "Federal Trade Commission. \"That unexpected package you got could be a brushing scam.\" Consumer Alert, August 20, 2026.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2026/08/unexpected-package-you-got-could-be-brushing-scam"
+      }
+     ],
+     "moral": "An unordered package is yours to keep, and a reason to check your accounts.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0029c",
+     "qid": "dv-017",
+     "kind": "choice",
+     "type": "developers",
+     "style": "spot-the-flaw",
+     "label": "For Developers",
+     "lead": "Look closely",
+     "prompt": "A web app changes a user's email address when the browser requests https://app.example/settings/email?new= followed by the new address. It checks only that the request carries a valid session cookie.",
+     "ask": "What is the main flaw, or the best next step?",
+     "choices": [
+      "Setting the cookie's SameSite attribute is a complete fix, so no token is needed.",
+      "Nothing; only signed-in users have a valid session cookie.",
+      "Another site can make a signed-in user's browser send that request, and the cookie goes along automatically. Don't change anything with GET, and require a CSRF token, ideally from your framework's built-in protection.",
+      "Switching the request to POST is a complete fix on its own."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "OWASP describes cross-site request forgery (CSRF): another site tricks a signed-in user's browser into performing an unwanted action on a trusted site. It works because browsers automatically include cookies, session cookies too, with requests. OWASP's advice: don't use GET requests for actions that change anything; check whether your framework has built-in CSRF protection and use it; otherwise use a token pattern, such as the synchronizer token. A plain form POST can also be sent from any site, and SameSite cookies are useful defense in depth but don't replace a proper CSRF defense.",
+     "sources": [
+      {
+       "id": "owasp-csrf",
+       "citation": "OWASP Cheat Sheet Series. \"Cross-Site Request Forgery Prevention Cheat Sheet.\"",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "A cookie proves who the browser is, not that the user meant it.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0030",
+   "serial": 30,
+   "date": "2027-01-12",
+   "difficulty": 2,
+   "capstone": false,
+   "level": 2,
+   "parts": [
+    {
+     "id": "sf-d-0030a",
+     "qid": "ph-017",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "scene",
+     "label": "Phishing",
+     "lead": "The situation",
+     "prompt": "Your phone shows a call from North Bank, where you have your savings. The caller says he's on the bank's fraud team: criminals are about to drain your account, and to protect your money you must move it right now into a new secure account he'll set up for you. He asks you to stay on the line while you open your banking app.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Don't move anything; anyone who tells you to move your money to protect it is a scammer. End the call and phone the bank at the number on your statement.",
+      "Ask him to read out your account number first, to prove he's really from the bank.",
+      "Move it, since caller ID shows the bank's name.",
+      "Move only half of it, to be on the safe side."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "The FTC is blunt: don't move or transfer your money to protect it. Your money is fine where it is, and anyone who tells you otherwise is a scammer, however urgent they sound. Its advice is to stop and call your real bank using the number on your statement, not a number the caller gives you, and to tell the bank right away if you already moved money or shared a code. Caller ID is easy to fake, so the bank's name on the screen proves nothing.",
+     "sources": [
+      {
+       "id": "ftc-bank-fraud-call",
+       "citation": "Federal Trade Commission. \"Got a call about fraud activity on your bank account? It could be a scammer.\" Consumer Alert, July 8, 2024.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2024/06/got-call-about-fraud-activity-your-bank-account-it-could-be-scammer"
+      },
+      {
+       "id": "ftc-robocalls",
+       "citation": "Federal Trade Commission. \"Robocalls.\" Consumer Advice, September 2023.",
+       "url": "https://consumer.ftc.gov/articles/robocalls"
+      }
+     ],
+     "moral": "Money is never safer because a caller told you to move it.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0030b",
+     "qid": "pw-018",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "spot-the-flaw",
+     "label": "Passwords and Sign-in",
+     "lead": "Look closely",
+     "prompt": "Your cousin has turned on two-factor sign-in for his favorite shopping sites, with the codes sent to his email. His email account itself has an old, short password and no two-factor sign-in.",
+     "ask": "What is the main flaw, or the best next step?",
+     "choices": [
+      "Nothing; two-factor sign-in on the shopping sites is enough.",
+      "The shopping sites didn't need two-factor sign-in; it only slows checkout.",
+      "His email is the weak link: whoever gets into it gets the codes. Protect the email first, with a strong password and two-factor sign-in.",
+      "He should send the codes to a second email account that uses the same password."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The FTC advises starting two-factor sign-in with your most sensitive accounts, like your bank, credit cards and email. It also says that if your codes come by email, your email account needs a strong password and two-factor sign-in of its own. Otherwise, anyone who gets into his email can read the codes meant to protect everything else.",
+     "sources": [
+      {
+       "id": "ftc-2fa",
+       "citation": "Federal Trade Commission. \"Use Two-Factor Authentication To Protect Your Accounts.\" Consumer Advice, September 2022.",
+       "url": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts"
+      }
+     ],
+     "moral": "Lock the account that receives the codes.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0030c",
+     "qid": "ln-017",
+     "kind": "choice",
+     "type": "links",
+     "style": "spot-the-flaw",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "North Bank's website is northbank.example. You asked for a copy of your statement, and this email arrives. Its link is written partly in capital letters.",
+     "ask": "Which site does the link open?",
+     "choices": [
+      "There's no way to tell without opening it.",
+      "A different site from northbank.example, because the capitals don't match.",
+      "No site at all; capital letters make the link broken.",
+      "northbank.example: capital letters don't change a site's name, so this is the bank's own address."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "Here the odd-looking link is the genuine one. The internet standard for web addresses says the site part (the host) is case-insensitive, so NorthBank.EXAMPLE and northbank.example name the same site. Lowercase is the usual way to write it, but capitals don't change where a link goes. Spelling does: a swapped letter, a hyphen or an extra word makes a different site.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> North Bank &lt;statements@northbank.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> The statement you asked for</p><p class=\"sf-body\">The statement you asked for is ready. Sign in to view it.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://NorthBank.EXAMPLE/statements\">View statement</span></p><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://NorthBank.EXAMPLE/statements</code></span></p></div>"
+     },
+     "sources": [
+      {
+       "id": "rfc-3986",
+       "citation": "Berners-Lee, T., Fielding, R., and Masinter, L. \"Uniform Resource Identifier (URI): Generic Syntax.\" RFC 3986 (STD 66), 2005.",
+       "url": "https://www.rfc-editor.org/rfc/rfc3986"
+      }
+     ],
+     "moral": "Capitals don't change the site; spelling does.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0031",
+   "serial": 31,
+   "date": "2027-01-13",
+   "difficulty": 3,
+   "capstone": false,
+   "level": 3,
+   "parts": [
+    {
+     "id": "sf-d-0031a",
+     "qid": "up-016",
+     "kind": "choice",
+     "type": "updates",
+     "style": "scene",
+     "label": "Updates and Devices",
+     "lead": "The situation",
+     "prompt": "You left your phone in a taxi an hour ago. It locks with a six-digit passcode, and you'd turned on its find-my-phone feature. The taxi company hasn't found it.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Use the find-my-phone feature from another device to locate and lock it, and erase it if you think someone has taken it.",
+      "Close every one of your online accounts and open new ones.",
+      "Wait a week in case it turns up, then decide.",
+      "Do nothing; with a passcode, no one can ever get in."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "The FTC says phones have a feature that helps you find a lost phone, and lock it or erase it if you think someone stole it; turn it on in settings before you need it. It also advises locking your phone with a passcode of at least six digits, and backing up the phone regularly to the cloud or a computer, so erasing it doesn't cost you your photos and contacts.",
+     "sources": [
+      {
+       "id": "ftc-phone",
+       "citation": "Federal Trade Commission. \"How To Protect Your Phone From Hackers.\" Consumer Advice, July 2022.",
+       "url": "https://consumer.ftc.gov/articles/how-protect-your-phone-and-data-it"
+      }
+     ],
+     "moral": "Find it, lock it, and erase it if you must.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0031b",
+     "qid": "rr-016",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "assumption-check",
+     "label": "Real or Imagined",
+     "lead": "Common belief",
+     "prompt": "When a robocall says \"press 1 to be removed from our list,\" pressing 1 is the quickest way to stop the calls.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes. Callers have to take you off their list once you ask.",
+      "Yes, as long as caller ID shows a local number.",
+      "No. Hang up without pressing anything; pressing numbers will probably only lead to more robocalls.",
+      "No. Press the number to talk to a real person instead, and ask them to stop."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's advice is to hang up. Pressing a number to be taken off a list or to reach a person will probably only lead to more robocalls. A robocall trying to sell you something is illegal unless the company has your written permission, caller ID is easy to fake, and call blocking from your phone company or an app can cut down unwanted calls.",
+     "sources": [
+      {
+       "id": "ftc-robocalls",
+       "citation": "Federal Trade Commission. \"Robocalls.\" Consumer Advice, September 2023.",
+       "url": "https://consumer.ftc.gov/articles/robocalls"
+      }
+     ],
+     "moral": "The only safe button on a robocall is hang up.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0031c",
+     "qid": "dv-018",
+     "kind": "choice",
+     "type": "developers",
+     "style": "spot-the-flaw",
+     "label": "For Developers",
+     "lead": "Look closely",
+     "prompt": "After sign-in, a web app sends users to whatever address is in the link's next parameter, as in https://app.example/login?next=https://app.example/home. It doesn't check the value.",
+     "ask": "What is the main flaw, or the best next step?",
+     "choices": [
+      "Only that the parameter should be called redirect instead of next.",
+      "Anyone can craft a link that starts at app.example and ends on their own site. Don't take the destination from user input; map a short name to a fixed page, or allow only pages you list.",
+      "Nothing that TLS doesn't already fix, since the connection is encrypted.",
+      "Nothing; the link starts with the app's own name, so users are safe."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "OWASP calls this an unvalidated redirect: the app accepts untrusted input that decides where to send users. Because the server name at the start of the link is the real site's, attackers use such links to make phishing look legitimate. Its advice: avoid redirects where you can; don't allow the URL as user input for the destination; if you must, let the user pass a short name or ID that the server maps to the full address, or check that the value is valid, appropriate and allowed for that user.",
+     "sources": [
+      {
+       "id": "owasp-redirects",
+       "citation": "OWASP Cheat Sheet Series. \"Unvalidated Redirects and Forwards Cheat Sheet.\"",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "Never let a link choose where your site sends people.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0032",
+   "serial": 32,
+   "date": "2027-01-14",
+   "difficulty": 4,
+   "capstone": false,
+   "level": 4,
+   "parts": [
+    {
+     "id": "sf-d-0032a",
+     "qid": "ph-018",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "spot-the-flaw",
+     "label": "Phishing",
+     "lead": "Look closely",
+     "prompt": "You listed a used bike for 300 on a local marketplace. A buyer you've never met sends this message.",
+     "ask": "What is the main flaw, or the best next step?",
+     "choices": [
+      "Only that the buyer is traveling.",
+      "A check for more than the price, with the extra sent back: it's a fake-check scam. Turn it down, and sell for the exact price, in cash, in person.",
+      "Nothing, as long as you wait until your bank shows the money in your account before sending anything back.",
+      "Only that 500 is a lot; ask for a smaller overpayment."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "The FTC describes this exact pattern: a buyer \"accidentally\" sends a check for too much and asks you to send back the difference. By law, banks have to make deposited money available quickly, but seeing the funds in your account doesn't mean the check is good. It can take weeks for the bank to find out it's fake, and then you have to pay the money back. The FTC's advice: never deposit a check for more than the selling price, and with local buyers, meet in person and take cash.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> Buyer: Chris (marketplace message)</p><div class=\"sf-bubble\"><p class=\"sf-body\">I'll take it! I'm traveling, so I'm mailing you a check for 800. Please deposit it and send me back the extra 500 by payment app. My cousin will pick up the bike.</p></div></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-fake-checks",
+       "citation": "Federal Trade Commission. \"How To Spot, Avoid, and Report Fake Check Scams.\" Consumer Advice, June 2025.",
+       "url": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams"
+      },
+      {
+       "id": "ftc-selling-online",
+       "citation": "Federal Trade Commission. \"Selling stuff online? Here's how to avoid a scam.\" Consumer Alert, July 2022.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2022/07/selling-stuff-online-heres-how-avoid-scam"
+      }
+     ],
+     "moral": "A stranger who overpays is paying with a fake check.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0032b",
+     "qid": "pw-019",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "assumption-check",
+     "label": "Passwords and Sign-in",
+     "lead": "Common belief",
+     "prompt": "A passkey on your phone can only sign you in on that phone, so it's no help when you sign in on a laptop.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes. Passkeys work only in phone apps, never on websites.",
+      "Yes. You'd have to copy the passkey onto the laptop first.",
+      "No. With cross-device sign-in, the laptop shows a QR code, you scan it with your phone, and the phone's passkey signs you in, after checking that the phone is nearby.",
+      "No, but only if the phone and laptop are on the same Wi-Fi network."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The FIDO Alliance describes cross-device authentication: a passkey on one device can be used to sign in on another. The other device shows a QR code to scan with your phone, and Bluetooth is used to check that the phone is physically nearby (the sign-in's security doesn't depend on Bluetooth itself). Passkeys can also sync to your other devices through your passkey provider.",
+     "sources": [
+      {
+       "id": "fido-passkeys",
+       "citation": "FIDO Alliance. \"Passkeys.\"",
+       "url": "https://fidoalliance.org/passkeys/"
+      }
+     ],
+     "moral": "Your phone's passkey can vouch for you on a nearby screen.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0032c",
+     "qid": "ln-018",
+     "kind": "choice",
+     "type": "links",
+     "style": "spot-the-flaw",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "North Bank's website is northbank.example. A text says you've earned a reward, with the link below.",
+     "ask": "What should you notice about this link?",
+     "choices": [
+      "It's safe: the site right after https:// is northbank.example, and that's all that counts.",
+      "It opens northbank.example, but asks that site to send you on to bonus-claim.example; if the bank's site forwards you, you end up somewhere else.",
+      "It's safe, because a bank's site never forwards anyone anywhere.",
+      "It opens bonus-claim.example directly, without touching the bank's site."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "The site this link opens really is northbank.example; everything after the first single slash is a path and query on that site. But OWASP warns about sites that forward visitors to an address given in the link (unvalidated redirects): attackers use them to build links that start with a trusted site's name and end somewhere else, which makes phishing look legitimate. A reward you didn't expect, sent by text, is reason enough to go to the bank's site yourself.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> 555-0119</p><div class=\"sf-bubble\"><p class=\"sf-body\">North Bank Rewards: you've earned a 100 bonus! Claim it here before Friday:</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://northbank.example/out?to=https://bonus-claim.example/signin\">Claim reward</span></p></div><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://northbank.example/out?to=https://bonus-claim.example/signin</code></span></p></div>"
+     },
+     "sources": [
+      {
+       "id": "owasp-redirects",
+       "citation": "OWASP Cheat Sheet Series. \"Unvalidated Redirects and Forwards Cheat Sheet.\"",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+      },
+      {
+       "id": "rfc-3986",
+       "citation": "Berners-Lee, T., Fielding, R., and Masinter, L. \"Uniform Resource Identifier (URI): Generic Syntax.\" RFC 3986 (STD 66), 2005.",
+       "url": "https://www.rfc-editor.org/rfc/rfc3986"
+      },
+      {
+       "id": "cisa-phishing",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+       "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+      }
+     ],
+     "moral": "A trusted name at the front doesn't promise where you'll end up.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0033",
+   "serial": 33,
+   "date": "2027-01-15",
+   "difficulty": 5,
+   "capstone": false,
+   "level": 5,
+   "parts": [
+    {
+     "id": "sf-d-0033a",
+     "qid": "up-017",
+     "kind": "choice",
+     "type": "updates",
+     "style": "scene",
+     "label": "Updates and Devices",
+     "lead": "The situation",
+     "prompt": "Over the past week your laptop has slowed to a crawl, pop-up ads keep appearing, and a browser toolbar you never installed has shown up.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Click one of the pop-up ads, in case it offers a cleanup tool.",
+      "Do your banking on it quickly, before things get worse.",
+      "Stop signing in to your accounts on it, update your security software, and run a scan to remove the malware.",
+      "Keep using it as usual; laptops just slow down as they age."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The FTC lists signs of malware: a computer that slows down, freezes or crashes; lots of pop-up ads; and new browser toolbars or add-ons you don't recognize. If you think you have malware, immediately stop logging in to online accounts such as shopping or banking sites, update your security software, and run a security scan to remove it.",
+     "sources": [
+      {
+       "id": "ftc-malware",
+       "citation": "Federal Trade Commission. \"Malware: How To Protect Against, Detect, and Remove It.\" Consumer Advice, April 2025.",
+       "url": "https://consumer.ftc.gov/articles/malware-how-protect-against-detect-and-remove-it"
+      }
+     ],
+     "moral": "Slow, pop-ups and strange toolbars mean stop and scan.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0033b",
+     "qid": "rr-017",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "assumption-check",
+     "label": "Real or Imagined",
+     "lead": "Common belief",
+     "prompt": "If a stranger texts \"hi, how are you?\", it's polite and harmless to reply that they have the wrong number.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "No. Don't reply to texts from unknown numbers: even a short answer confirms your number works, and these chats often lead to a fake investment pitch.",
+      "Yes, as long as you don't give your name.",
+      "No. Call the number back instead, to sort it out.",
+      "Yes. It's only polite, and they'll stop texting."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "The FTC says these texts look harmless, but the sender apologizes and keeps the conversation going to befriend you, then pitches cryptocurrency investing; it's all a scam. Its advice: don't reply to text messages from unknown numbers. Even if you stop after one reply, you've confirmed they reached a working number. Use your phone's option to report it as junk, and delete it.",
+     "sources": [
+      {
+       "id": "ftc-hi-texts",
+       "citation": "Federal Trade Commission. \"Why it's not rude to ignore 'hi, how are you?' text messages from strangers.\" Consumer Alert, June 3, 2024.",
+       "url": "https://www.consumer.ftc.gov/consumer-alerts/2024/05/why-its-not-rude-ignore-hi-how-are-you-text-messages-strangers"
+      }
+     ],
+     "moral": "A friendly text from a stranger needs no answer.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0033c",
+     "qid": "dv-019",
+     "kind": "choice",
+     "type": "developers",
+     "style": "scene",
+     "label": "For Developers",
+     "lead": "The situation",
+     "prompt": "You're adding profile-picture uploads to a web app. A teammate's version keeps each file's original name, checks only the Content-Type header the browser sends, has no size limit, and saves files in the web server's public folder.",
+     "ask": "What is the best plan?",
+     "choices": [
+      "Ship it; the Content-Type header already says it's an image.",
+      "Keep the original names so users can find their files, and add a size limit later.",
+      "Allow only the image types you need and check the file itself, not the header; give each file a name the app makes up; set a size limit; and store uploads outside the web root.",
+      "Just rename the files; the rest doesn't matter."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's File Upload Cheat Sheet: list the allowed extensions, only the ones the feature needs; validate the file type, and don't trust the Content-Type header, which can be spoofed; change the filename to one the application generates; set a file size limit; let only authorized users upload; and store files on a different server, or at least outside the webroot. Checking a file's signature helps but shouldn't be relied on alone.",
+     "sources": [
+      {
+       "id": "owasp-file-upload",
+       "citation": "OWASP Cheat Sheet Series. \"File Upload Cheat Sheet.\"",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "Treat every uploaded file as hostile until it proves otherwise.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0034",
+   "serial": 34,
+   "date": "2027-01-16",
+   "difficulty": 6,
+   "capstone": false,
+   "level": 6,
+   "parts": [
+    {
+     "id": "sf-d-0034a",
+     "qid": "ph-019",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "spot-the-flaw",
+     "label": "Phishing",
+     "lead": "Look closely",
+     "prompt": "You posted a lost-dog notice with your phone number. This text arrives, and a moment later a second text gives you a six-digit verification code and says not to share it.",
+     "ask": "What is the main flaw, or the best next step?",
+     "choices": [
+      "Nothing; sending the code just proves you're the owner.",
+      "The request for the code: never share a verification code with someone who contacted you. They can use it to set up a phone number or account tied to yours.",
+      "Only that they texted instead of calling.",
+      "Nothing, as long as they send a photo of the dog first."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "The FTC describes scammers who contact people selling things online or who posted about a lost pet. They say they want to verify you're a real person, or the pet's true owner, and ask for a verification code they had sent to your phone. With it they try to set up a phone number linked to yours, which they can use to hide who they are, and they may gather more to get into your accounts. The rule: don't share a verification code with someone if you didn't contact them first. That's a scam, every time.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> 555-0167</p><div class=\"sf-bubble\"><p class=\"sf-body\">I think I found your dog! Before we meet, I need to be sure you're the real owner. I just had a code sent to your phone. Please text it back to me.</p></div></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-verification-code-scam",
+       "citation": "Federal Trade Commission. \"Google Voice scam: How the verification code scam works and how to avoid it.\" Consumer Alert, October 2021.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2021/10/google-voice-scam-how-verification-code-scam-works-and-how-avoid-it"
+      },
+      {
+       "id": "ftc-selling-online",
+       "citation": "Federal Trade Commission. \"Selling stuff online? Here's how to avoid a scam.\" Consumer Alert, July 2022.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2022/07/selling-stuff-online-heres-how-avoid-scam"
+      },
+      {
+       "id": "ftc-2fa",
+       "citation": "Federal Trade Commission. \"Use Two-Factor Authentication To Protect Your Accounts.\" Consumer Advice, September 2022.",
+       "url": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts"
+      }
+     ],
+     "moral": "A code sent to you is for you alone.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0034b",
+     "qid": "pw-020",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "assumption-check",
+     "label": "Passwords and Sign-in",
+     "lead": "Common belief",
+     "prompt": "Once a password manager makes up all your passwords, its own main password can be short and simple, since it's the only one you type.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes. The password manager encrypts it, so its length doesn't matter.",
+      "No. It's the one password you still have to remember, and it guards all the others: make it a long passphrase you can remember, used nowhere else.",
+      "Yes, as long as you change it every 90 days.",
+      "No. It should be a random 8-character string kept on a sticky note."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "CISA says a password manager means you only need to remember one strong password: the one for the password manager itself. It suggests a long, memorable passphrase. Its general advice is a password of at least 16 characters, or a passphrase of four to seven random words, different for every account.",
+     "sources": [
+      {
+       "id": "cisa-passwords",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Use Strong Passwords.\" Secure Our World.",
+       "url": "https://www.cisa.gov/secure-our-world/use-strong-passwords"
+      }
+     ],
+     "moral": "The key to every lock deserves the strongest password you have.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0034c",
+     "qid": "ln-019",
+     "kind": "choice",
+     "type": "links",
+     "style": "scene",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "Harbor Relief, a charity you've given to before, has its site at harborrelief.example. After a storm, a friend shares this message. You'd like to help.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Don't give to anyone; every fund set up after a storm is a scam.",
+      "The link goes to a crowdfunding page on givetogether.example, not harborrelief.example, so the money goes to whoever set it up. To be sure it reaches Harbor Relief, give on harborrelief.example.",
+      "Give through the link; Robin shared it, so it must be Harbor Relief's.",
+      "Give through the link, because the page uses Harbor Relief's name."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "The FTC says to check where a donation link really goes. If it leads to a crowdfunding campaign, any money you give goes directly to the campaign's organizer, who may or may not be the charity it names. Don't trust a request just because a friend shared it; ask whether they know who is behind it. Giving through the charity's own website is how you know who gets the money.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> Your friend Robin</p><div class=\"sf-bubble\"><p class=\"sf-body\">Please give to Harbor Relief's storm fund! Every bit helps families who lost their homes.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://givetogether.example/campaigns/harbor-relief-storm-fund\">Donate</span></p></div><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://givetogether.example/campaigns/harbor-relief-storm-fund</code></span></p></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-charity",
+       "citation": "Federal Trade Commission. \"Before Giving to a Charity.\" Consumer Advice, September 2025.",
+       "url": "https://consumer.ftc.gov/articles/giving-charity"
+      }
+     ],
+     "moral": "Check whose page the Donate button opens.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0035",
+   "serial": 35,
+   "date": "2027-01-17",
+   "difficulty": 7,
+   "capstone": true,
+   "level": "capstone",
+   "parts": [
+    {
+     "id": "sf-d-0035a",
+     "qid": "up-018",
+     "kind": "choice",
+     "type": "updates",
+     "style": "spot-the-flaw",
+     "label": "Updates and Devices",
+     "lead": "Look closely",
+     "prompt": "A friend sends you a website that streams this week's new movies for free. Before it plays anything, it says you must download and install its own HD video player.",
+     "ask": "What is the main flaw, or the best next step?",
+     "choices": [
+      "Nothing, as long as you run a scan after installing the player.",
+      "Nothing; a friend recommended it.",
+      "Only that the player might not really be HD.",
+      "Free movies from an unfamiliar site that wants you to install its software is a common way malware gets in; skip it and watch through a service you know."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's advice for avoiding malware: don't use unfamiliar websites to download free stuff like music, movies, shows or games, and avoid peer-to-peer file-sharing sites. Malware can reach your computer, phone or tablet through downloads like these.",
+     "sources": [
+      {
+       "id": "ftc-malware",
+       "citation": "Federal Trade Commission. \"Malware: How To Protect Against, Detect, and Remove It.\" Consumer Advice, April 2025.",
+       "url": "https://consumer.ftc.gov/articles/malware-how-protect-against-detect-and-remove-it"
+      }
+     ],
+     "moral": "Free movies can cost you a clean computer.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0035b",
+     "qid": "rr-018",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "scene",
+     "label": "Real or Imagined",
+     "lead": "The situation",
+     "prompt": "A caller from the Coastal Children's Fund thanks you for pledging 100 last year and asks you to pay it now, by card, over the phone. You don't remember pledging anything.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Pay half, to be fair to both sides.",
+      "Don't pay on this call; scammers often claim you pledged or gave before. Look the charity up yourself, and if you want to give, give directly.",
+      "Pay, since anyone can forget a pledge, and it's for children.",
+      "Give your card number, but ask them not to charge it until you check."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "The FTC warns that a caller or mailer may lie and say you already pledged to donate, or that you gave to them last year, and that scammers rush you so you don't have time to research. Before you give, search the charity's name with words like \"complaint\" or \"scam\", and check that it's registered with your state's charity regulator.",
+     "sources": [
+      {
+       "id": "ftc-charity",
+       "citation": "Federal Trade Commission. \"Before Giving to a Charity.\" Consumer Advice, September 2025.",
+       "url": "https://consumer.ftc.gov/articles/giving-charity"
+      }
+     ],
+     "moral": "A pledge you don't remember is one you probably never made.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0035c",
+     "qid": "dv-020",
+     "kind": "choice",
+     "type": "developers",
+     "style": "assumption-check",
+     "label": "For Developers",
+     "lead": "Common belief",
+     "prompt": "If an AI assistant suggests a package to install, it's safe to install it straight away; the registry would have removed anything harmful.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes. Package registries check every package before publishing it.",
+      "No, but installing it and seeing whether the app runs is the check you need.",
+      "Yes. A one-letter difference is just a spelling variant of the same library.",
+      "No. Confirm the package exists and is the one you mean, since attackers publish lookalike names one letter off popular ones, and check its health and history before installing."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's NPM Security Cheat Sheet warns of typosquatting: malicious packages whose names exploit common typing errors or visual similarities to popular ones. Vet third-party modules for health and credibility before you install them, and for a package an AI tool suggests, first confirm that it exists. Installing with third-party scripts turned off reduces the attack surface. The OWASP Top 10 adds: get components only from official, trusted sources.",
+     "sources": [
+      {
+       "id": "owasp-npm",
+       "citation": "OWASP Cheat Sheet Series. \"NPM Security Cheat Sheet\" (page title: \"NPM Security best practices\").",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html"
+      },
+      {
+       "id": "owasp-top10-2025-a03",
+       "citation": "OWASP Foundation. \"A03:2025 Software Supply Chain Failures.\" OWASP Top 10:2025.",
+       "url": "https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/"
+      }
+     ],
+     "moral": "Check a package's name and record before it runs on your machine.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0036",
+   "serial": 36,
+   "date": "2027-01-18",
+   "difficulty": 1,
+   "capstone": false,
+   "level": 1,
+   "parts": [
+    {
+     "id": "sf-d-0036a",
+     "qid": "ph-020",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "scene",
+     "label": "Phishing",
+     "lead": "The situation",
+     "prompt": "Last month you lost 3,000 to a fake investment website. Today this email arrives.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Don't pay; anyone who wants a fee up front to recover money you lost to a scam is another scammer. Report the loss to the FTC instead.",
+      "Pay half now and the rest when your money comes back.",
+      "Pay, because they say they work with government agencies.",
+      "Pay, since they know exactly how much you lost."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "The FTC warns about people who say they can recover money you lost in a scam, for a fee. Government agencies and legitimate organizations will never ask for money to help you get a refund, so never pay up front for a refund or for help getting one; anyone who asks is a scammer. If you've paid a scammer, act quickly: report it to the FTC and to your state attorney general.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Funds Recovery Unit &lt;claims@asset-recovery-unit.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> We can get your 3,000 back</p><p class=\"sf-body\">Our agents have traced your lost funds. Pay a 400 processing fee today and we will return your money within 10 days. We work closely with government agencies.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://asset-recovery-unit.example/fee\">Pay the processing fee</span></p><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://asset-recovery-unit.example/fee</code></span></p></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-recovery",
+       "citation": "Federal Trade Commission. \"Refund and Recovery Scams.\" Consumer Advice, December 2023.",
+       "url": "https://consumer.ftc.gov/articles/refund-and-recovery-scams"
+      }
+     ],
+     "moral": "Help that costs a fee up front is the second scam.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0036b",
+     "qid": "pw-021",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "scene",
+     "label": "Passwords and Sign-in",
+     "lead": "The situation",
+     "prompt": "You're turning on two-factor sign-in for your email. It offers three ways to do the second step: a code by text message, a code from an authenticator app, or a security key. You own a security key, and you have a phone.",
+     "ask": "Which is the strongest choice?",
+     "choices": [
+      "The authenticator app, because a security key can be copied over the internet.",
+      "None of them; with three choices, it's too complicated to be worth it.",
+      "Text message, because the code goes to your own phone number.",
+      "The security key. An authenticator app comes next; text codes are the weakest, though still better than nothing."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "The FTC says security keys are the strongest method of two-factor sign-in. An authenticator app is safer than text codes, which a scammer can intercept by taking over your phone number with a SIM swap. Text codes are still better than nothing if they're the only choice. Email is a good place to start, since it's one of your most sensitive accounts.",
+     "sources": [
+      {
+       "id": "ftc-2fa",
+       "citation": "Federal Trade Commission. \"Use Two-Factor Authentication To Protect Your Accounts.\" Consumer Advice, September 2022.",
+       "url": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts"
+      }
+     ],
+     "moral": "Key, then app, then text, then nothing.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0036c",
+     "qid": "ln-020",
+     "kind": "choice",
+     "type": "links",
+     "style": "spot-the-flaw",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "North Bank's website is northbank.example. This text arrives.",
+     "ask": "Does this link open the bank's site?",
+     "choices": [
+      "Only if the text came from a number saved in your phone as North Bank.",
+      "No: northbank.test has the same first word but a different ending, so it's a different site, one anyone could have set up.",
+      "Yes: the name northbank is right there.",
+      "Yes, because it uses https."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "CISA lists addresses that are slightly off as a sign of phishing, along with urgent threats like this one. A site's name includes its ending: northbank.test and northbank.example are two separate names, and the bank controls only its own. Don't use the link; go to the bank's site yourself, or call the number on your card.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> 555-0158</p><div class=\"sf-bubble\"><p class=\"sf-body\">North Bank: a hold has been placed on your account. Review it today to avoid closure:</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://northbank.test/review\">Review hold</span></p></div><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://northbank.test/review</code></span></p></div>"
+     },
+     "sources": [
+      {
+       "id": "cisa-phishing",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+       "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+      },
+      {
+       "id": "ftc-phishing",
+       "citation": "Federal Trade Commission. \"How To Recognize and Avoid Phishing Scams.\" Consumer Advice, September 2022.",
+       "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+      }
+     ],
+     "moral": "The ending is part of the name.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0037",
+   "serial": 37,
+   "date": "2027-01-19",
+   "difficulty": 2,
+   "capstone": false,
+   "level": 2,
+   "parts": [
+    {
+     "id": "sf-d-0037a",
+     "qid": "up-019",
+     "kind": "choice",
+     "type": "updates",
+     "style": "scene",
+     "label": "Updates and Devices",
+     "lead": "The situation",
+     "prompt": "You're adding a smart thermostat, a video doorbell and some smart bulbs at home. They only need internet access. Your router can run a separate guest Wi-Fi network.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Turn off your Wi-Fi password so they connect more easily.",
+      "Put them on the guest network, so they can't reach your other devices or your router's settings.",
+      "Put them on your main network, so they can reach your laptop and phone.",
+      "It makes no difference; smart bulbs can't affect anything else."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "CISA advises connecting smart home and other internet-connected devices to your guest Wi-Fi if internet access is all they need. That stops them from finding the other devices on your network and from reaching your router's settings, and keeps any weak spots they have off your main network.",
+     "sources": [
+      {
+       "id": "cisa-home-wifi",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Module 5: Securing Your Home Wi-Fi.\" Project UpSkill.",
+       "url": "https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5"
+      }
+     ],
+     "moral": "Gadgets that only need the internet belong on the guest network.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0037b",
+     "qid": "rr-019",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "assumption-check",
+     "label": "Real or Imagined",
+     "lead": "Common belief",
+     "prompt": "To watch for signs of identity theft, you have to pay for a credit monitoring service.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes. Free credit reports are available only once every few years.",
+      "Yes. Only banks are allowed to see your credit report.",
+      "No. You can check your credit report from each of the three nationwide credit bureaus for free, every week, through the one website authorized to provide them.",
+      "No, but you can see your credit report only after your identity has been stolen."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The FTC says the three nationwide credit bureaus have permanently extended a program that lets you check your credit report from each of them once a week for free, and that only one website is authorized to fill orders for the free reports. Mistakes on your credit report might be a sign of identity theft, so look for accounts or details you don't recognize.",
+     "sources": [
+      {
+       "id": "ftc-credit-reports",
+       "citation": "Federal Trade Commission. \"Free Credit Reports.\" Consumer Advice, June 2026.",
+       "url": "https://consumer.ftc.gov/articles/free-credit-reports"
+      }
+     ],
+     "moral": "Your credit reports are free to check, every week.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0037c",
+     "qid": "dv-021",
+     "kind": "choice",
+     "type": "developers",
+     "style": "spot-the-flaw",
+     "label": "For Developers",
+     "lead": "Look closely",
+     "prompt": "A web app served over HTTPS sets its session cookie with no Secure, HttpOnly or SameSite attribute, and with its Domain set to the whole parent domain, so every subdomain receives it.",
+     "ask": "What is the main flaw, or the best next step?",
+     "choices": [
+      "Set Secure (HTTPS only), HttpOnly (out of reach of page scripts) and SameSite (Strict or Lax), and leave Domain unset so only the app's own host gets the cookie.",
+      "Only HttpOnly matters; the other attributes are cosmetic.",
+      "Nothing; HTTPS already protects the cookie everywhere.",
+      "Make the cookie last a year, so users sign in less often."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's Session Management Cheat Sheet: Secure tells browsers to send the cookie only over HTTPS; without it, a browser can be tricked into sending the session ID over plain HTTP even when the site uses HTTPS. HttpOnly stops page scripts from reading the cookie, which is mandatory to prevent session ID theft through XSS. SameSite (Strict preferred, or Lax) is defense in depth against CSRF. Setting Domain to a broad parent domain sends the cookie to every subdomain, so leave it unset.",
+     "sources": [
+      {
+       "id": "owasp-session",
+       "citation": "OWASP Cheat Sheet Series. \"Session Management Cheat Sheet.\"",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "A session cookie needs Secure, HttpOnly and SameSite, and a narrow scope.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
   }
  ],
  "unlimited": [
@@ -6440,6 +7487,1093 @@ window.SECURITYFABLES_PREVIEW = {
    "moral": "Move the codes before you wipe the phone.",
    "review": "reviewed",
    "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-dv-017",
+   "serial": 91,
+   "concept": "developers",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "dv-017",
+   "kind": "choice",
+   "type": "developers",
+   "style": "spot-the-flaw",
+   "label": "For Developers",
+   "lead": "Look closely",
+   "prompt": "A web app changes a user's email address when the browser requests https://app.example/settings/email?new= followed by the new address. It checks only that the request carries a valid session cookie.",
+   "ask": "What is the main flaw, or the best next step?",
+   "choices": [
+    "Setting the cookie's SameSite attribute is a complete fix, so no token is needed.",
+    "Nothing; only signed-in users have a valid session cookie.",
+    "Another site can make a signed-in user's browser send that request, and the cookie goes along automatically. Don't change anything with GET, and require a CSRF token, ideally from your framework's built-in protection.",
+    "Switching the request to POST is a complete fix on its own."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "OWASP describes cross-site request forgery (CSRF): another site tricks a signed-in user's browser into performing an unwanted action on a trusted site. It works because browsers automatically include cookies, session cookies too, with requests. OWASP's advice: don't use GET requests for actions that change anything; check whether your framework has built-in CSRF protection and use it; otherwise use a token pattern, such as the synchronizer token. A plain form POST can also be sent from any site, and SameSite cookies are useful defense in depth but don't replace a proper CSRF defense.",
+   "sources": [
+    {
+     "id": "owasp-csrf",
+     "citation": "OWASP Cheat Sheet Series. \"Cross-Site Request Forgery Prevention Cheat Sheet.\"",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "A cookie proves who the browser is, not that the user meant it.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-dv-018",
+   "serial": 92,
+   "concept": "developers",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "dv-018",
+   "kind": "choice",
+   "type": "developers",
+   "style": "spot-the-flaw",
+   "label": "For Developers",
+   "lead": "Look closely",
+   "prompt": "After sign-in, a web app sends users to whatever address is in the link's next parameter, as in https://app.example/login?next=https://app.example/home. It doesn't check the value.",
+   "ask": "What is the main flaw, or the best next step?",
+   "choices": [
+    "Only that the parameter should be called redirect instead of next.",
+    "Anyone can craft a link that starts at app.example and ends on their own site. Don't take the destination from user input; map a short name to a fixed page, or allow only pages you list.",
+    "Nothing that TLS doesn't already fix, since the connection is encrypted.",
+    "Nothing; the link starts with the app's own name, so users are safe."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "OWASP calls this an unvalidated redirect: the app accepts untrusted input that decides where to send users. Because the server name at the start of the link is the real site's, attackers use such links to make phishing look legitimate. Its advice: avoid redirects where you can; don't allow the URL as user input for the destination; if you must, let the user pass a short name or ID that the server maps to the full address, or check that the value is valid, appropriate and allowed for that user.",
+   "sources": [
+    {
+     "id": "owasp-redirects",
+     "citation": "OWASP Cheat Sheet Series. \"Unvalidated Redirects and Forwards Cheat Sheet.\"",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "Never let a link choose where your site sends people.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-dv-019",
+   "serial": 93,
+   "concept": "developers",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "dv-019",
+   "kind": "choice",
+   "type": "developers",
+   "style": "scene",
+   "label": "For Developers",
+   "lead": "The situation",
+   "prompt": "You're adding profile-picture uploads to a web app. A teammate's version keeps each file's original name, checks only the Content-Type header the browser sends, has no size limit, and saves files in the web server's public folder.",
+   "ask": "What is the best plan?",
+   "choices": [
+    "Ship it; the Content-Type header already says it's an image.",
+    "Keep the original names so users can find their files, and add a size limit later.",
+    "Allow only the image types you need and check the file itself, not the header; give each file a name the app makes up; set a size limit; and store uploads outside the web root.",
+    "Just rename the files; the rest doesn't matter."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's File Upload Cheat Sheet: list the allowed extensions, only the ones the feature needs; validate the file type, and don't trust the Content-Type header, which can be spoofed; change the filename to one the application generates; set a file size limit; let only authorized users upload; and store files on a different server, or at least outside the webroot. Checking a file's signature helps but shouldn't be relied on alone.",
+   "sources": [
+    {
+     "id": "owasp-file-upload",
+     "citation": "OWASP Cheat Sheet Series. \"File Upload Cheat Sheet.\"",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "Treat every uploaded file as hostile until it proves otherwise.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-dv-020",
+   "serial": 94,
+   "concept": "developers",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "dv-020",
+   "kind": "choice",
+   "type": "developers",
+   "style": "assumption-check",
+   "label": "For Developers",
+   "lead": "Common belief",
+   "prompt": "If an AI assistant suggests a package to install, it's safe to install it straight away; the registry would have removed anything harmful.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes. Package registries check every package before publishing it.",
+    "No, but installing it and seeing whether the app runs is the check you need.",
+    "Yes. A one-letter difference is just a spelling variant of the same library.",
+    "No. Confirm the package exists and is the one you mean, since attackers publish lookalike names one letter off popular ones, and check its health and history before installing."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's NPM Security Cheat Sheet warns of typosquatting: malicious packages whose names exploit common typing errors or visual similarities to popular ones. Vet third-party modules for health and credibility before you install them, and for a package an AI tool suggests, first confirm that it exists. Installing with third-party scripts turned off reduces the attack surface. The OWASP Top 10 adds: get components only from official, trusted sources.",
+   "sources": [
+    {
+     "id": "owasp-npm",
+     "citation": "OWASP Cheat Sheet Series. \"NPM Security Cheat Sheet\" (page title: \"NPM Security best practices\").",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html"
+    },
+    {
+     "id": "owasp-top10-2025-a03",
+     "citation": "OWASP Foundation. \"A03:2025 Software Supply Chain Failures.\" OWASP Top 10:2025.",
+     "url": "https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/"
+    }
+   ],
+   "moral": "Check a package's name and record before it runs on your machine.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-dv-021",
+   "serial": 95,
+   "concept": "developers",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "dv-021",
+   "kind": "choice",
+   "type": "developers",
+   "style": "spot-the-flaw",
+   "label": "For Developers",
+   "lead": "Look closely",
+   "prompt": "A web app served over HTTPS sets its session cookie with no Secure, HttpOnly or SameSite attribute, and with its Domain set to the whole parent domain, so every subdomain receives it.",
+   "ask": "What is the main flaw, or the best next step?",
+   "choices": [
+    "Set Secure (HTTPS only), HttpOnly (out of reach of page scripts) and SameSite (Strict or Lax), and leave Domain unset so only the app's own host gets the cookie.",
+    "Only HttpOnly matters; the other attributes are cosmetic.",
+    "Nothing; HTTPS already protects the cookie everywhere.",
+    "Make the cookie last a year, so users sign in less often."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's Session Management Cheat Sheet: Secure tells browsers to send the cookie only over HTTPS; without it, a browser can be tricked into sending the session ID over plain HTTP even when the site uses HTTPS. HttpOnly stops page scripts from reading the cookie, which is mandatory to prevent session ID theft through XSS. SameSite (Strict preferred, or Lax) is defense in depth against CSRF. Setting Domain to a broad parent domain sends the cookie to every subdomain, so leave it unset.",
+   "sources": [
+    {
+     "id": "owasp-session",
+     "citation": "OWASP Cheat Sheet Series. \"Session Management Cheat Sheet.\"",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "A session cookie needs Secure, HttpOnly and SameSite, and a narrow scope.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ln-016",
+   "serial": 96,
+   "concept": "links",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ln-016",
+   "kind": "choice",
+   "type": "links",
+   "style": "spot-the-flaw",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "Your email comes from Lakeview Mail, whose site is lakeviewmail.example. This email arrives with a QR code. When you point your phone's camera at it, the phone shows the address the code would open.",
+   "ask": "What gives it away?",
+   "choices": [
+    "Only that it came by email instead of by text.",
+    "Nothing, since it's about keeping your account secure.",
+    "Nothing; a QR code is safer than a link because it can't be faked.",
+    "An unexpected code that pushes you to act today, opening lakeview-mail-check.example instead of lakeviewmail.example."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "The FTC warns that scammers send QR codes by email and text, not just on parking meters. Its advice: don't scan an unexpected QR code, especially one that urges you to act now; look at the address it shows before opening it; and contact the company through a website you know is real. This code opens lakeview-mail-check.example, a different site from lakeviewmail.example.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Lakeview Mail Security &lt;security@lakeview-mail-check.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Action required: re-verify your sign-in today</p><p class=\"sf-body\">Your two-step sign-in expires today. Scan the QR code with your phone to re-verify, or your mailbox will be locked.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://lakeview-mail-check.example/verify\">QR code (the address your camera shows)</span></p><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://lakeview-mail-check.example/verify</code></span></p></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-qr-codes",
+     "citation": "Federal Trade Commission. \"Scammers hide harmful links in QR codes to steal your information.\" Consumer Alert, December 6, 2023.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2023/12/scammers-hide-harmful-links-qr-codes-steal-your-information"
+    }
+   ],
+   "moral": "A QR code is a link you can't read until you look.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ln-017",
+   "serial": 97,
+   "concept": "links",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ln-017",
+   "kind": "choice",
+   "type": "links",
+   "style": "spot-the-flaw",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "North Bank's website is northbank.example. You asked for a copy of your statement, and this email arrives. Its link is written partly in capital letters.",
+   "ask": "Which site does the link open?",
+   "choices": [
+    "There's no way to tell without opening it.",
+    "A different site from northbank.example, because the capitals don't match.",
+    "No site at all; capital letters make the link broken.",
+    "northbank.example: capital letters don't change a site's name, so this is the bank's own address."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "Here the odd-looking link is the genuine one. The internet standard for web addresses says the site part (the host) is case-insensitive, so NorthBank.EXAMPLE and northbank.example name the same site. Lowercase is the usual way to write it, but capitals don't change where a link goes. Spelling does: a swapped letter, a hyphen or an extra word makes a different site.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> North Bank &lt;statements@northbank.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> The statement you asked for</p><p class=\"sf-body\">The statement you asked for is ready. Sign in to view it.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://NorthBank.EXAMPLE/statements\">View statement</span></p><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://NorthBank.EXAMPLE/statements</code></span></p></div>"
+   },
+   "sources": [
+    {
+     "id": "rfc-3986",
+     "citation": "Berners-Lee, T., Fielding, R., and Masinter, L. \"Uniform Resource Identifier (URI): Generic Syntax.\" RFC 3986 (STD 66), 2005.",
+     "url": "https://www.rfc-editor.org/rfc/rfc3986"
+    }
+   ],
+   "moral": "Capitals don't change the site; spelling does.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ln-018",
+   "serial": 98,
+   "concept": "links",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ln-018",
+   "kind": "choice",
+   "type": "links",
+   "style": "spot-the-flaw",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "North Bank's website is northbank.example. A text says you've earned a reward, with the link below.",
+   "ask": "What should you notice about this link?",
+   "choices": [
+    "It's safe: the site right after https:// is northbank.example, and that's all that counts.",
+    "It opens northbank.example, but asks that site to send you on to bonus-claim.example; if the bank's site forwards you, you end up somewhere else.",
+    "It's safe, because a bank's site never forwards anyone anywhere.",
+    "It opens bonus-claim.example directly, without touching the bank's site."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "The site this link opens really is northbank.example; everything after the first single slash is a path and query on that site. But OWASP warns about sites that forward visitors to an address given in the link (unvalidated redirects): attackers use them to build links that start with a trusted site's name and end somewhere else, which makes phishing look legitimate. A reward you didn't expect, sent by text, is reason enough to go to the bank's site yourself.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> 555-0119</p><div class=\"sf-bubble\"><p class=\"sf-body\">North Bank Rewards: you've earned a 100 bonus! Claim it here before Friday:</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://northbank.example/out?to=https://bonus-claim.example/signin\">Claim reward</span></p></div><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://northbank.example/out?to=https://bonus-claim.example/signin</code></span></p></div>"
+   },
+   "sources": [
+    {
+     "id": "owasp-redirects",
+     "citation": "OWASP Cheat Sheet Series. \"Unvalidated Redirects and Forwards Cheat Sheet.\"",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+    },
+    {
+     "id": "rfc-3986",
+     "citation": "Berners-Lee, T., Fielding, R., and Masinter, L. \"Uniform Resource Identifier (URI): Generic Syntax.\" RFC 3986 (STD 66), 2005.",
+     "url": "https://www.rfc-editor.org/rfc/rfc3986"
+    },
+    {
+     "id": "cisa-phishing",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+     "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    }
+   ],
+   "moral": "A trusted name at the front doesn't promise where you'll end up.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ln-019",
+   "serial": 99,
+   "concept": "links",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "ln-019",
+   "kind": "choice",
+   "type": "links",
+   "style": "scene",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "Harbor Relief, a charity you've given to before, has its site at harborrelief.example. After a storm, a friend shares this message. You'd like to help.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Don't give to anyone; every fund set up after a storm is a scam.",
+    "The link goes to a crowdfunding page on givetogether.example, not harborrelief.example, so the money goes to whoever set it up. To be sure it reaches Harbor Relief, give on harborrelief.example.",
+    "Give through the link; Robin shared it, so it must be Harbor Relief's.",
+    "Give through the link, because the page uses Harbor Relief's name."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "The FTC says to check where a donation link really goes. If it leads to a crowdfunding campaign, any money you give goes directly to the campaign's organizer, who may or may not be the charity it names. Don't trust a request just because a friend shared it; ask whether they know who is behind it. Giving through the charity's own website is how you know who gets the money.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> Your friend Robin</p><div class=\"sf-bubble\"><p class=\"sf-body\">Please give to Harbor Relief's storm fund! Every bit helps families who lost their homes.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://givetogether.example/campaigns/harbor-relief-storm-fund\">Donate</span></p></div><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://givetogether.example/campaigns/harbor-relief-storm-fund</code></span></p></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-charity",
+     "citation": "Federal Trade Commission. \"Before Giving to a Charity.\" Consumer Advice, September 2025.",
+     "url": "https://consumer.ftc.gov/articles/giving-charity"
+    }
+   ],
+   "moral": "Check whose page the Donate button opens.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ln-020",
+   "serial": 100,
+   "concept": "links",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ln-020",
+   "kind": "choice",
+   "type": "links",
+   "style": "spot-the-flaw",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "North Bank's website is northbank.example. This text arrives.",
+   "ask": "Does this link open the bank's site?",
+   "choices": [
+    "Only if the text came from a number saved in your phone as North Bank.",
+    "No: northbank.test has the same first word but a different ending, so it's a different site, one anyone could have set up.",
+    "Yes: the name northbank is right there.",
+    "Yes, because it uses https."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "CISA lists addresses that are slightly off as a sign of phishing, along with urgent threats like this one. A site's name includes its ending: northbank.test and northbank.example are two separate names, and the bank controls only its own. Don't use the link; go to the bank's site yourself, or call the number on your card.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> 555-0158</p><div class=\"sf-bubble\"><p class=\"sf-body\">North Bank: a hold has been placed on your account. Review it today to avoid closure:</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://northbank.test/review\">Review hold</span></p></div><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://northbank.test/review</code></span></p></div>"
+   },
+   "sources": [
+    {
+     "id": "cisa-phishing",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+     "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    },
+    {
+     "id": "ftc-phishing",
+     "citation": "Federal Trade Commission. \"How To Recognize and Avoid Phishing Scams.\" Consumer Advice, September 2022.",
+     "url": "https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams"
+    }
+   ],
+   "moral": "The ending is part of the name.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ph-016",
+   "serial": 101,
+   "concept": "phishing",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "ph-016",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "scene",
+   "label": "Phishing",
+   "lead": "The situation",
+   "prompt": "A storm has just flooded towns along the coast, and you'd like to help. This text arrives from a number you don't know.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Don't give through the text: it rushes you and wants gift cards or crypto. Choose a charity you've looked into and give through its own website.",
+    "Give, since a real disaster really did just happen.",
+    "Reply to ask for the charity's name and registration details first.",
+    "Give a small amount by gift card; even if some is lost, most of it will help."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "The FTC says scammers try to rush you into donating, so you don't have time to research their claims, and that a charity asking you to pay by cryptocurrency, wire, payment app or gift card is likely a scam. For an unexpected text asking you to donate, its advice is not to use the information in the text, but to contact the charity or go to its website yourself. Before you give, search the charity's name with words like \"complaint\" or \"scam\".",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> 555-0142</p><div class=\"sf-bubble\"><p class=\"sf-body\">Storm victims need you NOW. Families have lost everything. Donate in the next hour: buy gift cards or send crypto, then text the codes to this number. Every minute counts.</p></div></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-charity",
+     "citation": "Federal Trade Commission. \"Before Giving to a Charity.\" Consumer Advice, September 2025.",
+     "url": "https://consumer.ftc.gov/articles/giving-charity"
+    }
+   ],
+   "moral": "A real charity can wait while you check; a scammer can't.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ph-017",
+   "serial": 102,
+   "concept": "phishing",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "ph-017",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "scene",
+   "label": "Phishing",
+   "lead": "The situation",
+   "prompt": "Your phone shows a call from North Bank, where you have your savings. The caller says he's on the bank's fraud team: criminals are about to drain your account, and to protect your money you must move it right now into a new secure account he'll set up for you. He asks you to stay on the line while you open your banking app.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Don't move anything; anyone who tells you to move your money to protect it is a scammer. End the call and phone the bank at the number on your statement.",
+    "Ask him to read out your account number first, to prove he's really from the bank.",
+    "Move it, since caller ID shows the bank's name.",
+    "Move only half of it, to be on the safe side."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "The FTC is blunt: don't move or transfer your money to protect it. Your money is fine where it is, and anyone who tells you otherwise is a scammer, however urgent they sound. Its advice is to stop and call your real bank using the number on your statement, not a number the caller gives you, and to tell the bank right away if you already moved money or shared a code. Caller ID is easy to fake, so the bank's name on the screen proves nothing.",
+   "sources": [
+    {
+     "id": "ftc-bank-fraud-call",
+     "citation": "Federal Trade Commission. \"Got a call about fraud activity on your bank account? It could be a scammer.\" Consumer Alert, July 8, 2024.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2024/06/got-call-about-fraud-activity-your-bank-account-it-could-be-scammer"
+    },
+    {
+     "id": "ftc-robocalls",
+     "citation": "Federal Trade Commission. \"Robocalls.\" Consumer Advice, September 2023.",
+     "url": "https://consumer.ftc.gov/articles/robocalls"
+    }
+   ],
+   "moral": "Money is never safer because a caller told you to move it.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ph-018",
+   "serial": 103,
+   "concept": "phishing",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ph-018",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "spot-the-flaw",
+   "label": "Phishing",
+   "lead": "Look closely",
+   "prompt": "You listed a used bike for 300 on a local marketplace. A buyer you've never met sends this message.",
+   "ask": "What is the main flaw, or the best next step?",
+   "choices": [
+    "Only that the buyer is traveling.",
+    "A check for more than the price, with the extra sent back: it's a fake-check scam. Turn it down, and sell for the exact price, in cash, in person.",
+    "Nothing, as long as you wait until your bank shows the money in your account before sending anything back.",
+    "Only that 500 is a lot; ask for a smaller overpayment."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "The FTC describes this exact pattern: a buyer \"accidentally\" sends a check for too much and asks you to send back the difference. By law, banks have to make deposited money available quickly, but seeing the funds in your account doesn't mean the check is good. It can take weeks for the bank to find out it's fake, and then you have to pay the money back. The FTC's advice: never deposit a check for more than the selling price, and with local buyers, meet in person and take cash.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> Buyer: Chris (marketplace message)</p><div class=\"sf-bubble\"><p class=\"sf-body\">I'll take it! I'm traveling, so I'm mailing you a check for 800. Please deposit it and send me back the extra 500 by payment app. My cousin will pick up the bike.</p></div></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-fake-checks",
+     "citation": "Federal Trade Commission. \"How To Spot, Avoid, and Report Fake Check Scams.\" Consumer Advice, June 2025.",
+     "url": "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams"
+    },
+    {
+     "id": "ftc-selling-online",
+     "citation": "Federal Trade Commission. \"Selling stuff online? Here's how to avoid a scam.\" Consumer Alert, July 2022.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2022/07/selling-stuff-online-heres-how-avoid-scam"
+    }
+   ],
+   "moral": "A stranger who overpays is paying with a fake check.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ph-019",
+   "serial": 104,
+   "concept": "phishing",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ph-019",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "spot-the-flaw",
+   "label": "Phishing",
+   "lead": "Look closely",
+   "prompt": "You posted a lost-dog notice with your phone number. This text arrives, and a moment later a second text gives you a six-digit verification code and says not to share it.",
+   "ask": "What is the main flaw, or the best next step?",
+   "choices": [
+    "Nothing; sending the code just proves you're the owner.",
+    "The request for the code: never share a verification code with someone who contacted you. They can use it to set up a phone number or account tied to yours.",
+    "Only that they texted instead of calling.",
+    "Nothing, as long as they send a photo of the dog first."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "The FTC describes scammers who contact people selling things online or who posted about a lost pet. They say they want to verify you're a real person, or the pet's true owner, and ask for a verification code they had sent to your phone. With it they try to set up a phone number linked to yours, which they can use to hide who they are, and they may gather more to get into your accounts. The rule: don't share a verification code with someone if you didn't contact them first. That's a scam, every time.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> 555-0167</p><div class=\"sf-bubble\"><p class=\"sf-body\">I think I found your dog! Before we meet, I need to be sure you're the real owner. I just had a code sent to your phone. Please text it back to me.</p></div></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-verification-code-scam",
+     "citation": "Federal Trade Commission. \"Google Voice scam: How the verification code scam works and how to avoid it.\" Consumer Alert, October 2021.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2021/10/google-voice-scam-how-verification-code-scam-works-and-how-avoid-it"
+    },
+    {
+     "id": "ftc-selling-online",
+     "citation": "Federal Trade Commission. \"Selling stuff online? Here's how to avoid a scam.\" Consumer Alert, July 2022.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2022/07/selling-stuff-online-heres-how-avoid-scam"
+    },
+    {
+     "id": "ftc-2fa",
+     "citation": "Federal Trade Commission. \"Use Two-Factor Authentication To Protect Your Accounts.\" Consumer Advice, September 2022.",
+     "url": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts"
+    }
+   ],
+   "moral": "A code sent to you is for you alone.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ph-020",
+   "serial": 105,
+   "concept": "phishing",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "ph-020",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "scene",
+   "label": "Phishing",
+   "lead": "The situation",
+   "prompt": "Last month you lost 3,000 to a fake investment website. Today this email arrives.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Don't pay; anyone who wants a fee up front to recover money you lost to a scam is another scammer. Report the loss to the FTC instead.",
+    "Pay half now and the rest when your money comes back.",
+    "Pay, because they say they work with government agencies.",
+    "Pay, since they know exactly how much you lost."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "The FTC warns about people who say they can recover money you lost in a scam, for a fee. Government agencies and legitimate organizations will never ask for money to help you get a refund, so never pay up front for a refund or for help getting one; anyone who asks is a scammer. If you've paid a scammer, act quickly: report it to the FTC and to your state attorney general.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Funds Recovery Unit &lt;claims@asset-recovery-unit.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> We can get your 3,000 back</p><p class=\"sf-body\">Our agents have traced your lost funds. Pay a 400 processing fee today and we will return your money within 10 days. We work closely with government agencies.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://asset-recovery-unit.example/fee\">Pay the processing fee</span></p><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://asset-recovery-unit.example/fee</code></span></p></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-recovery",
+     "citation": "Federal Trade Commission. \"Refund and Recovery Scams.\" Consumer Advice, December 2023.",
+     "url": "https://consumer.ftc.gov/articles/refund-and-recovery-scams"
+    }
+   ],
+   "moral": "Help that costs a fee up front is the second scam.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-pw-017",
+   "serial": 106,
+   "concept": "passwords",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "pw-017",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "assumption-check",
+   "label": "Passwords and Sign-in",
+   "lead": "Common belief",
+   "prompt": "A sign-in page's eye button, which shows your password as you type it, is a security weakness that careful sites should leave out.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "No, and it's fine to leave it on all the time, even in a crowded place.",
+    "Yes. A password should always stay hidden behind dots.",
+    "Yes. Showing the password lets the website see it.",
+    "No. NIST says sites should offer it, so you can check what you typed; just use it where no one can see your screen."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "Here the feature that sounds risky is the recommended one. NIST's guidelines say a site should offer an option to display the password, instead of a row of dots or asterisks, while it's being entered, so you can confirm what you typed when your screen is unlikely to be seen. A site may also show each character briefly as you type it, as phones commonly do.",
+   "sources": [
+    {
+     "id": "nist-800-63b-4",
+     "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+     "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    }
+   ],
+   "moral": "Check what you typed, when no one's looking.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-pw-018",
+   "serial": 107,
+   "concept": "passwords",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "pw-018",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "spot-the-flaw",
+   "label": "Passwords and Sign-in",
+   "lead": "Look closely",
+   "prompt": "Your cousin has turned on two-factor sign-in for his favorite shopping sites, with the codes sent to his email. His email account itself has an old, short password and no two-factor sign-in.",
+   "ask": "What is the main flaw, or the best next step?",
+   "choices": [
+    "Nothing; two-factor sign-in on the shopping sites is enough.",
+    "The shopping sites didn't need two-factor sign-in; it only slows checkout.",
+    "His email is the weak link: whoever gets into it gets the codes. Protect the email first, with a strong password and two-factor sign-in.",
+    "He should send the codes to a second email account that uses the same password."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The FTC advises starting two-factor sign-in with your most sensitive accounts, like your bank, credit cards and email. It also says that if your codes come by email, your email account needs a strong password and two-factor sign-in of its own. Otherwise, anyone who gets into his email can read the codes meant to protect everything else.",
+   "sources": [
+    {
+     "id": "ftc-2fa",
+     "citation": "Federal Trade Commission. \"Use Two-Factor Authentication To Protect Your Accounts.\" Consumer Advice, September 2022.",
+     "url": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts"
+    }
+   ],
+   "moral": "Lock the account that receives the codes.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-pw-019",
+   "serial": 108,
+   "concept": "passwords",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "pw-019",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "assumption-check",
+   "label": "Passwords and Sign-in",
+   "lead": "Common belief",
+   "prompt": "A passkey on your phone can only sign you in on that phone, so it's no help when you sign in on a laptop.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes. Passkeys work only in phone apps, never on websites.",
+    "Yes. You'd have to copy the passkey onto the laptop first.",
+    "No. With cross-device sign-in, the laptop shows a QR code, you scan it with your phone, and the phone's passkey signs you in, after checking that the phone is nearby.",
+    "No, but only if the phone and laptop are on the same Wi-Fi network."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The FIDO Alliance describes cross-device authentication: a passkey on one device can be used to sign in on another. The other device shows a QR code to scan with your phone, and Bluetooth is used to check that the phone is physically nearby (the sign-in's security doesn't depend on Bluetooth itself). Passkeys can also sync to your other devices through your passkey provider.",
+   "sources": [
+    {
+     "id": "fido-passkeys",
+     "citation": "FIDO Alliance. \"Passkeys.\"",
+     "url": "https://fidoalliance.org/passkeys/"
+    }
+   ],
+   "moral": "Your phone's passkey can vouch for you on a nearby screen.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-pw-020",
+   "serial": 109,
+   "concept": "passwords",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "pw-020",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "assumption-check",
+   "label": "Passwords and Sign-in",
+   "lead": "Common belief",
+   "prompt": "Once a password manager makes up all your passwords, its own main password can be short and simple, since it's the only one you type.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes. The password manager encrypts it, so its length doesn't matter.",
+    "No. It's the one password you still have to remember, and it guards all the others: make it a long passphrase you can remember, used nowhere else.",
+    "Yes, as long as you change it every 90 days.",
+    "No. It should be a random 8-character string kept on a sticky note."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "CISA says a password manager means you only need to remember one strong password: the one for the password manager itself. It suggests a long, memorable passphrase. Its general advice is a password of at least 16 characters, or a passphrase of four to seven random words, different for every account.",
+   "sources": [
+    {
+     "id": "cisa-passwords",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Use Strong Passwords.\" Secure Our World.",
+     "url": "https://www.cisa.gov/secure-our-world/use-strong-passwords"
+    }
+   ],
+   "moral": "The key to every lock deserves the strongest password you have.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-pw-021",
+   "serial": 110,
+   "concept": "passwords",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "pw-021",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "scene",
+   "label": "Passwords and Sign-in",
+   "lead": "The situation",
+   "prompt": "You're turning on two-factor sign-in for your email. It offers three ways to do the second step: a code by text message, a code from an authenticator app, or a security key. You own a security key, and you have a phone.",
+   "ask": "Which is the strongest choice?",
+   "choices": [
+    "The authenticator app, because a security key can be copied over the internet.",
+    "None of them; with three choices, it's too complicated to be worth it.",
+    "Text message, because the code goes to your own phone number.",
+    "The security key. An authenticator app comes next; text codes are the weakest, though still better than nothing."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "The FTC says security keys are the strongest method of two-factor sign-in. An authenticator app is safer than text codes, which a scammer can intercept by taking over your phone number with a SIM swap. Text codes are still better than nothing if they're the only choice. Email is a good place to start, since it's one of your most sensitive accounts.",
+   "sources": [
+    {
+     "id": "ftc-2fa",
+     "citation": "Federal Trade Commission. \"Use Two-Factor Authentication To Protect Your Accounts.\" Consumer Advice, September 2022.",
+     "url": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts"
+    }
+   ],
+   "moral": "Key, then app, then text, then nothing.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-rr-015",
+   "serial": 111,
+   "concept": "real-risks",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "rr-015",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "scene",
+   "label": "Real or Imagined",
+   "lead": "The situation",
+   "prompt": "A package arrives with your name and address on it: a cheap phone stand you never ordered.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Keep it; you don't have to pay for it or send it back. Since someone may have your details, change your online shopping passwords and check your credit reports.",
+    "Pay for it if a bill turns up later, since you did receive it.",
+    "Throw it away and forget it; it doesn't mean anything.",
+    "Send it back at your own cost, or you could be billed for it."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "Here the cautious-sounding steps aren't needed. The FTC says the law doesn't require you to return things you didn't order, and you don't have to pay for them either. The package may be a \"brushing\" scam, where someone uses your name to post fake reviews, and it can be a sign that someone has, or is trying to get, your personal information. So change the passwords on your online shopping accounts and check your credit reports, which you can do free every week. Be careful using the item, and don't scan any QR code that comes with it.",
+   "sources": [
+    {
+     "id": "ftc-brushing",
+     "citation": "Federal Trade Commission. \"That unexpected package you got could be a brushing scam.\" Consumer Alert, August 20, 2026.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2026/08/unexpected-package-you-got-could-be-brushing-scam"
+    }
+   ],
+   "moral": "An unordered package is yours to keep, and a reason to check your accounts.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-rr-016",
+   "serial": 112,
+   "concept": "real-risks",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "rr-016",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "assumption-check",
+   "label": "Real or Imagined",
+   "lead": "Common belief",
+   "prompt": "When a robocall says \"press 1 to be removed from our list,\" pressing 1 is the quickest way to stop the calls.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes. Callers have to take you off their list once you ask.",
+    "Yes, as long as caller ID shows a local number.",
+    "No. Hang up without pressing anything; pressing numbers will probably only lead to more robocalls.",
+    "No. Press the number to talk to a real person instead, and ask them to stop."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's advice is to hang up. Pressing a number to be taken off a list or to reach a person will probably only lead to more robocalls. A robocall trying to sell you something is illegal unless the company has your written permission, caller ID is easy to fake, and call blocking from your phone company or an app can cut down unwanted calls.",
+   "sources": [
+    {
+     "id": "ftc-robocalls",
+     "citation": "Federal Trade Commission. \"Robocalls.\" Consumer Advice, September 2023.",
+     "url": "https://consumer.ftc.gov/articles/robocalls"
+    }
+   ],
+   "moral": "The only safe button on a robocall is hang up.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-rr-017",
+   "serial": 113,
+   "concept": "real-risks",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "rr-017",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "assumption-check",
+   "label": "Real or Imagined",
+   "lead": "Common belief",
+   "prompt": "If a stranger texts \"hi, how are you?\", it's polite and harmless to reply that they have the wrong number.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "No. Don't reply to texts from unknown numbers: even a short answer confirms your number works, and these chats often lead to a fake investment pitch.",
+    "Yes, as long as you don't give your name.",
+    "No. Call the number back instead, to sort it out.",
+    "Yes. It's only polite, and they'll stop texting."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "The FTC says these texts look harmless, but the sender apologizes and keeps the conversation going to befriend you, then pitches cryptocurrency investing; it's all a scam. Its advice: don't reply to text messages from unknown numbers. Even if you stop after one reply, you've confirmed they reached a working number. Use your phone's option to report it as junk, and delete it.",
+   "sources": [
+    {
+     "id": "ftc-hi-texts",
+     "citation": "Federal Trade Commission. \"Why it's not rude to ignore 'hi, how are you?' text messages from strangers.\" Consumer Alert, June 3, 2024.",
+     "url": "https://www.consumer.ftc.gov/consumer-alerts/2024/05/why-its-not-rude-ignore-hi-how-are-you-text-messages-strangers"
+    }
+   ],
+   "moral": "A friendly text from a stranger needs no answer.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-rr-018",
+   "serial": 114,
+   "concept": "real-risks",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "rr-018",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "scene",
+   "label": "Real or Imagined",
+   "lead": "The situation",
+   "prompt": "A caller from the Coastal Children's Fund thanks you for pledging 100 last year and asks you to pay it now, by card, over the phone. You don't remember pledging anything.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Pay half, to be fair to both sides.",
+    "Don't pay on this call; scammers often claim you pledged or gave before. Look the charity up yourself, and if you want to give, give directly.",
+    "Pay, since anyone can forget a pledge, and it's for children.",
+    "Give your card number, but ask them not to charge it until you check."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "The FTC warns that a caller or mailer may lie and say you already pledged to donate, or that you gave to them last year, and that scammers rush you so you don't have time to research. Before you give, search the charity's name with words like \"complaint\" or \"scam\", and check that it's registered with your state's charity regulator.",
+   "sources": [
+    {
+     "id": "ftc-charity",
+     "citation": "Federal Trade Commission. \"Before Giving to a Charity.\" Consumer Advice, September 2025.",
+     "url": "https://consumer.ftc.gov/articles/giving-charity"
+    }
+   ],
+   "moral": "A pledge you don't remember is one you probably never made.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-rr-019",
+   "serial": 115,
+   "concept": "real-risks",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "rr-019",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "assumption-check",
+   "label": "Real or Imagined",
+   "lead": "Common belief",
+   "prompt": "To watch for signs of identity theft, you have to pay for a credit monitoring service.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes. Free credit reports are available only once every few years.",
+    "Yes. Only banks are allowed to see your credit report.",
+    "No. You can check your credit report from each of the three nationwide credit bureaus for free, every week, through the one website authorized to provide them.",
+    "No, but you can see your credit report only after your identity has been stolen."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The FTC says the three nationwide credit bureaus have permanently extended a program that lets you check your credit report from each of them once a week for free, and that only one website is authorized to fill orders for the free reports. Mistakes on your credit report might be a sign of identity theft, so look for accounts or details you don't recognize.",
+   "sources": [
+    {
+     "id": "ftc-credit-reports",
+     "citation": "Federal Trade Commission. \"Free Credit Reports.\" Consumer Advice, June 2026.",
+     "url": "https://consumer.ftc.gov/articles/free-credit-reports"
+    }
+   ],
+   "moral": "Your credit reports are free to check, every week.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-up-015",
+   "serial": 116,
+   "concept": "updates",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "up-015",
+   "kind": "choice",
+   "type": "updates",
+   "style": "spot-the-flaw",
+   "label": "Updates and Devices",
+   "lead": "Look closely",
+   "prompt": "You've just set up a new smart camera for your front porch. It still uses the username and password printed in its manual; its phone app offers an update you skipped; remote access you never use is turned on; and two-factor sign-in is available but off.",
+   "ask": "What is the main flaw, or the best next step?",
+   "choices": [
+    "Nothing, as long as your Wi-Fi has a strong password.",
+    "Only the update; the default password is fine, since it's printed only in your manual.",
+    "All of it: change the default password to one you use nowhere else, install the update, turn off features you don't use, and turn on two-factor sign-in.",
+    "Only the two-factor sign-in; once that's on, the rest doesn't matter."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's steps for internet-connected devices at home: if a device came with a default username and password, change them, and don't reuse a password from another account; update the device regularly, along with its phone app; turn off features you won't use; and use two-factor sign-in where the device offers it.",
+   "sources": [
+    {
+     "id": "ftc-iot-home",
+     "citation": "Federal Trade Commission. \"Securing Your Internet-Connected Devices at Home.\" Consumer Advice, August 2022.",
+     "url": "https://consumer.ftc.gov/articles/securing-your-internet-connected-devices-home"
+    }
+   ],
+   "moral": "A new gadget's factory settings are where securing it starts.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-up-016",
+   "serial": 117,
+   "concept": "updates",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "up-016",
+   "kind": "choice",
+   "type": "updates",
+   "style": "scene",
+   "label": "Updates and Devices",
+   "lead": "The situation",
+   "prompt": "You left your phone in a taxi an hour ago. It locks with a six-digit passcode, and you'd turned on its find-my-phone feature. The taxi company hasn't found it.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Use the find-my-phone feature from another device to locate and lock it, and erase it if you think someone has taken it.",
+    "Close every one of your online accounts and open new ones.",
+    "Wait a week in case it turns up, then decide.",
+    "Do nothing; with a passcode, no one can ever get in."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "The FTC says phones have a feature that helps you find a lost phone, and lock it or erase it if you think someone stole it; turn it on in settings before you need it. It also advises locking your phone with a passcode of at least six digits, and backing up the phone regularly to the cloud or a computer, so erasing it doesn't cost you your photos and contacts.",
+   "sources": [
+    {
+     "id": "ftc-phone",
+     "citation": "Federal Trade Commission. \"How To Protect Your Phone From Hackers.\" Consumer Advice, July 2022.",
+     "url": "https://consumer.ftc.gov/articles/how-protect-your-phone-and-data-it"
+    }
+   ],
+   "moral": "Find it, lock it, and erase it if you must.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-up-017",
+   "serial": 118,
+   "concept": "updates",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "up-017",
+   "kind": "choice",
+   "type": "updates",
+   "style": "scene",
+   "label": "Updates and Devices",
+   "lead": "The situation",
+   "prompt": "Over the past week your laptop has slowed to a crawl, pop-up ads keep appearing, and a browser toolbar you never installed has shown up.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Click one of the pop-up ads, in case it offers a cleanup tool.",
+    "Do your banking on it quickly, before things get worse.",
+    "Stop signing in to your accounts on it, update your security software, and run a scan to remove the malware.",
+    "Keep using it as usual; laptops just slow down as they age."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The FTC lists signs of malware: a computer that slows down, freezes or crashes; lots of pop-up ads; and new browser toolbars or add-ons you don't recognize. If you think you have malware, immediately stop logging in to online accounts such as shopping or banking sites, update your security software, and run a security scan to remove it.",
+   "sources": [
+    {
+     "id": "ftc-malware",
+     "citation": "Federal Trade Commission. \"Malware: How To Protect Against, Detect, and Remove It.\" Consumer Advice, April 2025.",
+     "url": "https://consumer.ftc.gov/articles/malware-how-protect-against-detect-and-remove-it"
+    }
+   ],
+   "moral": "Slow, pop-ups and strange toolbars mean stop and scan.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-up-018",
+   "serial": 119,
+   "concept": "updates",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "up-018",
+   "kind": "choice",
+   "type": "updates",
+   "style": "spot-the-flaw",
+   "label": "Updates and Devices",
+   "lead": "Look closely",
+   "prompt": "A friend sends you a website that streams this week's new movies for free. Before it plays anything, it says you must download and install its own HD video player.",
+   "ask": "What is the main flaw, or the best next step?",
+   "choices": [
+    "Nothing, as long as you run a scan after installing the player.",
+    "Nothing; a friend recommended it.",
+    "Only that the player might not really be HD.",
+    "Free movies from an unfamiliar site that wants you to install its software is a common way malware gets in; skip it and watch through a service you know."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's advice for avoiding malware: don't use unfamiliar websites to download free stuff like music, movies, shows or games, and avoid peer-to-peer file-sharing sites. Malware can reach your computer, phone or tablet through downloads like these.",
+   "sources": [
+    {
+     "id": "ftc-malware",
+     "citation": "Federal Trade Commission. \"Malware: How To Protect Against, Detect, and Remove It.\" Consumer Advice, April 2025.",
+     "url": "https://consumer.ftc.gov/articles/malware-how-protect-against-detect-and-remove-it"
+    }
+   ],
+   "moral": "Free movies can cost you a clean computer.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-up-019",
+   "serial": 120,
+   "concept": "updates",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "up-019",
+   "kind": "choice",
+   "type": "updates",
+   "style": "scene",
+   "label": "Updates and Devices",
+   "lead": "The situation",
+   "prompt": "You're adding a smart thermostat, a video doorbell and some smart bulbs at home. They only need internet access. Your router can run a separate guest Wi-Fi network.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Turn off your Wi-Fi password so they connect more easily.",
+    "Put them on the guest network, so they can't reach your other devices or your router's settings.",
+    "Put them on your main network, so they can reach your laptop and phone.",
+    "It makes no difference; smart bulbs can't affect anything else."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "CISA advises connecting smart home and other internet-connected devices to your guest Wi-Fi if internet access is all they need. That stops them from finding the other devices on your network and from reaching your router's settings, and keeps any weak spots they have off your main network.",
+   "sources": [
+    {
+     "id": "cisa-home-wifi",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Module 5: Securing Your Home Wi-Fi.\" Project UpSkill.",
+     "url": "https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5"
+    }
+   ],
+   "moral": "Gadgets that only need the internet belong on the guest network.",
+   "review": "draft",
+   "puzzleVersion": 1
   }
  ]
 };

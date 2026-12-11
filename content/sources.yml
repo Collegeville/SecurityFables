@@ -27,7 +27,10 @@
     phone network (such as SMS) are a restricted authenticator. Read again on 2026-12-11 in
     3.1.1.2: verifiers should permit a maximum length of at least 64 characters, should accept all
     printing ASCII characters and the space (and Unicode), and shall verify the entire password,
-    not truncate it.
+    not truncate it. Read again on 2026-12-11 in 3.1.1.2: to help the user enter a password, the
+    verifier should offer an option to display it, instead of dots or asterisks, while it is
+    entered, so the user can confirm the entry where the screen is unlikely to be observed; it may
+    show each character briefly after it is typed, as is common on phones.
 
 - id: cisa-phishing
   kind: guideline
@@ -67,12 +70,15 @@
   kind: guideline
   citation: Cybersecurity and Infrastructure Security Agency. "Use Strong Passwords." Secure Our World.
   url: https://www.cisa.gov/secure-our-world/use-strong-passwords
-  checked: 2026-12-08
+  checked: 2026-12-11
   verified: partial
   notes: >
     Marked "archived content" on 2026-12-08. Long (at least 16 characters), random or a passphrase
     of four to seven words, unique for every account; a password manager is one of the easiest
     ways to manage them; turn on MFA.
+    Read again on 2026-12-11 (still marked archived): with a password manager "we only need
+    to remember one strong password", the one for the password manager itself, ideally a long,
+    memorable passphrase.
 
 - id: owasp-top10-2025
   kind: consensus
@@ -105,6 +111,10 @@
     available; with the old device still in hand, it can sign in on the new one; otherwise the
     site treats it as normal account recovery, and FIDO security keys can serve as a recovery
     credential.
+    Read again on 2026-12-11: FIDO Cross-Device Authentication lets a passkey on one device
+    be used to sign in on another; the other device shows a QR code, and Bluetooth Low Energy
+    checks physical proximity (the sign-in's security doesn't depend on Bluetooth's). The page
+    doesn't say in so many words that the passkey stays on the phone.
 
 - id: ftc-public-wifi
   kind: guideline
@@ -202,6 +212,10 @@
     Scammers try to trick you into giving them your verification code; whatever the story, don't
     share it with someone if you didn't contact them first. Text and email codes are convenient
     but open to SIM swaps; authenticator apps are safer; security keys are the strongest method.
+    Read again on 2026-12-11 (dated September 2022): start with your most sensitive
+    accounts, like bank, credit cards and email; if codes come by email, use a strong password
+    and two-factor authentication on the email account. Security keys are the strongest method;
+    an app is safer than text; text codes are better than nothing.
 
 - id: rfc-3986
   kind: guideline
@@ -215,6 +229,8 @@
     information comes before an @ that separates it from the host, and it has been misleadingly
     crafted to look like a trusted domain name. 3.3 and 3.4: the path and query come after the
     authority and do not change the host.
+    Read again on 2026-12-11: 3.2.2, the host is case-insensitive (lowercase is the
+    normal form); 3.2.3, an optional port follows the host after a colon.
 
 - id: ftc-home-wifi
   kind: guideline
@@ -250,6 +266,11 @@
     devices. Don't download free things from unfamiliar sites or install software from ads; don't
     click links in unexpected emails; keep security software updated, ideally automatically.
     Does not mention app stores or backups.
+    Read again on 2026-12-11: signs include a computer that slows down, freezes or
+    crashes, lots of pop-up ads, and new browser toolbars or add-ons. If you suspect malware:
+    immediately stop logging in to online accounts, update security software, run a scan.
+    Don't use unfamiliar websites to download free music, movies, shows or games; avoid
+    peer-to-peer file sharing.
 
 - id: ftc-phone
   kind: guideline
@@ -261,6 +282,9 @@
     Updates often include critical patches against security threats: set the phone to update
     automatically, and update apps too. Lock the phone with a PIN or passcode. Back up the phone's
     data regularly.
+    Read again on 2026-12-11: use at least a 6-digit passcode; phones have a feature to
+    find a lost phone, and to lock or erase it if you think it was stolen (turn it on in
+    settings); back up regularly to the cloud or a computer.
 
 - id: ftc-smart-device-updates
   kind: statement
@@ -636,6 +660,11 @@
     and an absolute timeout, enforced on the server. Logout must invalidate the session at least
     on the server side, the part that matters for security. Session IDs in URLs can be disclosed.
     Cookies: Secure, HttpOnly, SameSite.
+    Read again on 2026-12-11: Secure sends the cookie only over HTTPS (without it a
+    browser can be tricked into sending the session ID over HTTP); HttpOnly is mandatory to
+    prevent session ID theft through XSS; SameSite (Strict preferred, or Lax) is defense in depth
+    against CSRF; leave Domain unset, since a broad parent domain sends the cookie to every
+    subdomain; keep Path narrow.
 
 - id: owasp-logging
   kind: guideline
@@ -698,3 +727,216 @@
     for public resources, deny by default; rate-limit API access; log access control failures and
     alert; invalidate stateful session identifiers on the server after logout; keep stateless
     tokens short-lived.
+
+- id: ftc-charity
+  kind: guideline
+  citation: Federal Trade Commission. "Before Giving to a Charity." Consumer Advice, September 2025.
+  url: https://consumer.ftc.gov/articles/giving-charity
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Scammers try to rush you into donating so you don't have time to research; a caller or mailer
+    may lie and say you already pledged or gave last year; a charity that wants payment only by
+    cryptocurrency, or by wire, payment app or gift card, is likely a scam. For an unexpected text
+    asking you to donate, don't use the information in the text; contact the charity or visit its
+    website yourself. Research: search the name with "complaint", "review", "fraud" or "scam";
+    check registration with the state charity regulator. Crowdfunding: check where a donate link
+    leads; if it's a crowdfunding campaign, the money goes directly to the organizer; don't trust
+    a request just because a friend shared it. The page has no section on disasters.
+
+- id: ftc-bank-fraud-call
+  kind: statement
+  citation: Federal Trade Commission. "Got a call about fraud activity on your bank account? It could be a scammer." Consumer Alert, July 8, 2024.
+  url: https://consumer.ftc.gov/consumer-alerts/2024/06/got-call-about-fraud-activity-your-bank-account-it-could-be-scammer
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Callers pose as a bank's or investment company's fraud department, say they spotted fraud, and
+    offer to "protect" your money by having you move it. Don't move or transfer money to protect
+    it: it's fine where it is, and anyone who says otherwise is a scammer. Never share a
+    verification code. Stop and check: call your real bank using the number on your statement, not
+    the number the caller gave; if you moved money or shared a code, tell the bank right away. (The
+    page is dated July 8, 2024, though its address says 2024/06. It doesn't say "hang up".)
+
+- id: ftc-fake-checks
+  kind: guideline
+  citation: Federal Trade Commission. "How To Spot, Avoid, and Report Fake Check Scams." Consumer Advice, June 2025.
+  url: https://consumer.ftc.gov/articles/how-spot-avoid-and-report-fake-check-scams
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Overpayment scams: someone "accidentally" sends a check for too much and asks you to refund the
+    balance. By law, banks must make deposited funds available quickly, but seeing the funds
+    doesn't mean the check is good; it can take weeks to find a check is fake, and you're stuck
+    paying the money back. Don't accept a check for more than the selling price. Never use money
+    from a check to send gift cards, money orders, cryptocurrency or wires to anyone who asks.
+
+- id: ftc-selling-online
+  kind: statement
+  citation: Federal Trade Commission. "Selling stuff online? Here's how to avoid a scam." Consumer Alert, July 2022.
+  url: https://consumer.ftc.gov/consumer-alerts/2022/07/selling-stuff-online-heres-how-avoid-scam
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Four scams on sellers: a check for more than the price, with the difference sent back (never
+    deposit a check for more than the selling price; the bank may show the funds, then reverse the
+    deposit weeks later); a bogus refund request for an "accidental" double payment; a fake payment
+    notification; and a buyer who wants a verification code to "prove you're real" (don't share
+    any verification code with someone you don't know). For local sales, meet in person and take
+    cash.
+
+- id: ftc-verification-code-scam
+  kind: statement
+  citation: Federal Trade Commission. "Google Voice scam: How the verification code scam works and how to avoid it." Consumer Alert, October 2021.
+  url: https://consumer.ftc.gov/consumer-alerts/2021/10/google-voice-scam-how-verification-code-scam-works-and-how-avoid-it
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Scammers contact people selling things online or who posted about a lost pet, say they want to
+    verify you're a real person (or the pet's true owner), and ask for a verification code they had
+    sent to your phone. With it they set up a phone number linked to yours to hide their identity,
+    and may gather information to get into your accounts or open new ones. Never share a
+    verification code with someone if you didn't contact them first: "a scam, every time". (The
+    title names a real brand; the question doesn't.)
+
+- id: ftc-recovery
+  kind: guideline
+  citation: Federal Trade Commission. "Refund and Recovery Scams." Consumer Advice, December 2023.
+  url: https://consumer.ftc.gov/articles/refund-and-recovery-scams
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Don't trust someone who says they can recover money you lost in a scam, for a fee. Government
+    agencies and legitimate organizations will never ask for money to help you get a refund. Never
+    pay up front for a refund or help with one; anyone who asks for personal or financial
+    information or an upfront fee is a scammer. If you've paid a scammer, the sooner you act the
+    better; report it to the FTC and your state attorney general.
+
+- id: ftc-brushing
+  kind: statement
+  citation: Federal Trade Commission. "That unexpected package you got could be a brushing scam." Consumer Alert, August 20, 2026.
+  url: https://consumer.ftc.gov/consumer-alerts/2026/08/unexpected-package-you-got-could-be-brushing-scam
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    A package you didn't order may be a brushing scam, where someone uses your name to leave a fake
+    review; it can also be a sign someone has, or wants, your personal information. The law says
+    you don't need to return things you didn't order, and you don't have to pay for them. Be
+    careful using the product. Change passwords on your online shopping accounts; check your
+    credit weekly for free; a QR code in the package could lead to a phishing site; report it to
+    the FTC.
+
+- id: ftc-robocalls
+  kind: guideline
+  citation: Federal Trade Commission. "Robocalls." Consumer Advice, September 2023.
+  url: https://consumer.ftc.gov/articles/robocalls
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Hang up. Pressing numbers to speak to a person or to be removed from a list will probably only
+    lead to more robocalls. A robocall trying to sell you something is illegal unless the company
+    got your written permission. Caller ID is easy to fake. Call blocking can reduce unwanted
+    calls.
+
+- id: ftc-hi-texts
+  kind: statement
+  citation: Federal Trade Commission. "Why it's not rude to ignore 'hi, how are you?' text messages from strangers." Consumer Alert, June 3, 2024.
+  url: https://www.consumer.ftc.gov/consumer-alerts/2024/05/why-its-not-rude-ignore-hi-how-are-you-text-messages-strangers
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    A text from an unknown number says "hi, how are you?"; the sender apologizes and keeps the
+    conversation going to befriend you, then pitches cryptocurrency investing; it's a scam. Don't
+    reply to texts from unknown numbers: even one reply confirms they reached a working number.
+    Report it as junk and delete it. (Dated June 3, 2024, though the address says 2024/05.)
+
+- id: ftc-credit-reports
+  kind: guideline
+  citation: Federal Trade Commission. "Free Credit Reports." Consumer Advice, June 2026.
+  url: https://consumer.ftc.gov/articles/free-credit-reports
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    The three nationwide credit bureaus have permanently extended a program that lets you check
+    your credit report from each once a week for free; only one website is authorized to fill
+    orders for the free reports. Mistakes on your credit report might be a sign of identity theft.
+    The page doesn't say whether checking your own report affects your score.
+
+- id: ftc-iot-home
+  kind: guideline
+  citation: Federal Trade Commission. "Securing Your Internet-Connected Devices at Home." Consumer Advice, August 2022.
+  url: https://consumer.ftc.gov/articles/securing-your-internet-connected-devices-home
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    The router is the key to privacy for internet-connected devices. If a device came with a
+    default username and password, change them, and don't reuse a password from another account.
+    Update the device regularly (check the maker's site; keep the phone app current). Disable
+    features you won't use, such as remote management, and disconnect old devices. Use two-factor
+    authentication where the device supports it.
+
+- id: cisa-home-wifi
+  kind: guideline
+  citation: 'Cybersecurity and Infrastructure Security Agency. "Module 5: Securing Your Home Wi-Fi." Project UpSkill.'
+  url: https://www.cisa.gov/audiences/high-risk-communities/projectupskill/module5
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Undated, not marked archived. Change default router credentials (they may be public) to a
+    long, random, unique password. Connect smart home and other IoT devices to the guest Wi-Fi if
+    internet access is all they need, which stops them from discovering other devices on the
+    network, accessing router settings, and introducing vulnerabilities. Update the router
+    (automatically if possible). Turn off remote management, WPS and (after setup) UPnP. Use WPA3
+    Personal or WPA2 AES only.
+
+- id: owasp-csrf
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "Cross-Site Request Forgery Prevention Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    CSRF tricks an authenticated user's browser into performing an unwanted action on a trusted
+    site; browser requests automatically include all cookies, including session cookies. First
+    check whether your framework has built-in CSRF protection and use it; stateful software should
+    use the synchronizer token pattern. Don't use GET for state-changing operations. SameSite is
+    useful defense in depth but doesn't replace a proper CSRF defense. Simple form requests can be
+    sent to any origin. Naive cookie-only validation is insecure.
+
+- id: owasp-redirects
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "Unvalidated Redirects and Forwards Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Unvalidated redirects are possible when an app accepts untrusted input that sets the
+    destination; because the server name in the link is the original site's, they make phishing
+    look trustworthy. Prevention: avoid redirects and forwards; don't allow the URL as user input
+    for the destination; map a short name, ID or token to the full URL on the server; otherwise
+    ensure the value is valid, appropriate and authorized for the user.
+
+- id: owasp-file-upload
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "File Upload Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    List allowed extensions (only those the business needs); validate the file type and don't trust
+    the Content-Type header, which can be spoofed; change the filename to one the application
+    generates; set a file size limit; only allow authorized users to upload; store files on a
+    different server, or outside the webroot. File-signature checks shouldn't be used on their own.
+
+- id: owasp-npm
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "NPM Security Cheat Sheet" (page title: "NPM Security best practices").
+  url: https://cheatsheetseries.owasp.org/cheatsheets/NPM_Security_Cheat_Sheet.html
+  checked: 2026-12-11
+  verified: yes
+  notes: >
+    Typosquatting: malicious packages whose names exploit common typing errors or visual
+    similarities. Vet third-party modules for health and credibility before installing; for an
+    AI-suggested package, confirm it exists before installing. Install with scripts disabled to
+    reduce attack surface. Enforce the lockfile with a clean install, which aborts when the
+    lockfile and manifest disagree.

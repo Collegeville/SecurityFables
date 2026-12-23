@@ -558,3 +558,155 @@
   moral: Report a scam payment at once; it may still be reversed.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 6: drafts for Mike's review (2026-12-23).
+
+- id: rr-027
+  type: real-risks
+  style: scene
+  prompt: >
+    You file your taxes online, and the return is rejected as a duplicate: one has already been
+    filed under your Social Security number. You haven't filed yet this year.
+  choices:
+    - text: "Treat it as tax identity theft: follow the tax agency's instructions, and report it on the FTC's identity theft site, which prepares the tax agency's affidavit and a recovery plan."
+      best: true
+    - text: "Mail a paper return instead; that clears it up."
+    - text: "Wait until next year; it's probably a glitch."
+    - text: "Call the number in a text offering to fix rejected returns."
+  research_shows: >
+    The FTC's page on tax identity theft: if you file online and the tax agency rejects your return
+    as a duplicate, someone may have already filed using your Social Security number. Follow the
+    instructions in any letter from the agency, and report it to the FTC's identity theft site,
+    which creates an FTC Identity Theft Report, the tax agency's identity theft affidavit (Form
+    14039) and a personal recovery plan. Don't share personal information with anyone who calls,
+    emails or texts claiming to be from the tax agency.
+  sources: [ftc-tax-id-theft]
+  moral: A duplicate return you didn't file means someone used your number.
+  review: draft
+
+- id: rr-028
+  type: real-risks
+  style: assumption-check
+  prompt: "Debit cards and credit cards protect you the same way if a thief uses them."
+  choices:
+    - text: "No. With a credit card the most you'd owe is 50. With a debit card it depends on how fast you report, and after 60 days you could lose everything taken."
+      best: true
+    - text: "Yes. Federal law treats them exactly the same."
+    - text: "No. Debit cards are safer, since the money comes straight from your account."
+    - text: "Yes, as long as you report it within a year."
+  research_shows: >
+    The FTC's page on lost or stolen cards: for a credit card, you owe nothing if you report before
+    it's used, and at most 50 if it's used first. For an ATM or debit card, it's 0 if you report
+    before any charges; up to 50 within two business days of learning of the loss; up to 500
+    after that but within 60 days of your statement; and after that you could lose everything
+    taken, and possibly more from linked accounts. Report quickly and check statements often.
+  sources: [ftc-lost-cards]
+  moral: With a debit card, how fast you report decides what you lose.
+  review: draft
+
+- id: rr-029
+  type: real-risks
+  style: scene
+  prompt: >
+    At a gas pump, you reach for the card reader. It wiggles when you touch it, and it doesn't
+    look like the readers on the other pumps.
+  choices:
+    - text: "Don't put your card in. Tell the attendant or manager, and pay somewhere else."
+      best: true
+    - text: "Use it, then check your statement next month."
+    - text: "Push the reader back into place, then use it."
+    - text: "Use it with a debit card and PIN, which is the safest choice."
+  research_shows: >
+    The FTC warns that skimmers are illegal card readers attached to payment terminals, including
+    gas pumps; they copy the data from a card's magnetic stripe without your knowledge, and victims
+    often learn only from a statement or overdraft notice. Its advice for any card reader: if it's
+    loose, off-center or parts of it wiggle, don't put your card there; report it to the manager
+    and consider going elsewhere. Scammers also hide cameras near skimmers to record PINs.
+  sources: [ftc-skimming-snap, ftc-skimming-gas]
+  moral: A loose card reader can be a skimmer.
+  review: draft
+
+- id: rr-030
+  type: real-risks
+  style: assumption-check
+  prompt: "If a form at a doctor's office or your child's school asks for your Social Security number, you have to fill it in."
+  choices:
+    - text: "Not necessarily. Ask why they need it, how they'll protect it, and whether another identifier or the last four digits will do. If the answers don't satisfy you, don't share it."
+      best: true
+    - text: "Yes. Any office that asks is entitled to it."
+    - text: "Yes, as long as the form is on paper, not online."
+    - text: "No. It's illegal for anyone except the government to ask."
+  research_shows: >
+    The FTC's page on identity theft says some organizations that ask for your Social Security
+    number might not really need it, and gives a medical provider, a business and your child's
+    school as examples. Before sharing it, ask: Why do you need it? How will you protect it? Can
+    you use a different identifier? Can you use just the last four digits? If you aren't satisfied
+    with the answers, don't share it.
+  sources: [ftc-identity-theft]
+  moral: Ask why before you write your Social Security number down.
+  review: draft
+
+- id: rr-031
+  type: real-risks
+  style: scene
+  prompt: >
+    You have a full-time job, but a letter from your state's unemployment agency says your claim
+    for benefits has been approved. You never filed one.
+  choices:
+    - text: "Act now: tell your employer, tell the state workforce agency so it can investigate, report it on the FTC's identity theft site, and think about freezing your credit."
+      best: true
+    - text: "Ignore it; you didn't file, so it's not your problem."
+    - text: "Throw it away; the agency will sort it out when no one cashes the checks."
+    - text: "Wait to see whether money shows up in your account."
+  research_shows: >
+    The FTC's alert: if someone uses your Social Security number to file an unemployment claim,
+    that's identity theft, and you may hear about it from the state agency or your employer. Don't
+    ignore it; it can lead to problems like wage garnishment or tax identity theft. Report it to
+    your employer and your state workforce agency, then to the FTC's identity theft site for a free
+    recovery plan. Consider a free credit freeze with each of the three bureaus, check your credit
+    reports often, and consider a tax Identity Protection PIN.
+  sources: [ftc-unemployment-id-theft]
+  moral: A benefits letter you didn't ask for is identity theft.
+  review: draft
+
+- id: rr-032
+  type: real-risks
+  style: scene
+  prompt: >
+    You're buying a gift card at a store for a friend's birthday. On the card you picked, the
+    strip over the PIN on the back looks scratched.
+  choices:
+    - text: "Pick a different card, show the scratched one to a cashier or manager, and think about another store. Pay by credit card if you can, and keep the receipt."
+      best: true
+    - text: "Buy it anyway; the money isn't on it until you pay."
+    - text: "Buy it and give it right away, before anyone can use it."
+    - text: "Scratch it the rest of the way to check the PIN, then buy it."
+  research_shows: >
+    The FTC warns that scammers tamper with gift cards on store displays, removing protective
+    stickers or scratching the back to copy the number and PIN. Then they wait for you to load
+    money onto the card and drain it, without ever holding the card. Check for tampering and tell a
+    cashier or manager; cards may be tampered with in batches, so consider another store. Pay by
+    credit card for the most protection, and keep the card and receipt to report problems.
+  sources: [ftc-gift-card-tampering]
+  moral: Check the back of a gift card before you load it.
+  review: draft
+
+- id: rr-033
+  type: real-risks
+  style: assumption-check
+  prompt: "When a monthly bill stops arriving, it's just a mail delay, nothing to worry about."
+  choices:
+    - text: "Not always. A bill that stops coming can mean someone changed your billing address. Contact the company at a number you know, and check your statements and credit reports."
+      best: true
+    - text: "Right. Companies never change an address without asking you."
+    - text: "Right; a missing bill means you don't owe anything that month."
+    - text: "No. A missing bill always means identity theft."
+  research_shows: >
+    The FTC's page on identity theft lists missing bills among the warning signs, since they may
+    mean someone changed your billing address; it suggests tracking when bills are due. Other signs
+    are charges for things you didn't buy, withdrawals you didn't make and accounts you don't
+    recognize on your credit reports. If you think your identity was stolen, report it to the FTC,
+    which gives a free personal recovery plan.
+  sources: [ftc-identity-theft]
+  moral: A missing bill is worth a phone call.
+  review: draft

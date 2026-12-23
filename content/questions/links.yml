@@ -898,3 +898,221 @@
   moral: A From line is a claim, not a proof.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 6: drafts for Mike's review (2026-12-23).
+
+- id: ln-028
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    You're treasurer of the Maple Street Garden Club, whose addresses end in
+    maplestreet-garden.example. This email shows the club president's usual address. When you press
+    Reply, the To line fills in lee-park-club@freemail.example.
+  scene:
+    kind: email
+    from: "Lee Park <lee-park@maplestreet-garden.example>"
+    subject: "Quick question before tonight"
+    body: "Can you send me the club's bank sign-in details? I want to check the balance before the meeting. Just reply here."
+  ask: Where would your reply go?
+  choices:
+    - text: "To freemail.example: the email carries a separate reply address, chosen by whoever wrote it. Don't reply; check with Lee by phone or in person."
+      best: true
+    - text: "To Lee's club address, since that's what the From line shows."
+    - text: "To both addresses, so Lee will see it either way."
+    - text: "Nowhere; an email can't have two different addresses."
+  research_shows: >
+    The standard for email (RFC 5322) lets a message carry a Reply-To field, the addresses its
+    author suggests replies be sent to; only without it do replies go to the From address. Whoever
+    writes the message chooses both, so a familiar From line can come with a stranger's reply
+    address. CISA's advice for a message that might be real is not to reply, but to reach the
+    person another way. And sign-in details shouldn't go by email at all.
+  sources: [rfc-5322, cisa-phishing]
+  moral: Check where Reply sends it, not just who it's from.
+  review: draft
+
+- id: ln-029
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    North Bank's website is northbank.example. On your phone, this email's sender shows as
+    service@northbank.example. You tap the name to see the full address.
+  scene:
+    kind: email
+    from: "service@northbank.example <nb-alerts@mailer-hub.example>"
+    subject: "Your card has been paused"
+    body: "We paused your card after unusual activity. Sign in within 12 hours to restore it."
+  ask: Which domain did the email really come from?
+  choices:
+    - text: "mailer-hub.example. The bank address shown first is only the display name, text the sender typed; the real address is the one in angle brackets."
+      best: true
+    - text: "northbank.example, since that's the address your phone showed."
+    - text: "Both; an email can come from two domains at once."
+    - text: "northbank.example, since display names are checked by your email provider."
+  research_shows: >
+    In the email standard (RFC 5322), a sender can be written as a display name followed by the
+    address in angle brackets, and the display name is just a phrase. Nothing stops that phrase from
+    looking like an email address. Many phones show only the display name until you tap it. CISA
+    lists incorrect email addresses, and urgent threats like this 12-hour deadline, among the signs
+    of phishing.
+  sources: [rfc-5322, cisa-phishing]
+  moral: A name that looks like an address is still just a name.
+  review: draft
+
+- id: ln-030
+  type: links
+  style: scene
+  prompt: >
+    Your water company, Harbor Water, has its site at harborwater.example. This email says your
+    bill is ready, and its Pay now button goes to the address below.
+  scene:
+    kind: email
+    from: "Harbor Water <billing@harborwater.example>"
+    subject: "Your December bill is ready"
+    body: "Your bill of 64.20 is due January 10. Pay online in a few minutes."
+    links:
+      - text: "Pay now"
+        href: "https://harborwater.paysite.example/pay"
+  choices:
+    - text: "Don't pay through the button. The link opens a site under paysite.example, not harborwater.example; go to harborwater.example yourself and use its own Pay link."
+      best: true
+    - text: "Pay through it; the address starts with harborwater."
+    - text: "Pay through it, since the email came from harborwater.example."
+    - text: "Reply to ask whether paysite.example is really theirs."
+  research_shows: >
+    Domain names are read from the most specific label on the left to the least specific on the
+    right (RFC 1034), and whoever controls a domain controls every name under it. So
+    harborwater.paysite.example is a name that paysite.example's owner created. Some companies do
+    use outside payment services, but you can't tell that from the link, and a From line can be
+    faked. CISA's advice is to reach the company through a site you find yourself.
+  link_claims:
+    - link: 1
+      host: harborwater.paysite.example
+      is: true
+    - link: 1
+      host: harborwater.example
+      is: false
+  sources: [rfc-1034, cisa-phishing]
+  moral: The name on the left can be anyone's; the right end is the owner.
+  review: draft
+
+- id: ln-031
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    North Bank's website is northbank.example. An email has two sign-in links that differ by a
+    single character.
+  scene:
+    kind: email
+    from: "North Bank <alerts@northbank.example>"
+    subject: "Two ways to sign in"
+    body: "Use either link below to sign in."
+    links:
+      - text: "Sign in (link 1)"
+        href: "https://secure.northbank.example/login"
+      - text: "Sign in (link 2)"
+        href: "https://secure-northbank.example/login"
+  ask: Which link opens a site the bank controls?
+  choices:
+    - text: "Link 1. secure.northbank.example is a name under northbank.example; secure-northbank.example is a separate name that anyone could register."
+      best: true
+    - text: "Link 2; a hyphen is how banks mark their secure sites."
+    - text: "Both; the dot and the hyphen mean the same thing."
+    - text: "Neither; an address with extra words in front is always fake."
+  research_shows: >
+    In a domain name the dot separates labels, read from most specific to least (RFC 1034), so
+    secure.northbank.example is a subdomain of northbank.example, which only the bank controls. A
+    hyphen is just a character inside a label: secure-northbank.example is a different name under
+    .example. CISA lists links that are slightly off as a sign of phishing. Even when a link is the
+    bank's, going to the site yourself is always fine.
+  link_claims:
+    - link: 1
+      host: secure.northbank.example
+      is: true
+    - link: 2
+      host: secure-northbank.example
+      is: true
+    - link: 2
+      host: northbank.example
+      is: false
+  sources: [rfc-1034, cisa-phishing]
+  moral: A dot keeps it in the family; a hyphen makes a stranger.
+  review: draft
+
+- id: ln-032
+  type: links
+  style: scene
+  prompt: >
+    You work at Bluepine Supply, whose email addresses end in bluepine.example. Your email system
+    puts a warning at the top of messages that come from outside the company. This one arrives.
+  scene:
+    kind: email
+    from: "Bluepine IT Help Desk <helpdesk@bluepine-it.example>"
+    subject: "Your password expires today"
+    body: "[EXTERNAL] This message came from outside Bluepine Supply. Be careful with links and attachments. --- Your password expires at 5 p.m. Keep your current password by confirming it below."
+    links:
+      - text: "Keep my password"
+        href: "https://bluepine-it.example/keep"
+  choices:
+    - text: "The warning says it came from outside, yet it claims to be your own help desk, from bluepine-it.example. Don't use the link; report it with your email's report button."
+      best: true
+    - text: "Use the link; the help desk's name is right there."
+    - text: "Ignore the warning; it appears on lots of harmless mail."
+    - text: "Reply and ask the help desk whether it's real."
+  research_shows: >
+    CISA's counter-phishing guide recommends warning banners on emails with links and attachments
+    that come from outside the organization. An outside warning on a message that claims to be from
+    inside is a mismatch worth noticing. Here the address is bluepine-it.example, not
+    bluepine.example. CISA's phishing advice: don't reply or use the link, and report the message
+    with the report option.
+  link_claims:
+    - link: 1
+      host: bluepine-it.example
+      is: true
+    - link: 1
+      host: bluepine.example
+      is: false
+  sources: [cisa-counter-phishing, cisa-phishing]
+  moral: An outside warning on a message from your own team is the tell.
+  review: draft
+
+- id: ln-033
+  type: links
+  style: scene
+  prompt: >
+    At work, an email said a document had been shared with you. You clicked, typed your work
+    password on the page that opened, and only then noticed the address wasn't your company's.
+  choices:
+    - text: "Tell your IT or security team right away, and change the password at once from the company's real sign-in page. Reporting quickly limits the damage."
+      best: true
+    - text: "Say nothing; it's embarrassing, and maybe nothing will happen."
+    - text: "Close the page and wait to see whether anything odd happens."
+    - text: "Go back to the page and type a wrong password, to confuse them."
+  research_shows: >
+    The UK's National Cyber Security Centre says organizations should make it easy to report
+    suspicious email and drop the blame around clicking, so people who click report it promptly;
+    those reports are a useful source of intelligence. The FTC's advice for anyone who has typed an
+    email password into a phishing page is to change it right away and turn on two-factor sign-in.
+    At work, the security team needs to know quickly too.
+  sources: [ncsc-bad-links, ftc-invite-scam]
+  moral: Clicked by mistake? Report it fast.
+  review: draft
+
+- id: ln-034
+  type: links
+  style: assumption-check
+  prompt: "A web address written as plain text in an email, not as a clickable link, is safe to copy and paste into your browser."
+  choices:
+    - text: "No. Pasting it takes you to exactly the site a click would. Read its host first, or go to the site you know instead."
+      best: true
+    - text: "Yes. Only clickable links can lead to harmful sites."
+    - text: "Yes, as long as you paste it into a private browsing window."
+    - text: "No. Addresses written as plain text are always fake."
+  research_shows: >
+    CISA's counter-phishing guide discusses tools that turn links in email into plain text, making
+    them unclickable. It notes that people can still copy the text into the address bar and go to
+    that address, so protections against malicious sites are still needed. Copying a link changes
+    how you get there, not where you end up. Read the host from the right end, or skip the message
+    and go to the site yourself.
+  sources: [cisa-counter-phishing]
+  moral: Pasting a link goes where clicking would.
+  review: draft

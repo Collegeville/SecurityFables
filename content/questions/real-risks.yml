@@ -312,7 +312,8 @@
     careful using the item, and don't scan any QR code that comes with it.
   sources: [ftc-brushing]
   moral: An unordered package is yours to keep, and a reason to check your accounts.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-016
   type: real-risks
@@ -331,7 +332,8 @@
     from your phone company or an app can cut down unwanted calls.
   sources: [ftc-robocalls]
   moral: The only safe button on a robocall is hang up.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-017
   type: real-risks
@@ -351,7 +353,8 @@
     delete it.
   sources: [ftc-hi-texts]
   moral: A friendly text from a stranger needs no answer.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-018
   type: real-risks
@@ -372,7 +375,8 @@
     registered with your state's charity regulator.
   sources: [ftc-charity]
   moral: A pledge you don't remember is one you probably never made.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-019
   type: real-risks
@@ -391,4 +395,5 @@
     sign of identity theft, so look for accounts or details you don't recognize.
   sources: [ftc-credit-reports]
   moral: Your credit reports are free to check, every week.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

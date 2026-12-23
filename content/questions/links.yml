@@ -522,7 +522,8 @@
       is: false
   sources: [ftc-qr-codes]
   moral: A QR code is a link you can't read until you look.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-017
   type: links
@@ -556,7 +557,8 @@
       is: true
   sources: [rfc-3986]
   moral: Capitals don't change the site; spelling does.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-018
   type: links
@@ -593,7 +595,8 @@
       is: false
   sources: [owasp-redirects, rfc-3986, cisa-phishing]
   moral: A trusted name at the front doesn't promise where you'll end up.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-019
   type: links
@@ -629,7 +632,8 @@
       is: false
   sources: [ftc-charity]
   moral: Check whose page the Donate button opens.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-020
   type: links
@@ -664,4 +668,5 @@
       is: false
   sources: [cisa-phishing, ftc-phishing]
   moral: The ending is part of the name.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

@@ -377,7 +377,8 @@
     CSRF defense.
   sources: [owasp-csrf]
   moral: A cookie proves who the browser is, not that the user meant it.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-018
   type: developers
@@ -400,7 +401,8 @@
     allowed for that user.
   sources: [owasp-redirects]
   moral: Never let a link choose where your site sends people.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-019
   type: developers
@@ -424,7 +426,8 @@
     file's signature helps but shouldn't be relied on alone.
   sources: [owasp-file-upload]
   moral: Treat every uploaded file as hostile until it proves otherwise.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-020
   type: developers
@@ -444,7 +447,8 @@
     OWASP Top 10 adds: get components only from official, trusted sources.
   sources: [owasp-npm, owasp-top10-2025-a03]
   moral: Check a package's name and record before it runs on your machine.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-021
   type: developers
@@ -467,4 +471,5 @@
     subdomain, so leave it unset.
   sources: [owasp-session]
   moral: A session cookie needs Secure, HttpOnly and SameSite, and a narrow scope.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

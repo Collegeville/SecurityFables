@@ -351,7 +351,8 @@
     two-factor sign-in where the device offers it.
   sources: [ftc-iot-home]
   moral: A new gadget's factory settings are where securing it starts.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-016
   type: updates
@@ -372,7 +373,8 @@
     cloud or a computer, so erasing it doesn't cost you your photos and contacts.
   sources: [ftc-phone]
   moral: Find it, lock it, and erase it if you must.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-017
   type: updates
@@ -393,7 +395,8 @@
     security software, and run a security scan to remove it.
   sources: [ftc-malware]
   moral: Slow, pop-ups and strange toolbars mean stop and scan.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-018
   type: updates
@@ -413,7 +416,8 @@
     reach your computer, phone or tablet through downloads like these.
   sources: [ftc-malware]
   moral: Free movies can cost you a clean computer.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-019
   type: updates
@@ -434,4 +438,5 @@
     main network.
   sources: [cisa-home-wifi]
   moral: Gadgets that only need the internet belong on the guest network.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

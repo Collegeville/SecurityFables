@@ -424,7 +424,8 @@
     give, search the charity's name with words like "complaint" or "scam".
   sources: [ftc-charity]
   moral: A real charity can wait while you check; a scammer can't.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-017
   type: phishing
@@ -448,7 +449,8 @@
     ID is easy to fake, so the bank's name on the screen proves nothing.
   sources: [ftc-bank-fraud-call, ftc-robocalls]
   moral: Money is never safer because a caller told you to move it.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-018
   type: phishing
@@ -475,7 +477,8 @@
     take cash.
   sources: [ftc-fake-checks, ftc-selling-online]
   moral: A stranger who overpays is paying with a fake check.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-019
   type: phishing
@@ -502,7 +505,8 @@
     first. That's a scam, every time.
   sources: [ftc-verification-code-scam, ftc-selling-online, ftc-2fa]
   moral: A code sent to you is for you alone.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-020
   type: phishing
@@ -535,4 +539,5 @@
       is: true
   sources: [ftc-recovery]
   moral: Help that costs a fee up front is the second scam.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

@@ -440,3 +440,157 @@
   moral: Gadgets that only need the internet belong on the guest network.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 5: drafts for Mike's review (2026-12-23).
+
+- id: up-020
+  type: updates
+  style: assumption-check
+  prompt: "Using your computer's administrator account for everyday browsing and email is fine, since it's your own computer."
+  choices:
+    - text: "No. Use a standard account day to day and the administrator account only for jobs like installing software; an attacker in an administrator session can switch off your security tools."
+      best: true
+    - text: "Yes. Administrator accounts are better protected than standard ones."
+    - text: "Yes, as long as its password is strong."
+    - text: "No. Never use an administrator account, not even to install updates."
+  research_shows: >
+    CISA notes that the account you make when setting up a new computer is usually an
+    administrator account, with full control of the computer. Most people don't need that for
+    day-to-day tasks like browsing the web, and attackers can use administrator privileges to
+    bypass or even disable security functions and take over the device. Its advice: use a standard
+    user account for general tasks. You'll be asked for the administrator password when installing
+    programs, and you can still use administrator rights for jobs like updating the system.
+  sources: [cisa-user-account-control]
+  moral: Browse as a standard user; be administrator only when you must.
+  review: draft
+
+- id: up-021
+  type: updates
+  style: scene
+  prompt: >
+    On a shopping site you don't know, a box pops up: install the free Coupon Genie browser
+    extension to unlock an extra 30 percent off. You've never heard of it.
+  choices:
+    - text: "Don't install it on the spot. Find out who makes it, its record and its privacy policy first, and skip it if it adds little."
+      best: true
+    - text: "Install it; extensions offered by shops have been checked by the shop."
+    - text: "Install it for this checkout, then remove it afterward."
+    - text: "Install it, since it's free."
+  research_shows: >
+    CISA's browser tips say to properly vet extensions before adding them to your browser, and not
+    to install one without vetting it first. Its guide to vetting technology asks what value a
+    product adds, who makes it, whether the vendor has an acceptable privacy policy, and whether
+    it gets regular security updates, and it advises against adding products that provide limited
+    value. An extension can act in your browser from the moment it's installed.
+  sources: [cisa-browser-tips, cisa-vet-technologies]
+  moral: Vet an extension before it goes in your browser.
+  review: draft
+
+- id: up-022
+  type: updates
+  style: scene
+  prompt: >
+    You're about to check out at a small online shop. Your browser stops you with a warning: this
+    site doesn't support a secure connection. It asks whether to continue anyway.
+  choices:
+    - text: "Don't continue or enter your card there. Keep your browser set to allow only secure (https) connections, and don't override its warnings about insecure sites."
+      best: true
+    - text: "Continue; browsers show that warning on most shops."
+    - text: "Continue, since you can dispute a credit card charge."
+    - text: "Continue, as long as the page looks professional."
+  research_shows: >
+    CISA's tips for accessing websites securely: only use websites that use HTTPS, and set your
+    browser to allow only HTTPS connections. It will then warn you before opening a site with an
+    unsecure HTTP connection and ask whether to go ahead. CISA's advice is not to override those
+    warnings. And https alone only means the connection is encrypted, not that the shop is honest.
+  sources: [cisa-https-tips, ftc-public-wifi]
+  moral: When the browser says the connection isn't secure, believe it.
+  review: draft
+
+- id: up-023
+  type: updates
+  style: spot-the-flaw
+  prompt: >
+    Your parents' home Wi-Fi router uses WEP encryption, its WPS push-button feature is on, and its
+    software hasn't been updated in years. Their Wi-Fi password is long and unique.
+  ask: What should change?
+  choices:
+    - text: "Switch the encryption to WPA3 Personal, or WPA2 Personal if that's the best it offers; turn off WPS; and update the router's software."
+      best: true
+    - text: "Nothing; a long password makes the encryption type unimportant."
+    - text: "Turn encryption off, since the password already protects the network."
+    - text: "Only hide the network's name."
+  research_shows: >
+    The FTC says to encrypt your network with WPA3 Personal or WPA2 Personal; older routers have
+    WPA and WEP, which are outdated and not secure. It also advises turning off WPS, which lets
+    devices join by pressing a button instead of entering the password, and keeping the router's
+    software up to date. A strong password is good, but it can't make outdated encryption safe.
+  sources: [ftc-home-wifi]
+  moral: WEP is outdated; use WPA3 or WPA2.
+  review: draft
+
+- id: up-024
+  type: updates
+  style: scene
+  prompt: >
+    Yesterday a caller said he was from your internet provider and talked you into letting him
+    connect to your computer to "fix a virus". You didn't pay anything, and now you realize it was
+    a scam.
+  choices:
+    - text: "Update your security software, run a scan and delete anything it flags; then change your passwords and turn on two-factor sign-in."
+      best: true
+    - text: "Nothing; you didn't pay, so there's no harm done."
+    - text: "Call him back on the number he gave and ask him to undo his changes."
+    - text: "Restart the computer; that clears out anything he did."
+  research_shows: >
+    The FTC's steps if you gave a scammer access to your computer: update your security software
+    so it has the latest protections, run a scan and delete anything it identifies as a problem,
+    then change your passwords and turn on two-factor authentication. Not paying doesn't undo the
+    access, and the FTC warns not to use a phone number a scammer gave you.
+  sources: [ftc-scammed, ftc-tech-support]
+  moral: After a stranger has been in your computer, scan it and change your passwords.
+  review: draft
+
+- id: up-025
+  type: updates
+  style: scene
+  prompt: >
+    You're turning on full-disk encryption for your laptop. Before it starts, it shows a recovery
+    key: a long code that can unlock the drive if you ever forget your password.
+  choices:
+    - text: "Back up your files first, and keep the recovery key somewhere safe and separate from the laptop; then start the encryption."
+      best: true
+    - text: "Skip saving the key; you'll remember your password."
+    - text: "Save the key in a file on the laptop's desktop."
+    - text: "Skip encryption; it only matters for businesses."
+  research_shows: >
+    CISA's Project Upskill advises encrypting your computer, mobile devices, drives and files.
+    System encryption protects the whole drive, including the operating system, and locks the
+    device until a password or passphrase is entered. Start encrypting only after backing up your
+    data, and have a safe way to store any recovery keys. A key saved on the locked drive itself
+    can't help you get in.
+  sources: [cisa-protect-data]
+  moral: Back up first, and keep the recovery key apart from the laptop.
+  review: draft
+
+- id: up-026
+  type: updates
+  style: spot-the-flaw
+  prompt: >
+    Your browser has shown a small "Relaunch to update" button for two weeks. You never close the
+    browser, so you can keep your 40 tabs open. Automatic updates are on.
+  ask: What's the problem?
+  choices:
+    - text: "The update has downloaded but won't take effect until the browser restarts. Relaunch it; the fixes protect you only once they're running."
+      best: true
+    - text: "None; automatic updates install themselves without a restart."
+    - text: "None; browser updates are only about new features."
+    - text: "Only that 40 tabs slow the computer down."
+  research_shows: >
+    CISA's browser tips: keep your browser up to date with the latest security patches, turn on
+    automatic updates, and restart your browser regularly so security updates can take effect.
+    Some browsers download the newest updates automatically but have to be closed and restarted to
+    finish.
+  sources: [cisa-browser-tips]
+  moral: An update waiting for a restart isn't protecting you yet.
+  review: draft

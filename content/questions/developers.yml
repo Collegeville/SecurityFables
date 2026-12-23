@@ -473,3 +473,161 @@
   moral: A session cookie needs Secure, HttpOnly and SameSite, and a narrow scope.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 5: drafts for Mike's review (2026-12-23). Defense only.
+
+- id: dv-022
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    A web app's sign-up handler copies every field in the submitted form straight onto the new
+    user record. The user record also has an isAdmin field, which the form doesn't show.
+  choices:
+    - text: "Anyone can add an isAdmin value to the request and make themselves an administrator. Bind only the fields users may set, with an allow-list or a separate input object."
+      best: true
+    - text: "Nothing; the form has no isAdmin box, so no one can send that field."
+    - text: "Block a list of known dangerous field names, and accept the rest."
+    - text: "Only that the field name should be harder to guess."
+  research_shows: >
+    OWASP's Mass Assignment Cheat Sheet: frameworks that bind request parameters onto objects let
+    attackers add parameters the developer never intended, such as an isAdmin flag on a
+    registration request. The fixes: use data transfer objects that hold only the fields a user
+    should edit, or explicitly allow-list the fields to bind. A block-list is weaker, because a
+    new or overlooked sensitive field stays bindable.
+  sources: [owasp-mass-assignment]
+  moral: Bind only the fields users are allowed to set.
+  review: draft
+
+- id: dv-023
+  type: developers
+  style: scene
+  prompt: >
+    You're adding a "profile picture from a web address" feature: users paste any URL, and your
+    server downloads the image from it. The server also sits on an internal network with admin
+    tools and a cloud metadata service that hands out access keys.
+  choices:
+    - text: "Don't let the server fetch whatever it's given: allow only the hosts you need and build the request yourself, turn off redirect-following, and keep the server from reaching internal services."
+      best: true
+    - text: "Block addresses that contain the word localhost, and allow everything else."
+    - text: "It's fine, since users can't reach the internal network directly."
+    - text: "Check that the address ends in .jpg, then fetch it."
+  research_shows: >
+    OWASP's Server-Side Request Forgery Prevention Cheat Sheet: SSRF abuses an application to make
+    requests its operator never intended, to internal services users can't reach directly or to
+    cloud metadata services, a common way to steal credentials and access tokens. Match the host
+    against an allow-list and build the request yourself; disable following redirects, which can
+    get around validation; and avoid accepting full URLs from users. Deny-lists are easy to get
+    around, and network segmentation is highly recommended.
+  sources: [owasp-ssrf]
+  moral: A server that fetches any address works for whoever supplies it.
+  review: draft
+
+- id: dv-024
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    A bank's web app lets users approve a transfer with one button. To stop other sites loading it
+    in a hidden frame, the team added a JavaScript snippet that breaks out of frames. The server
+    sends no frame-related headers.
+  choices:
+    - text: "Frame-breaking scripts can be defeated. Send Content-Security-Policy frame-ancestors 'none' (or X-Frame-Options DENY) so browsers refuse to frame the page."
+      best: true
+    - text: "Nothing; the script stops all framing."
+    - text: "Make the button smaller, so it's harder to trick people into clicking it."
+    - text: "Rely on SameSite cookies alone."
+  research_shows: >
+    OWASP's Clickjacking Defense Cheat Sheet: clickjacking, or UI redress, tricks users into
+    clicking on a page loaded in a frame. Setting the Content-Security-Policy frame-ancestors
+    directive to 'none' prevents any site from framing the content; X-Frame-Options DENY or
+    SAMEORIGIN is the older header. JavaScript frame-busters are insecure, since many ways of
+    defeating them are public, so header-based defenses come first. SameSite cookies help but
+    shouldn't be the only measure.
+  sources: [owasp-clickjacking]
+  moral: Tell the browser in a header not to frame your page.
+  review: draft
+
+- id: dv-025
+  type: developers
+  style: assumption-check
+  prompt: "Keeping the session token in the browser's localStorage is just as safe as keeping it in a cookie marked HttpOnly."
+  choices:
+    - text: "No. Page scripts can always read localStorage, so one cross-site scripting flaw can steal the token; an HttpOnly cookie is out of their reach."
+      best: true
+    - text: "Yes. The browser encrypts localStorage."
+    - text: "Yes, as long as the site uses HTTPS."
+    - text: "No; localStorage is wiped every time the page reloads."
+  research_shows: >
+    OWASP's HTML5 Security Cheat Sheet says not to store session identifiers in local storage,
+    because the data is always accessible by JavaScript, and a single cross-site scripting flaw can
+    steal all of it. Cookies can reduce this risk with the HttpOnly flag, which the Session
+    Management Cheat Sheet calls mandatory against session theft through XSS. That cheat sheet
+    also says not to keep session IDs, JWTs or any other credential in localStorage or
+    sessionStorage, and to use HttpOnly, Secure, SameSite cookies instead.
+  sources: [owasp-html5, owasp-session]
+  moral: Keep session tokens where page scripts can't reach them.
+  review: draft
+
+- id: dv-026
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    A network tool in an app's admin panel builds a shell command by joining the word ping and
+    whatever hostname the user typed, then runs it on the server.
+  choices:
+    - text: "Typed text can change the command itself. Use a built-in library function instead of a shell; if a command is unavoidable, pass arguments separately and allow only valid hostnames."
+      best: true
+    - text: "Nothing; only admins can reach the panel."
+    - text: "Escape the quotes in the input, and that's enough."
+    - text: "Run it with full administrator rights so the command never fails."
+  research_shows: >
+    OWASP's OS Command Injection Defense Cheat Sheet: when software builds a system command from
+    outside input, that input can change what the command does. The primary defense is to avoid
+    calling OS commands directly and use built-in library functions instead. Otherwise, use
+    structured mechanisms that keep data and command separate, with allow-list validation of
+    arguments; escaping alone isn't enough. Run with the lowest privileges the task needs.
+  sources: [owasp-command-injection]
+  moral: Don't hand user text to a shell.
+  review: draft
+
+- id: dv-027
+  type: developers
+  style: assumption-check
+  prompt: "A signed JSON Web Token (JWT) is a safe place for private data like a user's home address, because its contents are scrambled."
+  choices:
+    - text: "No. A JWT's payload is only encoded, not encrypted, so anyone who gets the token can read it. Leave private data out, or keep it on the server behind an opaque reference."
+      best: true
+    - text: "Yes; the signature hides the contents."
+    - text: "Yes, as long as the token travels over HTTPS."
+    - text: "No; a JWT can't hold anything except a user ID."
+  research_shows: >
+    OWASP's JSON Web Token Cheat Sheet: the payload is only base64url encoded, not encrypted, so
+    anyone who obtains the token can read every claim. TLS protects it in transit, but claims can
+    still be exposed elsewhere, such as in browser storage. The simplest fix is to leave
+    privacy-sensitive data out of the token, or keep it on the server behind an opaque reference
+    token. The cheat sheet also says your parser must not accept tokens whose algorithm is "none".
+  sources: [owasp-jwt]
+  moral: A signature proves who made a token; it doesn't hide what's inside.
+  review: draft
+
+- id: dv-028
+  type: developers
+  style: scene
+  prompt: >
+    Your app server shipped with sample applications, including an admin console that still uses
+    its default login. They were left in place when the app went live, because "nobody knows
+    they're there".
+  choices:
+    - text: "Remove the samples and unused features from production, change or disable default accounts, and make hardening a repeatable, automated part of every deployment."
+      best: true
+    - text: "Leave them; attackers can't find pages that aren't linked."
+    - text: "Move the admin console to a hard-to-guess address and keep the default login."
+    - text: "Change the console's password once, and leave everything else."
+  research_shows: >
+    OWASP Top 10:2025 lists security misconfiguration, including unnecessary features left enabled
+    or installed and default accounts with unchanged passwords. One of its example scenarios is
+    this one: sample applications left on a production server, one of them an admin console with
+    an unchanged default login, which an attacker uses to take over. Prevention: a minimal platform
+    without unnecessary features or samples, and a repeatable, automated hardening process.
+  sources: [owasp-top10-2025-a02]
+  moral: What ships by default comes out before go-live.
+  review: draft

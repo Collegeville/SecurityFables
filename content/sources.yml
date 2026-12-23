@@ -12,7 +12,7 @@
     National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and
     Authenticator Management, NIST SP 800-63B-4. July 2025.
   url: https://pages.nist.gov/800-63-4/sp800-63b.html
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     Final 2025-07-31, superseding SP 800-63B (2020). Read in section 3.1.1: passwords used alone
@@ -31,12 +31,20 @@
     verifier should offer an option to display it, instead of dots or asterisks, while it is
     entered, so the user can confirm the entry where the screen is unlikely to be observed; it may
     show each character briefly after it is typed, as is common on phones.
+    Read again on 2026-12-23: 3.1.1.2, when a password is rejected the verifier shall require a
+    different one and shall give the reason for rejection, and shall offer guidance to help choose a
+    strong password. 3.1.2: saved recovery codes are one-time codes the subscriber stores for use if
+    another authenticator is lost or malfunctions; 4.2: they are maintained offline (for example
+    printed or written down) and stored securely, invalidated after use, and issuing replacements
+    sends an account recovery notification. 3.2.3 and section 2: a biometric is not recognized as an
+    authenticator by itself; biometrics shall only be used as part of multifactor authentication
+    with a physical authenticator, and a non-biometric option shall always be offered.
 
 - id: cisa-phishing
   kind: guideline
   citation: Cybersecurity and Infrastructure Security Agency. "Recognize and Report Phishing." Secure Our World.
   url: https://www.cisa.gov/secure-our-world/recognize-and-report-phishing
-  checked: 2026-12-08
+  checked: 2026-12-23
   verified: partial
   notes: >
     Marked "archived content" on 2026-12-08. Signs: urgent or emotional language, requests for
@@ -44,6 +52,10 @@
     (a lookalike domain). AI-written messages can have perfect grammar. Advice: recognize, resist,
     delete; report; don't reply or unsubscribe; if it might be real, contact the company through
     a site or number you find yourself.
+    Read again on 2026-12-23: the page no longer showed an archived notice (Mike may want to change
+    verified to yes). Signs include incorrect or misspelled email addresses or links; if a message
+    could be real, look up another way to contact the company directly, such as its verified
+    website.
 
 - id: cisa-mfa
   kind: guideline
@@ -98,7 +110,7 @@
   kind: statement
   citation: FIDO Alliance. "Passkeys."
   url: https://fidoalliance.org/passkeys/
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     A passkey is a FIDO sign-in credential on a phone, computer or security key, approved with the
@@ -115,17 +127,24 @@
     be used to sign in on another; the other device shows a QR code, and Bluetooth Low Energy
     checks physical proximity (the sign-in's security doesn't depend on Bluetooth's). The page
     doesn't say in so many words that the passkey stays on the phone.
+    Read again on 2026-12-23: passkeys replace passwords with cryptographic key pairs; no shared
+    secrets, and sensitive secrets are eliminated from the server, so breaches of password databases
+    no longer pose a threat (there are no passwords to steal) and there is no sign-in data that can
+    be reused in attacks. For biometric sign-ins the server only sees that the check succeeded.
 
 - id: ftc-public-wifi
   kind: guideline
   citation: Federal Trade Commission. "Are Public Wi-Fi Networks Safe? What You Need To Know." Consumer Advice, February 2023.
   url: https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know
-  checked: 2026-12-08
+  checked: 2026-12-23
   verified: yes
   notes: >
     Using public Wi-Fi is usually safe, because most websites now encrypt the connection (a lock
     or https). Scammers make fake sites and encrypt them too: data may be encrypted on the way to
     a site, but not safe from scammers running it. Keep software updated; use MFA.
+    Read again on 2026-12-23 (dated February 2023): a lock or https means the connection is
+    encrypted; scammers also create fake websites and encrypt them, so data sent to them won't be
+    safe from the scammers running the site.
 
 - id: rfc-2606
   kind: guideline
@@ -181,7 +200,7 @@
   kind: guideline
   citation: Federal Trade Commission. "How To Spot, Avoid, and Report Tech Support Scams." Consumer Advice, September 2025.
   url: https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     Tech support scams often start with a fake pop-up urging you to call a number; real security
@@ -189,6 +208,9 @@
     phone, email or text to say there's a problem with your computer. For renewal notices, don't
     use the number in the message. If worried, update your security software and run a scan, or
     ask someone you trust.
+    Read again on 2026-12-23: if you gave a scammer your username and password, change it right
+    away; for the steps after giving remote access it points to What To Do if You Were Scammed (ftc-
+    scammed). Don't use the number in the message.
 
 - id: ftc-qr-codes
   kind: statement
@@ -206,7 +228,7 @@
   kind: guideline
   citation: Federal Trade Commission. "Use Two-Factor Authentication To Protect Your Accounts." Consumer Advice, September 2022.
   url: https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     Scammers try to trick you into giving them your verification code; whatever the story, don't
@@ -216,12 +238,14 @@
     accounts, like bank, credit cards and email; if codes come by email, use a strong password
     and two-factor authentication on the email account. Security keys are the strongest method;
     an app is safer than text; text codes are better than nothing.
+    Read again on 2026-12-23: you may be offered the option to remember the device you're signing in
+    on; let accounts remember your own devices, but not a public computer, such as one at a library.
 
 - id: rfc-3986
   kind: guideline
   citation: Berners-Lee, T., Fielding, R., and Masinter, L. "Uniform Resource Identifier (URI): Generic Syntax." RFC 3986 (STD 66), 2005.
   url: https://www.rfc-editor.org/rfc/rfc3986
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     Section 3: scheme, then (after //) the authority, then the path, an optional query after ?,
@@ -231,17 +255,22 @@
     authority and do not change the host.
     Read again on 2026-12-11: 3.2.2, the host is case-insensitive (lowercase is the
     normal form); 3.2.3, an optional port follows the host after a colon.
+    Read again on 2026-12-23: 3.2.2, the host can be a registered name or an IP address (IPv4 in
+    dotted-decimal form; IPv6 in square brackets); 3.2.3, the port is an optional decimal number
+    after the host, set off by a single colon.
 
 - id: ftc-home-wifi
   kind: guideline
   citation: Federal Trade Commission. "How To Secure Your Home Wi-Fi Network." Consumer Advice, December 2022.
   url: https://consumer.ftc.gov/articles/how-secure-your-home-wi-fi-network
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     Change the router's default administrative username and password (and network name) to
     something unique; check the maker's site for newer router software; encrypt with WPA3
     Personal or WPA2 Personal; turn off remote management.
+    Read again on 2026-12-23: older routers have WPA and WEP, which are outdated and not secure;
+    turn off WPS (join by pushing a button instead of a password), UPnP and remote management.
 
 - id: cisa-usb
   kind: guideline
@@ -301,12 +330,16 @@
   kind: guideline
   citation: Federal Trade Commission. "Credit Freezes and Fraud Alerts." Consumer Advice, August 2025.
   url: https://consumer.ftc.gov/articles/what-know-about-credit-freezes-and-fraud-alerts
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     Placing or lifting a credit freeze costs nothing, and a freeze doesn't affect your credit
     score. You can lift it temporarily when you need new credit, a job, an apartment or insurance.
     Contact all three national credit bureaus.
+    Read again on 2026-12-23: to place a fraud alert, contact one of the three bureaus, which must
+    tell the other two. Fraud alerts are free; an initial alert lasts one year and can be renewed,
+    an extended alert seven years. A fraud alert asks lenders to verify your identity; unlike a
+    freeze, it doesn't stop businesses from seeing your report.
 
 - id: cisa-ransomware-faq
   kind: guideline
@@ -453,7 +486,7 @@
   kind: guideline
   citation: Federal Trade Commission. "How To Recover Your Hacked Email or Social Media Account." Consumer Advice, August 2023.
   url: https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     After getting back in: update security software and scan; change the password; sign out of
@@ -461,6 +494,9 @@
     phone numbers are ones you entered and can use; delete forwarding rules you didn't create;
     check sent and deleted folders. Tell friends and family not to click links in messages from
     you and to ignore pleas for help or money.
+    Read again on 2026-12-23 (dated August 2023): signs of a hacked account include a notification
+    that someone signed in from a device you don't recognize, or of a username or password change
+    you didn't make.
 
 - id: ftc-sim-swap
   kind: statement
@@ -505,13 +541,15 @@
   kind: guideline
   citation: Federal Trade Commission. "What To Know About Cryptocurrency and Scams." Consumer Advice, May 2022.
   url: https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     Only scammers guarantee profits or big returns; nobody can make those guarantees. Only
     scammers demand payment in cryptocurrency. Investment scams often start on social media or
     dating apps: never mix online dating and investment advice. Search the company or person's
     name with words like "scam" before investing.
+    Read again on 2026-12-23: only scammers will guarantee profits or big returns, even if there's a
+    celebrity endorsement or testimonials from happy investors, which are easily faked.
 
 - id: ftc-online-shopping
   kind: guideline
@@ -616,7 +654,7 @@
   kind: guideline
   citation: 'Cybersecurity and Infrastructure Security Agency. "Tips to Stay Safe while Surfing the Web, Part 1: Web Browser Settings." Training resource.'
   url: https://www.cisa.gov/resources-tools/training/tips-stay-safe-while-surfing-web-part-1-web-browser-settings
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     Undated, not marked archived. Do not give websites access to your location, camera or
@@ -624,6 +662,10 @@
     extensions before installing; keep the browser up to date. (It also warns about storing
     passwords in the browser, which no question uses: NIST says sites shall allow password
     managers and autofill.)
+    Read again on 2026-12-23: do not install a browser extension without vetting it first (it points
+    to Project Upskill Topic 1.4); keep the browser up to date and turn on automatic updates;
+    restart the browser regularly so security updates take effect, since some browsers download
+    updates automatically but must be closed and restarted.
 
 - id: ftc-small-business
   kind: guideline
@@ -652,7 +694,7 @@
   kind: guideline
   citation: OWASP Cheat Sheet Series. "Session Management Cheat Sheet."
   url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     The session ID must be renewed after any privilege level change, such as signing in;
@@ -665,6 +707,10 @@
     prevent session ID theft through XSS; SameSite (Strict preferred, or Lax) is defense in depth
     against CSRF; leave Domain unset, since a broad parent domain sends the cookie to every
     subdomain; keep Path narrow.
+    Read again on 2026-12-23: do not store authentication tokens, session IDs, JWTs, refresh tokens
+    or any credential in localStorage or sessionStorage, which any script on the origin can read, so
+    one XSS flaw exposes every stored token; use HttpOnly, Secure, SameSite=Strict cookies (or a
+    backend-for-frontend) instead.
 
 - id: owasp-logging
   kind: guideline
@@ -803,7 +849,7 @@
   kind: guideline
   citation: Federal Trade Commission. "Refund and Recovery Scams." Consumer Advice, December 2023.
   url: https://consumer.ftc.gov/articles/refund-and-recovery-scams
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     Don't trust someone who says they can recover money you lost in a scam, for a fee. Government
@@ -811,6 +857,8 @@
     pay up front for a refund or help with one; anyone who asks for personal or financial
     information or an upfront fee is a scammer. If you've paid a scammer, the sooner you act the
     better; report it to the FTC and your state attorney general.
+    Read again on 2026-12-23: anyone who asks for personal or financial information or upfront fees
+    to get you a refund is a scammer.
 
 - id: ftc-brushing
   kind: statement
@@ -940,3 +988,424 @@
     AI-suggested package, confirm it exists before installing. Install with scripts disabled to
     reduce attack surface. Enforce the lockfile with a clean install, which aborts when the
     lockfile and manifest disagree.
+
+# Batch 5 (2026-12-23): each read in full on 2026-12-23; notes say what the questions rely on.
+
+- id: ftc-task-scams
+  kind: statement
+  citation: Federal Trade Commission. "How to spot and avoid task scams." Consumer Alert, August 14, 2025.
+  url: https://consumer.ftc.gov/consumer-alerts/2025/08/how-spot-avoid-task-scams
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Task scams (gamified job scams) start with an unexpected message offering "work" such as
+    "optimization" or "product boosting" in an app, with supposed commissions. The earnings shown
+    are fake; scammers may pay a little, usually 5 to 20 dollars, to gain trust; then they tell
+    you to deposit your own money, usually in crypto, to unlock the next tasks and withdraw
+    "earnings", and the deposit is lost. Never pay anyone to get paid or to get a job; don't trust
+    anyone who'll pay you to rate or like things online. Used by ph-021.
+
+- id: ftc-utility-scams
+  kind: guideline
+  citation: Federal Trade Commission. "Scammers Pretend To Be Your Utility Company." Consumer Advice, June 2026.
+  url: https://consumer.ftc.gov/articles/scammers-pretend-be-your-utility-company
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Impostors threaten to shut off gas, electric or water service unless you pay immediately, and
+    insist on wire transfers, cryptocurrency, payment apps or gift cards; your utility won't ask
+    you to pay any of those ways or demand immediate payment to avoid same-day disconnection.
+    Hang up; check your account with the number on your bill or the company's website. Used by
+    ph-022.
+
+- id: ftc-student-loans
+  kind: statement
+  citation: Federal Trade Commission. "Spotting student loan scams." Consumer Alert, May 21, 2025.
+  url: https://consumer.ftc.gov/consumer-alerts/2025/05/spotting-student-loan-scams
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    You don't have to pay for help managing your student loans; free help is on the federal
+    student aid website, and private-loan holders can go to their servicer. Never pay an upfront
+    fee; never share your FSA ID; don't rely on government seals or logos to decide what's real;
+    don't buy promises of special access. Used by ph-023 and, for the seals point, ln-025.
+
+- id: ftc-rental-scams
+  kind: guideline
+  citation: Federal Trade Commission. "Rental Listing Scams." Consumer Advice, June 2026.
+  url: https://consumer.ftc.gov/articles/rental-listing-scams
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Signs: insisting on payment only by wire transfer (gift cards and cryptocurrency are red flags
+    too); an owner who claims to be out of the country; pressure to decide fast; rent a lot cheaper
+    than most in the area. Look at the property, in person, through someone you trust or by video,
+    before you sign or pay; search the address for duplicate ads under other names. Its text names
+    two wire-transfer brands, which the question doesn't. Used by ph-024.
+
+- id: ftc-own-number
+  kind: statement
+  citation: Federal Trade Commission. "Did you get a text from your own number? That's a scam." Consumer Alert, April 11, 2022.
+  url: https://consumer.ftc.gov/consumer-alerts/2022/04/did-you-get-text-your-own-number-thats-scam
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Scammers spoof the caller ID so a text seems to come from your own number; one version thanks
+    you for paying your bill and offers a gift through a link. Don't click: it could expose you to
+    scams or malware, or get your number onto lists sold to other scammers. Report it in your
+    messaging app, forward it to 7726 (SPAM), and report it to the FTC. Older (2022), but the
+    advice matches the FTC's current spam-text page. Used by ph-025.
+
+- id: ftc-spam-texts
+  kind: guideline
+  citation: Federal Trade Commission. "How To Recognize and Report Spam Text Messages." Consumer Advice, July 2022.
+  url: https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Don't click links in unexpected texts asking for personal or financial information. Report
+    spam texts with the messaging app's junk or spam option, copy and forward them to 7726 (SPAM),
+    and report them to the FTC; phones and carriers may offer filtering and blocking. Used by
+    ph-025.
+
+- id: ftc-cloud-storage
+  kind: statement
+  citation: Federal Trade Commission. "Are you really out of Cloud storage or is that message a scam?" Consumer Alert, July 2, 2025.
+  url: https://consumer.ftc.gov/consumer-alerts/2025/07/are-you-really-out-cloud-storage-or-message-scam
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Emails or texts seeming to come from well-known companies say you're out of storage and link
+    to an upgrade page, to steal personal information or install malware. The best clue is that
+    you have no cloud storage with that company. If you do, don't click; check through your
+    account or a number or site you know is real. The alert names real companies; the question
+    uses an invented one. Used by ph-026.
+
+- id: ftc-loan-texts
+  kind: statement
+  citation: Federal Trade Commission. "Can you spot a fake loan text scam?" Consumer Alert, January 20, 2026.
+  url: https://consumer.ftc.gov/consumer-alerts/2026/01/can-you-spot-fake-loan-text-scam
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Unexpected texts say you're preapproved for a large loan (you're not) and that they need your
+    Social Security or bank account number to finish (false). "This is the last step" and "just
+    reply YES" are rush tactics; replying can expose you to identity theft. Don't reply or click;
+    delete; report with the junk option or 7726 (SPAM); talk to someone you trust. Used by ph-027.
+
+- id: cisa-number-matching
+  kind: guideline
+  citation: Cybersecurity and Infrastructure Security Agency. "Implementing Number Matching in MFA Applications." Fact sheet, October 2022.
+  url: https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    MFA fatigue (push bombing): attackers with a password send prompt after prompt until the user
+    approves by accident or out of annoyance. Number matching forces the user to enter numbers
+    from the sign-in screen into the app, so requests can't be approved without that screen, and
+    each sign-in gets new numbers. Not as strong as phishing-resistant MFA, but one of the best
+    interim mitigations. Train users to report unknown or bulk requests; a denied request may mean
+    the password is compromised. Read as the PDF's text (its figures name real products, which
+    the question doesn't). Used by pw-028.
+
+- id: rfc-5737
+  kind: guideline
+  citation: Arkko, J., Cotton, M., and Vegoda, L. "IPv4 Address Blocks Reserved for Documentation." RFC 5737, 2010.
+  url: https://www.rfc-editor.org/rfc/rfc5737
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24 are reserved for use in examples in
+    specifications and other documents. Used by ln-021, so its IP address is a reserved example.
+
+- id: rfc-1034
+  kind: guideline
+  citation: Mockapetris, P. "Domain Names: Concepts and Facilities." RFC 1034 (STD 13), 1987.
+  url: https://www.rfc-editor.org/rfc/rfc1034
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    3.1: the domain name space is a tree; each node has a label; a domain name is printed left to
+    right, from the most specific label to the one nearest the root, separated by dots; a domain
+    consists of the part of the name space at or below its name. 4.2: once an organization
+    controls its zone it can change the data in it and delegate new subzones under it. Used by
+    ln-022 (www is a name under the owner's domain) and ln-023.
+
+- id: rfc-5322
+  kind: guideline
+  citation: Resnick, P., ed. "Internet Message Format." RFC 5322, 2008.
+  url: https://www.rfc-editor.org/rfc/rfc5322
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    3.4.1: an addr-spec is local-part "@" domain; the domain portion identifies the point to which
+    the mail is delivered. 3.4: a mailbox may have an optional display name shown to the user.
+    Used by ln-023.
+
+- id: rfc-5890
+  kind: guideline
+  citation: Klensin, J. "Internationalized Domain Names for Applications (IDNA): Definitions and Document Framework." RFC 5890, 2010.
+  url: https://www.rfc-editor.org/rfc/rfc5890
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    2.3.2.1: a U-label is an IDNA-valid string of Unicode characters including at least one
+    non-ASCII character; an A-label is its ASCII-compatible encoding. 2.3.2.5: the ACE prefix
+    "xn--" appears at the beginning of every A-label. Used by ln-024.
+
+- id: rfc-5894
+  kind: guideline
+  citation: Klensin, J. "Internationalized Domain Names for Applications (IDNA): Background, Explanation, and Rationale." RFC 5894, 2010.
+  url: https://www.rfc-editor.org/rfc/rfc5894
+  checked: 2026-12-23
+  verified: partial
+  notes: >
+    Informational. 4.2: A-labels are "opaque and ugly", and malicious variations on them are not
+    easily detected by users; applications are encouraged to show U-labels by default. 7.6: for
+    look-alike characters there may be no way for a normal, casual user to tell the difference.
+    4.3: IDNA2008 aims to reduce user confusion and fraud from look-alike strings. Marked partial
+    because I read only the first three quarters of the page (section 11, Security
+    Considerations, was not reached). Used by ln-024.
+
+- id: rfc-7489
+  kind: guideline
+  citation: Kucherawy, M., and Zwicky, E., eds. "Domain-based Message Authentication, Reporting, and Conformance (DMARC)." RFC 7489, 2015.
+  url: https://www.rfc-editor.org/rfc/rfc7489
+  checked: 2026-12-23
+  verified: partial
+  notes: >
+    Informational. 3.1: the From field is what end users use to identify a message's source and
+    is a prime target for abuse; DMARC requires it to align with an authenticated identifier (SPF
+    or DKIM). 2.4: DMARC does not address look-alike domain names or abuse of the display name.
+    6.3: a domain owner can publish policy "none", requesting no specific action. Marked partial
+    because I read the first half of the page (not section 12, Security Considerations). Used by
+    ln-027.
+
+- id: cisa-dotgov
+  kind: statement
+  citation: Cybersecurity and Infrastructure Security Agency. ".gov Top-Level Domain." Service page.
+  url: https://www.cisa.gov/resources-tools/services/gov-top-level-domain
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Undated, not marked archived. CISA ensures that only official U.S.-based governments can get
+    a .gov domain (federal agencies, states, territories, tribes and local governments); a .gov
+    website belongs to an official government organization in the United States; share sensitive
+    information only on official, secure websites. Used by ln-025.
+
+- id: cisa-user-account-control
+  kind: guideline
+  citation: Cybersecurity and Infrastructure Security Agency. "Implement User Account Control to Protect Your Personal Computer." Project Upskill, Topic 1.0.
+  url: https://www.cisa.gov/resources-tools/training/implement-user-account-control-protect-your-personal-computer
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Undated, not marked archived. The account made at setup is usually an administrator account
+    with full control; most users don't need one for day-to-day tasks such as browsing the web or
+    checking email; threat actors can use administrative privileges to bypass or disable security
+    functions and take over the device. Use a standard user account for general tasks, and
+    downgrade an everyday administrator account; installing programs then asks for the
+    administrator password. Used by up-020.
+
+- id: cisa-vet-technologies
+  kind: guideline
+  citation: Cybersecurity and Infrastructure Security Agency. "Vet Technologies Before Adding Them to Your Network." Project Upskill, Topic 1.4.
+  url: https://www.cisa.gov/resources-tools/training/vet-technologies-adding-them-your-network
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Undated (cites 2023 events), not marked archived. Don't download an app or add a product
+    without evaluating it: its added value, who makes it, its security profile, whether the vendor
+    has an acceptable privacy policy, whether you can adjust its settings, and whether it gets
+    regular security updates. Don't add products that provide limited value. It doesn't mention
+    browser-extension permissions as such. Used by up-021.
+
+- id: cisa-https-tips
+  kind: guideline
+  citation: 'Cybersecurity and Infrastructure Security Agency. "Tips to Stay Safe while Surfing the Web, Part 2: Accessing Websites Securely." Training resource.'
+  url: https://www.cisa.gov/resources-tools/training/tips-stay-safe-while-surfing-web-part-2-accessing-websites-securely
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Undated, not marked archived. Only access websites that use HTTPS; change the browser setting
+    to allow only HTTPS connections, after which it warns and asks before opening an HTTP site;
+    don't override browser warnings that discourage you from going to an HTTP site. Check URLs for
+    slight misspellings or incorrect domain endings. Used by up-022.
+
+- id: ftc-scammed
+  kind: guideline
+  citation: Federal Trade Commission. "What To Do if You Were Scammed." Consumer Advice, June 2026.
+  url: https://consumer.ftc.gov/articles/what-do-if-you-were-scammed
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    If you gave a scammer access to your computer: update your security software, run a scan and
+    delete anything it flags, change your passwords and turn on two-factor authentication. If you
+    paid with a payment app: report it to the app immediately and ask them to reverse the payment.
+    Wire transfer: report it to the wire company immediately, say a scammer tricked you, ask for a
+    refund. Then report to the FTC. (The page names real payment brands; questions don't.) Used by
+    up-024 and rr-026.
+
+- id: cisa-protect-data
+  kind: guideline
+  citation: Cybersecurity and Infrastructure Security Agency. "How to Protect the Data that is Stored on Your Devices." Project Upskill, Topic 3.0.
+  url: https://www.cisa.gov/resources-tools/training/how-protect-data-stored-your-devices
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Undated, not marked archived. Encrypt your computer, mobile device, drives and files; system
+    encryption protects the whole drive, including the OS, and locks the device until a passphrase
+    or password is entered. Start encrypting only after backing up your data; have a safe method
+    for storing any recovery keys. Don't leave a backup drive connected when not backing up. Used
+    by up-025.
+
+- id: ftc-medical-id-theft
+  kind: guideline
+  citation: Federal Trade Commission. "What To Know About Medical Identity Theft." Consumer Advice, September 2024.
+  url: https://consumer.ftc.gov/articles/what-know-about-medical-identity-theft
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Signs: bills or explanation of benefits statements for services you didn't get; collector
+    calls about medical debt you don't owe; unfamiliar medical collections on your credit report;
+    a notice that you've hit a benefit limit. Steps: contact each provider and insurer involved;
+    get copies of your records; send a written report of errors with a copy of the wrong entry;
+    check credit reports; make a recovery plan with the FTC. Used by rr-020.
+
+- id: ftc-child-id-theft
+  kind: guideline
+  citation: Federal Trade Commission. "How To Protect Your Child From Identity Theft." Consumer Advice, October 2024.
+  url: https://consumer.ftc.gov/articles/how-protect-your-child-identity-theft
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Warning signs include someone contacting you about your child's overdue bill on an account you
+    didn't open. A child under 18 generally won't have a credit report; ask the three bureaus for a
+    manual search on the child's Social Security number. For a child under 16, request a free
+    credit freeze, which lasts until you ask to remove it. Used by rr-021.
+
+- id: ftc-do-not-call
+  kind: guideline
+  citation: Federal Trade Commission. "National Do Not Call Registry FAQs." Consumer Advice.
+  url: https://consumer.ftc.gov/articles/national-do-not-call-registry-faqs
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    The Registry targets sales calls from real companies that follow the law; it doesn't block
+    calls, so it won't stop scammers making illegal calls. Political, charitable, debt collection,
+    purely informational and survey calls are still allowed (without a sales pitch), as are
+    companies you recently did business with. Registration never expires. Look into call-blocking
+    and call-labeling services. Used by rr-023.
+
+- id: ftc-fake-endorsements
+  kind: statement
+  citation: Federal Trade Commission. "Did a celebrity really endorse THAT? Maybe not." Consumer Alert, April 24, 2024.
+  url: https://consumer.ftc.gov/consumer-alerts/2024/04/did-celebrity-really-endorse-maybe-not
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Scammers use fake celebrity and influencer testimonials and endorsements, with doctored video
+    and audio that seems real, for products and "can't-miss money-making opportunities". Search
+    the person's name, the company or product, and "scam" or "fake"; scammers want you to act
+    fast; investments always involve risk. The alert names no celebrities. Used by rr-024.
+
+- id: ftc-debt-collectors
+  kind: guideline
+  citation: Federal Trade Commission. "Fake and Abusive Debt Collectors." Consumer Advice, June 2023.
+  url: https://consumer.ftc.gov/articles/fake-abusive-debt-collectors
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    A caller may be a fake collector if they want you to repay a debt you don't recognize, refuse
+    to give a mailing address or phone number, or threaten to report you to law enforcement or have
+    you arrested. Collectors can't say they'll have you arrested. They must give validation
+    information: their name and mailing address, the creditor, the amount, and what to do if you
+    think the debt isn't yours; dispute in writing within 30 days. Used by rr-025.
+
+- id: owasp-mass-assignment
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "Mass Assignment Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Frameworks that bind request parameters to objects let attackers add parameters the developer
+    never intended (its example: isAdmin on a registration request). Also called autobinding or
+    object injection. Use data transfer objects with only user-editable fields, or explicitly
+    allow-list bindable fields; a block-list leaves new or overlooked sensitive fields bindable.
+    Used by dv-022.
+
+- id: owasp-ssrf
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "Server Side Request Forgery Prevention Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    SSRF abuses an application to reach the internal or external network or the machine itself,
+    including internal services users can't reach and cloud metadata services, often to steal
+    credentials and access tokens. Match the host against an allow-list and build the request
+    yourself; disable redirect following; don't accept full URLs from users where avoidable;
+    deny-lists are bypass-prone; network segmentation is highly recommended. Used by dv-023.
+
+- id: owasp-clickjacking
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "Clickjacking Defense Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Clickjacking (UI redress) uses framed pages to trick users. Content-Security-Policy
+    frame-ancestors 'none' prevents any domain from framing the content; X-Frame-Options DENY or
+    SAMEORIGIN is the older header. JavaScript frame-busters can be defeated in several published
+    ways, so header defenses come first. SameSite cookies help but shouldn't be the only measure.
+    Used by dv-024.
+
+- id: owasp-html5
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "HTML5 Security Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Local storage: avoid storing sensitive information; do not store session identifiers there,
+    since the data is always accessible by JavaScript and one XSS flaw can steal all of it;
+    cookies can mitigate this with the HttpOnly flag. Used by dv-025.
+
+- id: owasp-command-injection
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "OS Command Injection Defense Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Command injection happens when software builds a system command from externally influenced
+    input. Primary defense: avoid calling OS commands directly; use built-in library functions.
+    Otherwise use structured mechanisms that separate data from command, with allow-list
+    validation of commands and arguments; escaping alone isn't enough. Run with the lowest
+    privileges needed. Used by dv-026.
+
+- id: owasp-jwt
+  kind: guideline
+  citation: OWASP Cheat Sheet Series. "JSON Web Token Cheat Sheet."
+  url: https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    The payload is only base64url encoded, not encrypted, so anyone who obtains the token can read
+    every claim; TLS protects it in transit, but claims can be exposed elsewhere, such as browser
+    storage. Omit privacy-sensitive data, or keep it server-side behind an opaque reference token.
+    Make sure "alg":"none" is not accepted by your parser. Used by dv-027.
+
+- id: owasp-top10-2025-a02
+  kind: guideline
+  citation: 'OWASP Foundation. "A02:2025 Security Misconfiguration." OWASP Top 10:2025.'
+  url: https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Vulnerable when unnecessary features are enabled or installed, default accounts and passwords
+    are unchanged, or error handling reveals stack traces. Scenario 1: sample applications left on
+    a production server, one an admin console with unchanged default accounts, used to take over.
+    Prevention: a repeatable, automated hardening process; a minimal platform without unnecessary
+    features, components or samples. Used by dv-028.

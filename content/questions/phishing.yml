@@ -570,7 +570,8 @@
     pay anyone to get paid or to get a job.
   sources: [ftc-task-scams]
   moral: A job that needs your money to pay you is a scam.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-022
   type: phishing
@@ -593,7 +594,8 @@
     number on your bill or the company's website.
   sources: [ftc-utility-scams]
   moral: A shutoff that only a gift card can stop is a scam.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-023
   type: phishing
@@ -613,7 +615,8 @@
     decide what's real.
   sources: [ftc-student-loans]
   moral: Help with federal student loans is free.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-024
   type: phishing
@@ -640,7 +643,8 @@
     the address to see whether the same home is advertised under other names.
   sources: [ftc-rental-scams]
   moral: See the home before you send a cent.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-025
   type: phishing
@@ -673,7 +677,8 @@
       is: true
   sources: [ftc-own-number, ftc-spam-texts]
   moral: Your own number on a text proves nothing.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-026
   type: phishing
@@ -707,7 +712,8 @@
       is: true
   sources: [ftc-cloud-storage]
   moral: A warning about an account you don't have is a phish.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ph-027
   type: phishing
@@ -734,4 +740,5 @@
     (SPAM), and talk it over with someone you trust.
   sources: [ftc-loan-texts]
   moral: A loan you never asked for is bait.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

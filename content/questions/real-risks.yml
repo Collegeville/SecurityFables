@@ -421,7 +421,8 @@
     debts you don't recognize.
   sources: [ftc-medical-id-theft]
   moral: A bill for care you never got is a warning, not a typo.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-021
   type: real-risks
@@ -441,7 +442,8 @@
     request a free credit freeze, which stays in place until you ask to remove it.
   sources: [ftc-child-id-theft]
   moral: A child's clean record is worth protecting too.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-022
   type: real-risks
@@ -462,7 +464,8 @@
     report.
   sources: [ftc-credit-freeze]
   moral: One call places a fraud alert at all three bureaus.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-023
   type: real-risks
@@ -482,7 +485,8 @@
     the FTC suggests looking into call-blocking and call-labeling services.
   sources: [ftc-do-not-call]
   moral: The Registry stops honest sellers; call blocking handles the rest.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-024
   type: real-risks
@@ -506,7 +510,8 @@
     returns.
   sources: [ftc-fake-endorsements, ftc-crypto]
   moral: A famous face in a video can be borrowed.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-025
   type: real-risks
@@ -530,7 +535,8 @@
     writing within 30 days.
   sources: [ftc-debt-collectors]
   moral: A debt collector can't threaten you with arrest.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: rr-026
   type: real-risks
@@ -550,4 +556,5 @@
     anyone who wants a fee up front to recover your money is another scammer.
   sources: [ftc-scammed, ftc-recovery]
   moral: Report a scam payment at once; it may still be reversed.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

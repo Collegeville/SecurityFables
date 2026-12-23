@@ -496,7 +496,8 @@
     new or overlooked sensitive field stays bindable.
   sources: [owasp-mass-assignment]
   moral: Bind only the fields users are allowed to set.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-023
   type: developers
@@ -520,7 +521,8 @@
     around, and network segmentation is highly recommended.
   sources: [owasp-ssrf]
   moral: A server that fetches any address works for whoever supplies it.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-024
   type: developers
@@ -544,7 +546,8 @@
     shouldn't be the only measure.
   sources: [owasp-clickjacking]
   moral: Tell the browser in a header not to frame your page.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-025
   type: developers
@@ -565,7 +568,8 @@
     sessionStorage, and to use HttpOnly, Secure, SameSite cookies instead.
   sources: [owasp-html5, owasp-session]
   moral: Keep session tokens where page scripts can't reach them.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-026
   type: developers
@@ -587,7 +591,8 @@
     arguments; escaping alone isn't enough. Run with the lowest privileges the task needs.
   sources: [owasp-command-injection]
   moral: Don't hand user text to a shell.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-027
   type: developers
@@ -607,7 +612,8 @@
     token. The cheat sheet also says your parser must not accept tokens whose algorithm is "none".
   sources: [owasp-jwt]
   moral: A signature proves who made a token; it doesn't hide what's inside.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: dv-028
   type: developers
@@ -630,4 +636,5 @@
     without unnecessary features or samples, and a repeatable, automated hardening process.
   sources: [owasp-top10-2025-a02]
   moral: What ships by default comes out before go-live.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

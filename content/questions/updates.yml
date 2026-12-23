@@ -462,7 +462,8 @@
     programs, and you can still use administrator rights for jobs like updating the system.
   sources: [cisa-user-account-control]
   moral: Browse as a standard user; be administrator only when you must.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-021
   type: updates
@@ -484,7 +485,8 @@
     value. An extension can act in your browser from the moment it's installed.
   sources: [cisa-browser-tips, cisa-vet-technologies]
   moral: Vet an extension before it goes in your browser.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-022
   type: updates
@@ -505,7 +507,8 @@
     warnings. And https alone only means the connection is encrypted, not that the shop is honest.
   sources: [cisa-https-tips, ftc-public-wifi]
   moral: When the browser says the connection isn't secure, believe it.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-023
   type: updates
@@ -527,7 +530,8 @@
     software up to date. A strong password is good, but it can't make outdated encryption safe.
   sources: [ftc-home-wifi]
   moral: WEP is outdated; use WPA3 or WPA2.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-024
   type: updates
@@ -549,7 +553,8 @@
     access, and the FTC warns not to use a phone number a scammer gave you.
   sources: [ftc-scammed, ftc-tech-support]
   moral: After a stranger has been in your computer, scan it and change your passwords.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-025
   type: updates
@@ -571,7 +576,8 @@
     can't help you get in.
   sources: [cisa-protect-data]
   moral: Back up first, and keep the recovery key apart from the laptop.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: up-026
   type: updates
@@ -593,4 +599,5 @@
     finish.
   sources: [cisa-browser-tips]
   moral: An update waiting for a restart isn't protecting you yet.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

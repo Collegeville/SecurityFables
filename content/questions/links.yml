@@ -707,7 +707,8 @@
       is: false
   sources: [rfc-3986, rfc-5737, cisa-phishing]
   moral: A bare number where the name should be is nobody you know.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-022
   type: links
@@ -727,7 +728,8 @@
     the end: www.northbank-secure.example still belongs to northbank-secure.example.
   sources: [rfc-1034]
   moral: www is optional; the name at the end is what counts.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-023
   type: links
@@ -765,7 +767,8 @@
       is: false
   sources: [rfc-5322, rfc-1034, cisa-phishing]
   moral: Read an email address from the right, starting after the @.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-024
   type: links
@@ -804,7 +807,8 @@
       is: false
   sources: [rfc-5890, rfc-5894, cisa-phishing]
   moral: xn-- in an address means letters that only look familiar.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-025
   type: links
@@ -835,7 +839,8 @@
       is: true
   sources: [cisa-dotgov, ftc-student-loans, ftc-public-wifi]
   moral: Real U.S. government sites end in .gov.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-026
   type: links
@@ -869,7 +874,8 @@
       is: true
   sources: [rfc-3986]
   moral: A colon and a number after the name don't move you to another site.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH
 
 - id: ln-027
   type: links
@@ -890,4 +896,5 @@
     if a message might be real, contact the company through a site or number you find yourself.
   sources: [rfc-7489, cisa-phishing]
   moral: A From line is a claim, not a proof.
-  review: draft
+  review: reviewed
+  reviewed_by: MAH

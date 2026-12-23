@@ -541,3 +541,204 @@
   moral: Help that costs a fee up front is the second scam.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 5: drafts for Mike's review (2026-12-23).
+
+- id: ph-021
+  type: phishing
+  style: spot-the-flaw
+  prompt: >
+    A stranger texted you about a remote job rating products in an app. A week in, the app shows
+    1,800 in commissions, and it once paid you 15. Then this message arrives from your "task coach".
+  scene:
+    kind: text
+    from: "Task Coach (chat app)"
+    body: "Great work! You've reached Gold level. To unlock your next set of tasks and withdraw your 1,800, deposit 500 in cryptocurrency today."
+  ask: What gives it away?
+  choices:
+    - text: "Paying to get paid: a real job never asks you to deposit money to unlock work or earnings. The earnings on screen are fake, so deposit nothing."
+      best: true
+    - text: "Nothing; the app already paid you once, so the earnings are real."
+    - text: "Only that it wants cryptocurrency; a bank transfer would be fine."
+    - text: "Nothing, as long as you deposit no more than you can withdraw the same day."
+  research_shows: >
+    The FTC describes task scams, or gamified job scams. An unexpected message offers "work" such
+    as rating or boosting products in an app, and the app shows growing commissions. They're fake,
+    but the scammers may pay you a little, usually 5 to 20, to gain your trust. Then they tell you
+    to deposit your own money, usually in crypto, to unlock the next tasks and get your earnings
+    out. Even if you deposit, you won't get the fake earnings, and your real money is gone. Never
+    pay anyone to get paid or to get a job.
+  sources: [ftc-task-scams]
+  moral: A job that needs your money to pay you is a scam.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ph-022
+  type: phishing
+  style: scene
+  prompt: >
+    On a cold afternoon, a caller says he's from Ridgeline Power, your electric company. Your bill
+    is past due, he says, and a crew will cut your power in 30 minutes unless you pay now, by
+    payment app or gift card. He offers to stay on the line while you pay.
+  choices:
+    - text: "Hang up and call the number on your bill; your utility won't demand immediate payment, or payment by gift card or payment app."
+      best: true
+    - text: "Pay; it's cheaper than losing power in the cold."
+    - text: "Pay by payment app instead of gift card, since that's easier to trace."
+    - text: "Ask him to read out your account number to prove he's real, then pay."
+  research_shows: >
+    The FTC warns that utility impostors threaten to shut off your gas, electric or water service
+    if you don't pay them immediately. They insist on wire transfers, cryptocurrency, payment apps
+    or gift cards, and your utility company won't ask you to pay any of those ways, or demand
+    immediate payment to avoid a same-day shutoff. Hang up, and check your account using the
+    number on your bill or the company's website.
+  sources: [ftc-utility-scams]
+  moral: A shutoff that only a gift card can stop is a scam.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ph-023
+  type: phishing
+  style: assumption-check
+  prompt: "Paying a company a fee up front is the fastest way to get help with federal student loans."
+  choices:
+    - text: "No. You don't have to pay for help with your student loans: help from the federal student aid office and your loan servicer is free, and an up-front fee is a warning sign."
+      best: true
+    - text: "Yes. The government's own process is too slow without a paid helper."
+    - text: "Yes, if the company's website shows a government seal."
+    - text: "No. Federal student loans can't be changed or forgiven in any way."
+  research_shows: >
+    The FTC says you don't have to pay for help managing your student loans. Free help is
+    available from the federal student aid website, and people with private loans can go directly
+    to their loan servicer. Its advice: never pay an up-front fee, never share your FSA ID (the
+    sign-in for your federal student aid account), and don't rely on government seals or logos to
+    decide what's real.
+  sources: [ftc-student-loans]
+  moral: Help with federal student loans is free.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ph-024
+  type: phishing
+  style: scene
+  prompt: >
+    You're looking for an apartment. One listing offers a two-bedroom for far less than anything
+    else nearby. You email the owner, and this reply arrives.
+  scene:
+    kind: email
+    from: "Pat Rowan <pat-rowan-rentals@freemail.example>"
+    subject: "Re: Apartment on Elm Street"
+    body: "I'm working overseas, so I can't show you the place, and many people want it. Wire the deposit and first month's rent today and I'll mail you the keys."
+  choices:
+    - text: "Don't send anything. Rent far below others nearby, an owner out of the country, pressure and a wire request all point to a rental scam. See the place before you pay."
+      best: true
+    - text: "Wire the deposit to hold it; you can see the place when the keys arrive."
+    - text: "Pay by gift card instead of a wire, since gift cards are easier to track."
+    - text: "Ask for a photo of the owner's ID, then wire the money."
+  research_shows: >
+    The FTC lists the signs of a rental listing scam: someone who insists you can pay only by wire
+    transfer (gift cards and cryptocurrency are red flags too), an owner who says they're out of
+    the country, pressure to decide fast, and rent a lot cheaper than most in the area. Look at
+    the place before you sign or pay, in person, through someone you trust or by video, and search
+    the address to see whether the same home is advertised under other names.
+  sources: [ftc-rental-scams]
+  moral: See the home before you send a cent.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ph-025
+  type: phishing
+  style: scene
+  prompt: >
+    This text arrives. The sender shown is your own phone number.
+  scene:
+    kind: text
+    from: "Your own number"
+    body: "Thanks for paying your bill this month! As a thank-you, here's a little gift for you:"
+    links:
+      - text: "https://bill-rewards.example/gift"
+        href: "https://bill-rewards.example/gift"
+  choices:
+    - text: "Don't tap the link; the sender's number is faked. Report it as junk in your messaging app, or forward it to 7726 (SPAM), then delete it."
+      best: true
+    - text: "Tap the link; it came from your own number, so it must be safe."
+    - text: "Reply to ask who sent it."
+    - text: "Keep it in case the gift is real; your phone probably has a glitch."
+  research_shows: >
+    The FTC says a text from your own number is a scam: the scammers have changed (spoofed) the
+    caller ID to look as if you're messaging yourself. One version thanks you for paying your bill
+    and offers a gift through a link. Don't click: it could expose you to scams or malware, or get
+    your number added to lists sold to other scammers. Report it with your messaging app's junk or
+    spam option, or copy it and forward it to 7726 (SPAM), and report it to the FTC. The link here
+    opens bill-rewards.example.
+  link_claims:
+    - link: 1
+      host: bill-rewards.example
+      is: true
+  sources: [ftc-own-number, ftc-spam-texts]
+  moral: Your own number on a text proves nothing.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ph-026
+  type: phishing
+  style: spot-the-flaw
+  prompt: >
+    You've never had an account with Skyvault, a cloud storage company. This email arrives.
+  scene:
+    kind: email
+    from: "Skyvault Storage <storage@skyvault-account.example>"
+    subject: "Your storage is full"
+    body: "You're out of storage, and your photos will stop backing up. Upgrade today to keep your photos and files safe."
+    links:
+      - text: "Upgrade storage"
+        href: "https://skyvault-account.example/upgrade"
+  ask: What is the best clue?
+  choices:
+    - text: "You don't have a Skyvault account. A storage warning from a company you don't use is phishing; don't use the link."
+      best: true
+    - text: "Nothing; running out of storage is common."
+    - text: "Only that it doesn't say how much storage you've used."
+    - text: "Nothing, as long as the upgrade page uses https."
+  research_shows: >
+    The FTC describes emails and texts that seem to come from well-known companies saying you're
+    out of cloud storage, with a link to upgrade. The aim is to steal your personal information or
+    install malware. The best clue: you don't have cloud storage with that company. If you do use
+    the service, don't click; log in to your account the usual way, or use a number or website you
+    know is real, to check whether you need more space.
+  link_claims:
+    - link: 1
+      host: skyvault-account.example
+      is: true
+  sources: [ftc-cloud-storage]
+  moral: A warning about an account you don't have is a phish.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ph-027
+  type: phishing
+  style: spot-the-flaw
+  prompt: >
+    You haven't applied for a loan. This text arrives.
+  scene:
+    kind: text
+    from: "+1 555 0151"
+    body: "Good news! You're preapproved for a 25,000 personal loan. This is the last step: just reply YES with your Social Security number and bank account number to get your funds today."
+  ask: What gives it away?
+  choices:
+    - text: "A loan you never applied for, a 'preapproval', a 'last step' rush, and a request for your Social Security and bank numbers by text. Don't reply; delete it and report it."
+      best: true
+    - text: "Nothing; replying YES only confirms you want the money."
+    - text: "Only that the amount is large; a smaller offer would be fine."
+    - text: "Nothing, as long as you send the bank number but not the Social Security number."
+  research_shows: >
+    The FTC warns about unexpected texts saying you're preapproved for a large loan. You're not,
+    and the claim that they need your Social Security or bank account number to finish an
+    application is false too. Lines like "This is the last step" and "just reply YES" are there to
+    rush you, and a reply can expose your information to identity theft. Don't reply or click
+    links: delete the text, report it with your phone's junk option or by forwarding it to 7726
+    (SPAM), and talk it over with someone you trust.
+  sources: [ftc-loan-texts]
+  moral: A loan you never asked for is bait.
+  review: reviewed
+  reviewed_by: MAH

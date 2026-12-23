@@ -670,3 +670,231 @@
   moral: The ending is part of the name.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 5: drafts for Mike's review (2026-12-23).
+
+- id: ln-021
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    North Bank's website is northbank.example. This text arrives.
+  scene:
+    kind: text
+    from: "+1 555 0177"
+    body: "North Bank: a new payee was added to your account. If this wasn't you, sign in now to cancel:"
+    links:
+      - text: "https://203.0.113.45/northbank/login"
+        href: "https://203.0.113.45/northbank/login"
+  ask: Which site does the link really open?
+  choices:
+    - text: "A computer known only by the number 203.0.113.45. northbank.example isn't the host, and nothing in the number ties it to the bank."
+      best: true
+    - text: "northbank.example, since the path says northbank."
+    - text: "The bank's own private server, which is why it uses a number."
+    - text: "It can't be told from the address."
+  research_shows: >
+    In a web address, the host can be a registered name or an IP address written as four numbers
+    with dots between them (RFC 3986). Here the host is 203.0.113.45, and "northbank" appears only
+    in the path after it, which doesn't change where the link goes. Nothing in the address says
+    whose computer that is, so check your account by going to northbank.example yourself. (The
+    number comes from a block reserved for examples, RFC 5737.)
+  link_claims:
+    - link: 1
+      host: 203.0.113.45
+      is: true
+    - link: 1
+      host: northbank.example
+      is: false
+  sources: [rfc-3986, rfc-5737, cisa-phishing]
+  moral: A bare number where the name should be is nobody you know.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ln-022
+  type: links
+  style: assumption-check
+  prompt: "A real company's web address always starts with www, so an address without it is fake."
+  choices:
+    - text: "No. www is just a name the owner may or may not use: northbank.example and www.northbank.example both belong to whoever controls northbank.example. Check the name at the end."
+      best: true
+    - text: "Yes. Only sites that start with www are registered."
+    - text: "Yes, and any address that starts with www is safe."
+    - text: "No, but an address with www is always a different site from the one without it."
+  research_shows: >
+    Domain names are read as labels separated by dots, the most specific first (RFC 1034). A domain
+    includes every name at or below it, and the organization that controls a domain decides what
+    names exist beneath it. So www.northbank.example is a name inside northbank.example, set up by
+    its owner, and many sites answer with or without it. What matters is the registered name at
+    the end: www.northbank-secure.example still belongs to northbank-secure.example.
+  sources: [rfc-1034]
+  moral: www is optional; the name at the end is what counts.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ln-023
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    North Bank's website is northbank.example. Look at the address this email comes from.
+  scene:
+    kind: email
+    from: "North Bank <alerts@northbank.example.notice-center.example>"
+    subject: "Action needed: confirm your details"
+    body: "To keep your account active, confirm your details by Friday."
+    links:
+      - text: "Confirm details"
+        href: "https://northbank.example.notice-center.example/confirm"
+  ask: Whose address is it?
+  choices:
+    - text: "notice-center.example's. The domain is everything after the @, read from the right, so northbank.example is only a name inside notice-center.example."
+      best: true
+    - text: "North Bank's, since the part after the @ begins with northbank.example."
+    - text: "North Bank's, since the bank's name appears before the address."
+    - text: "It can't be told from the address."
+  research_shows: >
+    An email address is a local part, an @, and a domain, which says where the mail is delivered
+    (RFC 5322). Domain names put the most specific label first and the one nearest the root last,
+    and whoever controls a domain decides the names beneath it (RFC 1034). In
+    northbank.example.notice-center.example, the registered name at the end is
+    notice-center.example, and its owner can put anything in front of it, including the bank's
+    name. The link opens the same place.
+  link_claims:
+    - link: 1
+      host: northbank.example.notice-center.example
+      is: true
+    - link: 1
+      host: northbank.example
+      is: false
+  sources: [rfc-5322, rfc-1034, cisa-phishing]
+  moral: Read an email address from the right, starting after the @.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ln-024
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    North Bank's website is northbank.example. This email's button looks ordinary, but when you
+    check where it really goes, you see the address at the bottom.
+  scene:
+    kind: email
+    from: "North Bank <service@northbank-payments.example>"
+    subject: "Please review a paused payment"
+    body: "We paused a payment from your account. Sign in to review it."
+    links:
+      - text: "Sign in to North Bank"
+        href: "https://xn--nrthbank-nbh.example/signin"
+  ask: Which site does the link really open?
+  choices:
+    - text: "Not northbank.example. A name starting xn-- is the coded form of one with letters from outside the plain English alphabet, here one that can look like northbank."
+      best: true
+    - text: "northbank.example; xn-- is a security prefix banks add."
+    - text: "northbank.example, since the button says North Bank."
+    - text: "It can't be told from the address."
+  research_shows: >
+    Domain names can use letters from many alphabets. In the coded form computers use, every such
+    name begins with xn-- (RFC 5890). Some letters in other alphabets look just like English ones;
+    the standards note that a casual user may have no way to tell look-alike characters apart, and
+    that malicious variations aren't easily spotted (RFC 5894). northbank.example uses only plain
+    letters, so xn--nrthbank-nbh.example is a different name: here an o from another alphabet
+    stands in for the o.
+  link_claims:
+    - link: 1
+      host: xn--nrthbank-nbh.example
+      is: true
+    - link: 1
+      host: northbank.example
+      is: false
+  sources: [rfc-5890, rfc-5894, cisa-phishing]
+  moral: xn-- in an address means letters that only look familiar.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ln-025
+  type: links
+  style: scene
+  prompt: >
+    You need to renew your U.S. passport, and you search for how. One result opens this page, with
+    an eagle seal at the top.
+  scene:
+    kind: page
+    url: "https://passport-renewal-center.example/apply"
+    title: "Official Passport Renewal Center"
+    body: "Fast-track your renewal online. Service fee: 89, plus the government fee."
+  choices:
+    - text: "Be wary: U.S. government sites end in .gov, which only government organizations can get, and this one doesn't. A seal proves nothing; apply through the government's own site."
+      best: true
+    - text: "It's official, since it shows a government seal."
+    - text: "It's official, since it uses https."
+    - text: "It's official, since it came up in a search."
+  research_shows: >
+    CISA, which runs the .gov domain, says only official U.S.-based governments can get a .gov
+    address, so a .gov website belongs to an official government organization in the United
+    States. This page is at passport-renewal-center.example. The FTC says not to rely on government
+    seals or logos to decide what's real, and https only means the connection is encrypted, not
+    that the site is who it claims to be.
+  link_claims:
+    - link: page
+      host: passport-renewal-center.example
+      is: true
+  sources: [cisa-dotgov, ftc-student-loans, ftc-public-wifi]
+  moral: Real U.S. government sites end in .gov.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ln-026
+  type: links
+  style: spot-the-flaw
+  prompt: >
+    North Bank's website is northbank.example. You asked for your yearly tax statement, and this
+    email arrives. Its link has a colon and a number after the bank's name.
+  scene:
+    kind: email
+    from: "North Bank <statements@northbank.example>"
+    subject: "Your tax statement is ready"
+    body: "The yearly tax statement you asked for is ready."
+    links:
+      - text: "View statement"
+        href: "https://northbank.example:8443/statements"
+  ask: Which site does the link really open?
+  choices:
+    - text: "northbank.example. The :8443 is a port number, which picks a service on the same host; it doesn't change which site opens."
+      best: true
+    - text: "A different site called 8443."
+    - text: "A separate site named northbank.example:8443, which anyone could register."
+    - text: "It can't be told from the address."
+  research_shows: >
+    In a web address, an optional port number can follow the host, set off by a single colon (RFC
+    3986). The host here is still northbank.example; the port only says which service on that host
+    to connect to, so it doesn't change who owns the address. Going to the bank's site yourself is
+    always fine too.
+  link_claims:
+    - link: 1
+      host: northbank.example
+      is: true
+  sources: [rfc-3986]
+  moral: A colon and a number after the name don't move you to another site.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: ln-027
+  type: links
+  style: assumption-check
+  prompt: "If an email's From line shows your bank's exact address, the email really came from your bank."
+  choices:
+    - text: "No. The From line is a favorite target for forgery, and mail checks don't catch every fake. Judge an email by what it asks, and go to the bank's site yourself."
+      best: true
+    - text: "Yes. Email systems verify every From line before delivering a message."
+    - text: "Yes, as long as the name shown is the bank's too."
+    - text: "No. Real banks never send email."
+  research_shows: >
+    The standard for DMARC, a way for domain owners to publish rules for checking mail sent in
+    their name, notes that the From line is what people use to identify a message's source, which
+    makes it a prime target for abuse. DMARC lets receiving systems check that the From address
+    matches authenticated senders, but a domain owner may publish a policy that asks for no action,
+    and DMARC doesn't deal with look-alike domains or display names (RFC 7489). CISA's advice:
+    if a message might be real, contact the company through a site or number you find yourself.
+  sources: [rfc-7489, cisa-phishing]
+  moral: A From line is a claim, not a proof.
+  review: reviewed
+  reviewed_by: MAH

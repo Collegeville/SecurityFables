@@ -397,3 +397,164 @@
   moral: Your credit reports are free to check, every week.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 5: drafts for Mike's review (2026-12-23).
+
+- id: rr-020
+  type: real-risks
+  style: scene
+  prompt: >
+    Your health insurer sends an explanation of benefits for a hospital visit and a scan last
+    month. You weren't at that hospital and have never had that scan.
+  choices:
+    - text: "It's a sign of medical identity theft. Contact the insurer and the hospital, get copies of your records and report the errors in writing, and check your credit reports."
+      best: true
+    - text: "Ignore it; if the insurer paid, it costs you nothing."
+    - text: "It's surely a typo; wait and see whether it happens again."
+    - text: "Pay the hospital's share so it doesn't go to collections."
+  research_shows: >
+    The FTC lists bills or explanation of benefits statements for services you didn't get as a sign
+    someone is using your medical information; so is a notice that you've reached a benefit limit
+    you didn't expect. Its steps: contact each doctor, hospital, pharmacy, lab and insurer where the
+    thief may have used your information; get copies of your medical records; send a written
+    report of any errors, with a copy of the wrong entry; and check your credit reports for medical
+    debts you don't recognize.
+  sources: [ftc-medical-id-theft]
+  moral: A bill for care you never got is a warning, not a typo.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: rr-021
+  type: real-risks
+  style: assumption-check
+  prompt: "Children can't be victims of identity theft, because they don't have credit yet."
+  choices:
+    - text: "No. Someone can open accounts with a child's information. A parent can ask the credit bureaus to check, and for a child under 16, request a free credit freeze."
+      best: true
+    - text: "Yes. Credit bureaus reject any application that uses a child's information."
+    - text: "Yes, so there's no point checking until they turn 18."
+    - text: "No, but nothing can be done about it until the child is an adult."
+  research_shows: >
+    The FTC's guide to protecting children from identity theft lists warning signs such as someone
+    contacting you about your child's overdue bill for an account you didn't open. A child under 18
+    generally won't have a credit report, so you can ask the three nationwide credit bureaus for a
+    manual search for your child's Social Security number. If your child is under 16, you can
+    request a free credit freeze, which stays in place until you ask to remove it.
+  sources: [ftc-child-id-theft]
+  moral: A child's clean record is worth protecting too.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: rr-022
+  type: real-risks
+  style: assumption-check
+  prompt: "To place a fraud alert after your wallet is stolen, you must contact all three credit bureaus separately and pay a fee at each."
+  choices:
+    - text: "No. Contact any one of the three, and it must tell the other two. A fraud alert is free, lasts a year, and can be renewed."
+      best: true
+    - text: "Yes, and the fee is refunded only if fraud is proven."
+    - text: "Yes; that's why most people pay for a monitoring service instead."
+    - text: "No. A fraud alert is placed automatically when you report a stolen wallet anywhere."
+  research_shows: >
+    The FTC explains that you place an initial fraud alert by contacting one of the three
+    nationwide credit bureaus, and the bureau you contact must tell the other two. Fraud alerts
+    are free. An initial alert lasts one year and can be renewed; an extended alert, for identity
+    theft victims, lasts seven years. A fraud alert asks lenders to verify your identity before
+    granting credit, but unlike a credit freeze, it doesn't stop businesses from seeing your
+    report.
+  sources: [ftc-credit-freeze]
+  moral: One call places a fraud alert at all three bureaus.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: rr-023
+  type: real-risks
+  style: assumption-check
+  prompt: "Once your number is on the National Do Not Call Registry, the Registry blocks unwanted calls, scam calls included."
+  choices:
+    - text: "No. The Registry tells law-abiding sellers not to call, but it doesn't block calls, and scammers ignore it. Use call-blocking and call-labeling tools for the rest."
+      best: true
+    - text: "Yes, though you have to renew your registration every year."
+    - text: "Yes. Any call you get after registering must be from the government."
+    - text: "No, and it doesn't do anything else either, so don't bother registering."
+  research_shows: >
+    The FTC's Do Not Call FAQ says the Registry is meant to stop sales calls from real companies
+    that follow the law. It doesn't block calls, so it won't stop scammers making illegal calls.
+    Charities, political callers, debt collectors, surveys and purely informational calls may still
+    call, as long as there's no sales pitch. Your registration never expires. For unwanted calls,
+    the FTC suggests looking into call-blocking and call-labeling services.
+  sources: [ftc-do-not-call]
+  moral: The Registry stops honest sellers; call blocking handles the rest.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: rr-024
+  type: real-risks
+  style: scene
+  prompt: >
+    A video in your social media feed shows a famous TV chef, in her own voice, saying she made a
+    fortune with a trading app and that viewers can "double their money this month" if they sign
+    up today.
+  choices:
+    - text: "Treat it as a likely fake: video and voices can be doctored, and only scammers promise big returns. Search the chef's name and the app's with words like 'scam' or 'fake'."
+      best: true
+    - text: "Sign up; she wouldn't risk her name on a scam."
+    - text: "Sign up with a small amount first, to test it."
+    - text: "It's real if the video has lots of likes and comments."
+  research_shows: >
+    The FTC warns that scammers use fake celebrity and influencer endorsements, complete with
+    doctored video and audio that seems like the real thing, to sell products and can't-miss
+    money-making opportunities. Its advice: search online for the person's name, the company or
+    product, and words like "scam" or "fake"; don't let anyone rush you; and remember that
+    investments always involve risk. The FTC also says only scammers guarantee profits or big
+    returns.
+  sources: [ftc-fake-endorsements, ftc-crypto]
+  moral: A famous face in a video can be borrowed.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: rr-025
+  type: real-risks
+  style: scene
+  prompt: >
+    A caller says you owe 1,200 on an old store card you don't remember. Unless you pay today by
+    payment app, he says, you'll be arrested this afternoon. When you ask for his company's mailing
+    address, he refuses.
+  choices:
+    - text: "Don't pay. A collector who threatens arrest, won't give an address and wants a debt you don't recognize may be fake. Ask for the debt's details in writing, and dispute it if it isn't yours."
+      best: true
+    - text: "Pay now; an arrest would cost far more."
+    - text: "Pay half to show good faith."
+    - text: "Give him your bank details so he can check whether you really owe it."
+  research_shows: >
+    The FTC says a caller may be a fake debt collector if they want you to repay a debt you don't
+    recognize, refuse to give their mailing address or phone number, or try to scare you by
+    threatening to report you to law enforcement or have you arrested. Real collectors must give
+    you validation information, including their name and mailing address, the creditor's name and
+    the amount, and what to do if you think the debt isn't yours. You can dispute a debt in
+    writing within 30 days.
+  sources: [ftc-debt-collectors]
+  moral: A debt collector can't threaten you with arrest.
+  review: reviewed
+  reviewed_by: MAH
+
+- id: rr-026
+  type: real-risks
+  style: assumption-check
+  prompt: "If a scammer tricks you into sending money by payment app or wire transfer, there's no point reporting it: the money is gone for good."
+  choices:
+    - text: "No. Contact the payment app or wire company right away, say it was a scam, and ask them to reverse the payment or refund your money; then report it to the FTC."
+      best: true
+    - text: "Yes; payment companies never give money back."
+    - text: "No; just wait, and the app will reverse it automatically."
+    - text: "Yes, unless you pay a recovery service to get it back."
+  research_shows: >
+    The FTC's guide to what to do if you were scammed: if you paid with a payment app, report it to
+    the app immediately and ask them to reverse the payment; for a wire transfer, report it to the
+    wire company immediately, tell them a scammer tricked you, and ask for your money back. Then
+    report the scam to the FTC. A refund isn't guaranteed, but asking quickly is your chance. And
+    anyone who wants a fee up front to recover your money is another scammer.
+  sources: [ftc-scammed, ftc-recovery]
+  moral: Report a scam payment at once; it may still be reversed.
+  review: reviewed
+  reviewed_by: MAH

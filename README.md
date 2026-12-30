@@ -8,7 +8,7 @@ Most security trouble starts with an everyday moment: a message that looks urgen
 
 ## Status: live
 
-SecurityFables went live on 2026-12-09 with 29 questions Mike reviewed: nine days of daily puzzles, after which FablesCore replays the collection until new reviewed questions add days. Mike agreed to launch below the family standard (13 weeks and 100 Unlimited), so the weekly Family check will list SecurityFables until the bank grows.
+SecurityFables went live on 2026-12-09 with 29 questions Mike had reviewed. As of 2026-12-30 it has **162 reviewed questions**: 53 days of daily puzzles, through 2027-01-30, and 162 Unlimited puzzles. When the daily puzzles run out, FablesCore replays the collection until new reviewed questions add days. Unlimited meets the family standard of 100; the daily puzzles are still short of 13 weeks ahead, so the weekly Family check will list SecurityFables until more are added.
 
 ## How it plays
 

@@ -5710,6 +5710,1476 @@ window.SECURITYFABLES_PREVIEW = {
     }
    ],
    "puzzleVersion": 2
+  },
+  {
+   "id": "sf-d-0052",
+   "serial": 52,
+   "date": "2027-02-03",
+   "difficulty": 3,
+   "capstone": false,
+   "level": 3,
+   "parts": [
+    {
+     "id": "sf-d-0052a",
+     "qid": "ph-028",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "spot-the-flaw",
+     "label": "Phishing",
+     "lead": "Look closely",
+     "prompt": "You haven't applied for any grant. This text arrives.",
+     "ask": "What gives it away?",
+     "choices": [
+      "Nothing, as long as they promise a refund if you change your mind.",
+      "Only that it came by text; the same offer by letter would be fine.",
+      "The government doesn't contact people out of the blue about grants, real grants need an application, and no agency charges a fee to get one, least of all by gift card.",
+      "Nothing; the office name sounds official, and the fee is small next to the grant."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's page on government grant scams: scammers reach out by phone, text, email or social media to say you qualify for free government money, sometimes under made-up agency names. You will always be told you qualify, and then asked for a fee or your bank details. The government doesn't contact people out of the blue about grants; real grants take an application and are for a specific purpose. No agency asks you to pay to get a grant, and a demand for gift cards, reload cards, wire transfers or cryptocurrency is always a scam. A promised refund is a lie too.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> +1 555 0184</p><div class=\"sf-bubble\"><p class=\"sf-body\">Federal Grant Release Office: Congratulations! You qualify for a 9,000 government grant for home repairs. To release it today, pay the 199 processing fee with a gift card and reply with the card number.</p></div></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-grant-scams",
+       "citation": "Federal Trade Commission. \"Government Grant Scams.\" Consumer Advice, August 2022.",
+       "url": "https://consumer.ftc.gov/articles/government-grant-scams"
+      }
+     ],
+     "moral": "Free government money never comes with a fee.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0052b",
+     "qid": "pw-029",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "scene",
+     "label": "Passwords and Sign-in",
+     "lead": "The situation",
+     "prompt": "You've made a security key the only second step for your email, and turned off every other option. The key lives on your keyring, and you have no other key.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Write your password on the key, so whoever finds it can return it.",
+      "Go back to passwords only; keys are too easy to lose.",
+      "Add a second way in now, such as a spare key kept safe at home or a passkey on your phone, so losing the keyring doesn't lock you out.",
+      "Nothing; a security key can't be phished, so one is all you need."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "NIST SP 800-63B-4 says services should encourage people to keep at least two separate means of authentication, and shall let them register more than one. If a security key is your only second step, losing it leaves you only with account recovery. NIST also describes saved recovery codes, stored offline, for use if another authenticator is lost or stops working.",
+     "sources": [
+      {
+       "id": "nist-800-63b-4",
+       "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+       "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+      }
+     ],
+     "moral": "The strongest key still needs a spare.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0052c",
+     "qid": "ln-028",
+     "kind": "choice",
+     "type": "links",
+     "style": "spot-the-flaw",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "You're treasurer of the Maple Street Garden Club, whose addresses end in maplestreet-garden.example. This email shows the club president's usual address. When you press Reply, the To line fills in lee-park-club@freemail.example.",
+     "ask": "Where would your reply go?",
+     "choices": [
+      "To Lee's club address, since that's what the From line shows.",
+      "To freemail.example: the email carries a separate reply address, chosen by whoever wrote it. Don't reply; check with Lee by phone or in person.",
+      "Nowhere; an email can't have two different addresses.",
+      "To both addresses, so Lee will see it either way."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "The standard for email (RFC 5322) lets a message carry a Reply-To field, the addresses its author suggests replies be sent to; only without it do replies go to the From address. Whoever writes the message chooses both, so a familiar From line can come with a stranger's reply address. CISA's advice for a message that might be real is not to reply, but to reach the person another way. And sign-in details shouldn't go by email at all.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Lee Park &lt;lee-park@maplestreet-garden.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Quick question before tonight</p><p class=\"sf-body\">Can you send me the club's bank sign-in details? I want to check the balance before the meeting. Just reply here.</p></div>"
+     },
+     "sources": [
+      {
+       "id": "rfc-5322",
+       "citation": "Resnick, P., ed. \"Internet Message Format.\" RFC 5322, 2008.",
+       "url": "https://www.rfc-editor.org/rfc/rfc5322"
+      },
+      {
+       "id": "cisa-phishing",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+       "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+      }
+     ],
+     "moral": "Check where Reply sends it, not just who it's from.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0053",
+   "serial": 53,
+   "date": "2027-02-04",
+   "difficulty": 4,
+   "capstone": false,
+   "level": 4,
+   "parts": [
+    {
+     "id": "sf-d-0053a",
+     "qid": "up-027",
+     "kind": "choice",
+     "type": "updates",
+     "style": "spot-the-flaw",
+     "label": "Updates and Devices",
+     "lead": "Look closely",
+     "prompt": "You shop at Northfield Outfitters, whose site is northfieldoutfitters.example. This email arrives with an attachment. Its full name is Statement_December, then .pdf, then .exe at the very end.",
+     "ask": "What should you notice about the attachment?",
+     "choices": [
+      "Its real type is the last ending, .exe: it's a program dressed up as a PDF. Don't open it; check your account through the store's site yourself.",
+      "It's a PDF, since .pdf comes first.",
+      "It's safe if your computer hides the .exe part.",
+      "It's safe to open, since statements always come as attachments."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "CISA describes the double-extension trick: when a file name has two endings, such as .txt followed by .exe, the second is the true file type that decides how the file opens and runs, and only the first may show when extensions are hidden. CISA's counter-phishing guide recommends filtering out programs labeled as documents. The FTC's malware advice: scammers send phishing emails to get you to open files that install malware, so contact the company through a site you already know. This one also comes from northfield-billing.example, not the store's domain.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Northfield Outfitters &lt;statements@northfield-billing.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Your December statement</p><p class=\"sf-body\">Your December statement is attached as a PDF. Open it to review your charges.</p></div>"
+     },
+     "sources": [
+      {
+       "id": "cisa-double-extension",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Double File Extension (T1036.007).\" Eviction Strategies Tool.",
+       "url": "https://www.cisa.gov/eviction-strategies-tool/info-attack/T1036.007"
+      },
+      {
+       "id": "cisa-counter-phishing",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Capacity Enhancement Guide: Counter-Phishing Recommendations for Federal Agencies.\" January 12, 2021 (file revised August 2023).",
+       "url": "https://www.cisa.gov/sites/default/files/2023-09/CISA_CEG_Counter-Phishing_Guidance_for_Federal_Agencies%20Aug-23%20Revision.pdf"
+      },
+      {
+       "id": "ftc-malware",
+       "citation": "Federal Trade Commission. \"Malware: How To Protect Against, Detect, and Remove It.\" Consumer Advice, April 2025.",
+       "url": "https://consumer.ftc.gov/articles/malware-how-protect-against-detect-and-remove-it"
+      }
+     ],
+     "moral": "The last ending is the real one.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0053b",
+     "qid": "rr-027",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "scene",
+     "label": "Real or Imagined",
+     "lead": "The situation",
+     "prompt": "You file your taxes online, and the return is rejected as a duplicate: one has already been filed under your Social Security number. You haven't filed yet this year.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Wait until next year; it's probably a glitch.",
+      "Mail a paper return instead; that clears it up.",
+      "Call the number in a text offering to fix rejected returns.",
+      "Treat it as tax identity theft: follow the tax agency's instructions, and report it on the FTC's identity theft site, which prepares the tax agency's affidavit and a recovery plan."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's page on tax identity theft: if you file online and the tax agency rejects your return as a duplicate, someone may have already filed using your Social Security number. Follow the instructions in any letter from the agency, and report it to the FTC's identity theft site, which creates an FTC Identity Theft Report, the tax agency's identity theft affidavit (Form 14039) and a personal recovery plan. Don't share personal information with anyone who calls, emails or texts claiming to be from the tax agency.",
+     "sources": [
+      {
+       "id": "ftc-tax-id-theft",
+       "citation": "Federal Trade Commission. \"What To Know About Tax Identity Theft.\" Consumer Advice, October 2024.",
+       "url": "https://consumer.ftc.gov/articles/what-know-about-tax-identity-theft"
+      }
+     ],
+     "moral": "A duplicate return you didn't file means someone used your number.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0053c",
+     "qid": "dv-029",
+     "kind": "choice",
+     "type": "developers",
+     "style": "spot-the-flaw",
+     "label": "For Developers",
+     "lead": "Look closely",
+     "prompt": "A web service accepts invoices uploaded as XML. Its XML parser runs with document type definitions (DTDs) and external entities enabled, because those were the library's settings.",
+     "ask": "What is the main flaw, or the best next step?",
+     "choices": [
+      "Nothing; XML is just data, so it can't make the server do anything.",
+      "Check that the file name ends in .xml, and that's enough.",
+      "An uploaded file can make the parser fetch local files or internal addresses (XXE). Turn off DTD processing entirely; if you can't, disable external entities and external DTDs.",
+      "Validate the invoice totals, and the parser settings don't matter."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's XML External Entity Prevention Cheat Sheet: XXE happens when an XML processor resolves an external entity from untrusted input. It can be used to read local files, to make the server send requests to internal or external systems (server-side request forgery), or to exhaust resources. The safest defense is to disable DTDs whenever possible; otherwise disable external entity resolution and external DTD loading. Defaults vary by parser and version, so set these explicitly.",
+     "sources": [
+      {
+       "id": "owasp-xxe",
+       "citation": "OWASP Foundation. \"XML External Entity Prevention Cheat Sheet.\" OWASP Cheat Sheet Series.",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "Tell your XML parser not to follow outside references.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0054",
+   "serial": 54,
+   "date": "2027-02-05",
+   "difficulty": 5,
+   "capstone": false,
+   "level": 5,
+   "parts": [
+    {
+     "id": "sf-d-0054a",
+     "qid": "ph-029",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "scene",
+     "label": "Phishing",
+     "lead": "The situation",
+     "prompt": "A caller who sounds calm and professional says he's from a federal agency. Your Social Security number has been suspended, he says, because it's linked to a crime. To reactivate it, you must confirm the number and pay a fee today.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Hang up. Social Security numbers don't get suspended. If you're worried, contact the agency yourself at a number or site you already know is real.",
+      "Trust it if your caller ID shows the agency's real number.",
+      "Confirm only the last four digits, to see whether he's real.",
+      "Pay the fee, but ask for a receipt."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "The FTC says it plainly: Social Security numbers do not get suspended. This is a variation of the government imposter scam, after your number, your bank account or other personal details, and the caller poses as someone protecting you from a scam while drawing you into one. Don't confirm personal information to anyone who contacts you; scammers use official-sounding names and can fake caller ID. Government agencies usually contact people by postal mail. Reach the agency through a number or website you already know.",
+     "sources": [
+      {
+       "id": "ftc-ssn-suspended",
+       "citation": "Federal Trade Commission. \"Your Social Security number isn't suspended. Ever.\" Consumer Alert, August 30, 2022.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2022/08/your-social-security-number-isnt-suspended-ever"
+      }
+     ],
+     "moral": "A suspended Social Security number is a story, not a fact.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0054b",
+     "qid": "pw-030",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "spot-the-flaw",
+     "label": "Passwords and Sign-in",
+     "lead": "Look closely",
+     "prompt": "You forgot your password for Fernhill Library's catalog and asked for help. This email arrives a minute later.",
+     "ask": "What does this tell you?",
+     "choices": [
+      "Nothing; it's a helpful reminder from the real library.",
+      "Only that the password is too long.",
+      "The site keeps your password in a form it can read back, not salted and hashed as NIST requires. Change it, and make sure you don't use it anywhere else.",
+      "Only that the email should have been encrypted."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "NIST SP 800-63B-4 says passwords shall be salted and hashed with a suitable password hashing scheme. OWASP's Password Storage Cheat Sheet explains why: hashing is one-way, so even the site can't recover the original. A site that can email your password back has stored it in plain text or with reversible encryption, so anyone who breaks in can read it. The email itself now sits in your inbox too. If you reused it elsewhere, those accounts are at risk as well.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Fernhill Library &lt;no-reply@fernhill-library.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Your password reminder</p><p class=\"sf-body\">As requested, your password is: Blue-Heron-Canoe-1987. Keep this email for your records.</p></div>"
+     },
+     "sources": [
+      {
+       "id": "nist-800-63b-4",
+       "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+       "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+      },
+      {
+       "id": "owasp-password-storage",
+       "citation": "OWASP Foundation. \"Password Storage Cheat Sheet.\" OWASP Cheat Sheet Series.",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "A site that can send your password back is keeping it wrong.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0054c",
+     "qid": "ln-029",
+     "kind": "choice",
+     "type": "links",
+     "style": "spot-the-flaw",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "North Bank's website is northbank.example. On your phone, this email's sender shows as service@northbank.example. You tap the name to see the full address.",
+     "ask": "Which domain did the email really come from?",
+     "choices": [
+      "Both; an email can come from two domains at once.",
+      "northbank.example, since display names are checked by your email provider.",
+      "northbank.example, since that's the address your phone showed.",
+      "mailer-hub.example. The bank address shown first is only the display name, text the sender typed; the real address is the one in angle brackets."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "In the email standard (RFC 5322), a sender can be written as a display name followed by the address in angle brackets, and the display name is just a phrase. Nothing stops that phrase from looking like an email address. Many phones show only the display name until you tap it. CISA lists incorrect email addresses, and urgent threats like this 12-hour deadline, among the signs of phishing.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> service@northbank.example &lt;nb-alerts@mailer-hub.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Your card has been paused</p><p class=\"sf-body\">We paused your card after unusual activity. Sign in within 12 hours to restore it.</p></div>"
+     },
+     "sources": [
+      {
+       "id": "rfc-5322",
+       "citation": "Resnick, P., ed. \"Internet Message Format.\" RFC 5322, 2008.",
+       "url": "https://www.rfc-editor.org/rfc/rfc5322"
+      },
+      {
+       "id": "cisa-phishing",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+       "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+      }
+     ],
+     "moral": "A name that looks like an address is still just a name.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0055",
+   "serial": 55,
+   "date": "2027-02-06",
+   "difficulty": 6,
+   "capstone": false,
+   "level": 6,
+   "parts": [
+    {
+     "id": "sf-d-0055a",
+     "qid": "up-028",
+     "kind": "choice",
+     "type": "updates",
+     "style": "scene",
+     "label": "Updates and Devices",
+     "lead": "The situation",
+     "prompt": "On a trip, you paired your phone with your rental car's dashboard system for directions and calls. You're about to return the car.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Nothing; rental companies wipe every car between renters.",
+      "Unplug the USB cable; nothing stays behind once it's out.",
+      "Go into the car's settings, find the list of paired devices, and delete your phone, so the next renter can't see your contacts, calls and places.",
+      "Just turn off Bluetooth on your phone; that removes your data from the car."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's advice on renting a car: infotainment systems that connect to your phone may keep your personal information long after you return the car, including places you put into the GPS, your phone number and call logs. Unless you delete that data first, future renters or rental employees may be able to see it. Find the list of paired devices in the system's settings and delete yours. The FTC also suggests charging with a plug-in adapter rather than the car's USB port, which may transfer data automatically.",
+     "sources": [
+      {
+       "id": "ftc-renting-car",
+       "citation": "Federal Trade Commission. \"Renting a Car.\" Consumer Advice, September 2023.",
+       "url": "https://consumer.ftc.gov/articles/renting-car"
+      }
+     ],
+     "moral": "Unpair before you hand back the keys.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0055b",
+     "qid": "rr-028",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "assumption-check",
+     "label": "Real or Imagined",
+     "lead": "Common belief",
+     "prompt": "Debit cards and credit cards protect you the same way if a thief uses them.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes, as long as you report it within a year.",
+      "No. Debit cards are safer, since the money comes straight from your account.",
+      "Yes. Federal law treats them exactly the same.",
+      "No. With a credit card the most you'd owe is 50. With a debit card it depends on how fast you report, and after 60 days you could lose everything taken."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's page on lost or stolen cards: for a credit card, you owe nothing if you report before it's used, and at most 50 if it's used first. For an ATM or debit card, it's 0 if you report before any charges; up to 50 within two business days of learning of the loss; up to 500 after that but within 60 days of your statement; and after that you could lose everything taken, and possibly more from linked accounts. Report quickly and check statements often.",
+     "sources": [
+      {
+       "id": "ftc-lost-cards",
+       "citation": "Federal Trade Commission. \"Lost or Stolen Credit, ATM, and Debit Cards.\" Consumer Advice, January 2022.",
+       "url": "https://consumer.ftc.gov/articles/lost-or-stolen-credit-atm-and-debit-cards"
+      }
+     ],
+     "moral": "With a debit card, how fast you report decides what you lose.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0055c",
+     "qid": "dv-030",
+     "kind": "choice",
+     "type": "developers",
+     "style": "scene",
+     "label": "For Developers",
+     "lead": "The situation",
+     "prompt": "Your web shop keeps each visitor's cart in a cookie, as an object saved with the language's built-in serialization. Each request, the server deserializes whatever cookie comes back.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Block a list of known dangerous classes, and keep the rest as is.",
+      "It's fine, since only your own site sets the cookie.",
+      "Base64-encode the cookie so users can't read it.",
+      "Don't deserialize native objects from the browser. Keep the cart on the server, or send plain data like JSON; if data must come back, sign it and reject anything that doesn't verify."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's Deserialization Cheat Sheet: native serialization formats have features that attackers can misuse when the input is untrusted, leading to denial of service, access control bypass or remote code execution. Use a simpler format such as JSON for untrusted data. If messages are signed when serialized, reject any without an authenticated signature before deserializing. Reactive denylists are insufficient as a primary defense, since any class on the classpath can become a new way in. A cookie is user input, whoever set it first.",
+     "sources": [
+      {
+       "id": "owasp-deserialization",
+       "citation": "OWASP Foundation. \"Deserialization Cheat Sheet.\" OWASP Cheat Sheet Series.",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "Never let the browser hand your server a live object.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0056",
+   "serial": 56,
+   "date": "2027-02-07",
+   "difficulty": 7,
+   "capstone": true,
+   "level": "capstone",
+   "parts": [
+    {
+     "id": "sf-d-0056a",
+     "qid": "ph-030",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "spot-the-flaw",
+     "label": "Phishing",
+     "lead": "Look closely",
+     "prompt": "This text arrives from a number you don't know.",
+     "ask": "What gives it away?",
+     "choices": [
+      "Only the fee; pay nothing, but use the link to see what you're owed.",
+      "Nothing; unclaimed money is real, so the message is too.",
+      "Nothing; it gives an exact amount, so they must have your records.",
+      "State unclaimed property programs don't text you, don't rush you and don't charge to search. Ignore the link and search your state's official site yourself, for free."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "The FTC warns that a call or text saying you're owed unclaimed money may be a phishing scam, often from someone posing as a government agency and naming an exact amount. A deadline, a claim window \"extended just for you\", requests for personal information or an upfront processing fee are all signs. Government agencies don't call or text asking you to pay to search for unclaimed funds, and state programs don't send text alerts. Every state has a free search on its official site. The link here opens claim-funds-now.example.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> 555-0173</p><div class=\"sf-bubble\"><p class=\"sf-body\">State Unclaimed Property Division: you are owed 2,341.17. Your claim window closes in 48 hours. Pay the 29.99 processing fee to release your funds:</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://claim-funds-now.example/release\">Claim my funds</span></p></div><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://claim-funds-now.example/release</code></span></p></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-unclaimed-funds",
+       "citation": "Federal Trade Commission. \"How to handle unexpected calls about unclaimed funds.\" Consumer Alert, March 30, 2026.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2026/03/how-handle-unexpected-calls-about-unclaimed-funds"
+      }
+     ],
+     "moral": "Searching for your own unclaimed money is free.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0056b",
+     "qid": "pw-031",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "spot-the-flaw",
+     "label": "Passwords and Sign-in",
+     "lead": "Look closely",
+     "prompt": "Your username at Cedar Lake Credit Union is rgarcia. The new password you've chosen there is CedarLake-rgarcia-2026, which is 22 characters long.",
+     "ask": "What's wrong with it?",
+     "choices": [
+      "Only that it includes a number.",
+      "Only that it needs a symbol other than a hyphen.",
+      "Nothing; 22 characters is well past the minimum.",
+      "It's built from the site's name, your username and the year, which are exactly the expected words NIST says sites should block, however long the result."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "NIST SP 800-63B-4 says verifiers shall compare new passwords against a blocklist of commonly used, expected or compromised values, and that the list should include context-specific words such as the name of the service, the username and words made from them. Length helps only when the password isn't predictable. A password made of the site, the username and the year is one of the first things to guess.",
+     "sources": [
+      {
+       "id": "nist-800-63b-4",
+       "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+       "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+      }
+     ],
+     "moral": "Don't build a password from what's printed on the sign-in page.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0056c",
+     "qid": "ln-030",
+     "kind": "choice",
+     "type": "links",
+     "style": "scene",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "Your water company, Harbor Water, has its site at harborwater.example. This email says your bill is ready, and its Pay now button goes to the address below.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Pay through it; the address starts with harborwater.",
+      "Pay through it, since the email came from harborwater.example.",
+      "Reply to ask whether paysite.example is really theirs.",
+      "Don't pay through the button. The link opens a site under paysite.example, not harborwater.example; go to harborwater.example yourself and use its own Pay link."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "Domain names are read from the most specific label on the left to the least specific on the right (RFC 1034), and whoever controls a domain controls every name under it. So harborwater.paysite.example is a name that paysite.example's owner created. Some companies do use outside payment services, but you can't tell that from the link, and a From line can be faked. CISA's advice is to reach the company through a site you find yourself.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Harbor Water &lt;billing@harborwater.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Your December bill is ready</p><p class=\"sf-body\">Your bill of 64.20 is due January 10. Pay online in a few minutes.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://harborwater.paysite.example/pay\">Pay now</span></p><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://harborwater.paysite.example/pay</code></span></p></div>"
+     },
+     "sources": [
+      {
+       "id": "rfc-1034",
+       "citation": "Mockapetris, P. \"Domain Names: Concepts and Facilities.\" RFC 1034 (STD 13), 1987.",
+       "url": "https://www.rfc-editor.org/rfc/rfc1034"
+      },
+      {
+       "id": "cisa-phishing",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+       "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+      }
+     ],
+     "moral": "The name on the left can be anyone's; the right end is the owner.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0057",
+   "serial": 57,
+   "date": "2027-02-08",
+   "difficulty": 1,
+   "capstone": false,
+   "level": 1,
+   "parts": [
+    {
+     "id": "sf-d-0057a",
+     "qid": "up-029",
+     "kind": "choice",
+     "type": "updates",
+     "style": "assumption-check",
+     "label": "Updates and Devices",
+     "lead": "Common belief",
+     "prompt": "Your home router has a firewall, so the firewall built into your computer is unnecessary, and between them they keep out malware too.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "No on both counts. CISA says to turn on the computer's built-in firewall even with an external one, and firewalls block malicious traffic, not malware you install yourself.",
+      "No. A computer's firewall is only for businesses.",
+      "Yes. With two firewalls you don't need antivirus or updates.",
+      "Yes. Two firewalls conflict, so one should be off."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "CISA's tip on firewalls for home and small office use: most operating systems include a built-in firewall feature that you should enable for added protection, even if you have an external firewall. Default settings are often less restrictive, so check them. And firewalls primarily protect against malicious traffic, not malicious programs; a firewall may not protect you if you install or run malware yourself.",
+     "sources": [
+      {
+       "id": "cisa-firewalls",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Understanding Firewalls for Home and Small Office Use.\" February 23, 2023.",
+       "url": "https://www.cisa.gov/news-events/news/understanding-firewalls-home-and-small-office-use"
+      }
+     ],
+     "moral": "Turn on both firewalls, and don't expect them to stop malware.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0057b",
+     "qid": "rr-029",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "scene",
+     "label": "Real or Imagined",
+     "lead": "The situation",
+     "prompt": "At a gas pump, you reach for the card reader. It wiggles when you touch it, and it doesn't look like the readers on the other pumps.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Use it, then check your statement next month.",
+      "Push the reader back into place, then use it.",
+      "Use it with a debit card and PIN, which is the safest choice.",
+      "Don't put your card in. Tell the attendant or manager, and pay somewhere else."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "The FTC warns that skimmers are illegal card readers attached to payment terminals, including gas pumps; they copy the data from a card's magnetic stripe without your knowledge, and victims often learn only from a statement or overdraft notice. Its advice for any card reader: if it's loose, off-center or parts of it wiggle, don't put your card there; report it to the manager and consider going elsewhere. Scammers also hide cameras near skimmers to record PINs.",
+     "sources": [
+      {
+       "id": "ftc-skimming-snap",
+       "citation": "Federal Trade Commission. \"Protect your SNAP benefits from illegal card skimmers.\" Consumer Alert, May 30, 2024.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2024/05/protect-your-snap-benefits-illegal-card-skimmers"
+      },
+      {
+       "id": "ftc-skimming-gas",
+       "citation": "Federal Trade Commission. \"Watch out for card skimming at the gas pump.\" Consumer Alert, August 7, 2018.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2018/08/watch-out-card-skimming-gas-pump"
+      }
+     ],
+     "moral": "A loose card reader can be a skimmer.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0057c",
+     "qid": "dv-031",
+     "kind": "choice",
+     "type": "developers",
+     "style": "spot-the-flaw",
+     "label": "For Developers",
+     "lead": "Look closely",
+     "prompt": "An API at api.app.example returns signed-in users' account data. To make the front end work, it copies whatever Origin header arrives into Access-Control-Allow-Origin, and sets Access-Control-Allow-Credentials to true.",
+     "ask": "What is the main flaw, or the best next step?",
+     "choices": [
+      "Nothing; browsers block cross-site reads no matter what the server says.",
+      "Nothing, as long as the API also checks for CSRF tokens.",
+      "Send Access-Control-Allow-Origin: * with credentials instead.",
+      "Any website can now read users' signed-in responses. Compare the Origin against a fixed list of exact origins and send it back only on a match; never allow null."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's CORS Security Cheat Sheet: Access-Control-Allow-Credentials lets a cross-origin script read responses to requests that carry credentials, and reflecting the Origin header unchecked with credentials lets any website read authenticated responses. Browsers reject * on credentialed requests; don't get around that by reflecting the origin. Compare Origin against a fixed allowlist of full origins and echo it only on an exact match; don't allow null. CORS isn't access control, and it doesn't prevent CSRF.",
+     "sources": [
+      {
+       "id": "owasp-cors",
+       "citation": "OWASP Foundation. \"CORS Security Cheat Sheet.\" OWASP Cheat Sheet Series.",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/CORS_Security_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "Name the origins you trust; don't echo whoever asks.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0058",
+   "serial": 58,
+   "date": "2027-02-09",
+   "difficulty": 2,
+   "capstone": false,
+   "level": 2,
+   "parts": [
+    {
+     "id": "sf-d-0058a",
+     "qid": "ph-031",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "scene",
+     "label": "Phishing",
+     "lead": "The situation",
+     "prompt": "You've been looking for a purebred puppy, which usually costs a few thousand. An online ad offers one for 350. The seller emails: another family wants him, so to hold him you must pay the full price by payment app today.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Pay, as long as the seller sends more photos of the puppy first.",
+      "Pay quickly; good puppies go fast.",
+      "Don't pay. A price far below normal, a rush and a demand for up-front payment by payment app are the signs of a pet scam. Look the seller up, or adopt from a local shelter.",
+      "Pay half now and half on delivery."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's alert on pet scams: fake ads list purebred puppies for a few hundred dollars when they often cost thousands, push you to decide before the puppy \"goes to another home\", and insist you pay before you get anything; the puppy may not exist. A cute photo is the bait. Only scammers say you must pay by gift card, payment app, cryptocurrency or wire transfer, because that money is hard to get back. Search the seller's name with words like \"scam\" or \"complaint\", or look at a local rescue or shelter.",
+     "sources": [
+      {
+       "id": "ftc-pet-scams",
+       "citation": "Federal Trade Commission. \"Getting a pet? Avoid scams.\" Consumer Alert, December 16, 2024.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2024/12/getting-pet-avoid-scams"
+      },
+      {
+       "id": "ftc-pay-methods",
+       "citation": "Federal Trade Commission. \"A way to spot scams: how someone asks you to pay.\" Consumer Alert, July 22, 2026.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2026/07/way-spot-scams-how-someone-asks-you-pay"
+      }
+     ],
+     "moral": "A bargain puppy with a deadline is bait.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0058b",
+     "qid": "pw-032",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "assumption-check",
+     "label": "Passwords and Sign-in",
+     "lead": "Common belief",
+     "prompt": "A six-digit PIN that unlocks your security key is far too weak, since a password should be at least 15 characters.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes. The PIN is sent to the website, just like a password.",
+      "Yes. Anyone online can try every six-digit PIN in minutes.",
+      "No. PINs are stronger than passwords of any length.",
+      "No. The PIN never leaves the key and works only on the key itself, which shuts itself off after a few wrong guesses, so an attacker would need the key in hand."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "NIST SP 800-63B-4 treats a PIN that unlocks an authenticator as an activation secret, not a password. It must be at least four characters and should be at least six, and may be all digits. The authenticator or verifier shall allow no more than 10 wrong tries in a row and then disable the authenticator. The activation secret shall stay within the authenticator and the device it's used with, so it's never sent to the website. That's why a short PIN can be safe when a short password isn't.",
+     "sources": [
+      {
+       "id": "nist-800-63b-4",
+       "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+       "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+      }
+     ],
+     "moral": "A key's PIN guards the key, not the account on the internet.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0058c",
+     "qid": "ln-031",
+     "kind": "choice",
+     "type": "links",
+     "style": "spot-the-flaw",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "North Bank's website is northbank.example. An email has two sign-in links that differ by a single character.",
+     "ask": "Which link opens a site the bank controls?",
+     "choices": [
+      "Both; the dot and the hyphen mean the same thing.",
+      "Neither; an address with extra words in front is always fake.",
+      "Link 2; a hyphen is how banks mark their secure sites.",
+      "Link 1. secure.northbank.example is a name under northbank.example; secure-northbank.example is a separate name that anyone could register."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "In a domain name the dot separates labels, read from most specific to least (RFC 1034), so secure.northbank.example is a subdomain of northbank.example, which only the bank controls. A hyphen is just a character inside a label: secure-northbank.example is a different name under .example. CISA lists links that are slightly off as a sign of phishing. Even when a link is the bank's, going to the site yourself is always fine.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> North Bank &lt;alerts@northbank.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Two ways to sign in</p><p class=\"sf-body\">Use either link below to sign in.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://secure.northbank.example/login\">Sign in (link 1)</span> <span class=\"sf-link\" title=\"https://secure-northbank.example/login\">Sign in (link 2)</span></p><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://secure.northbank.example/login</code></span><span>Link 2 goes to: <code>https://secure-northbank.example/login</code></span></p></div>"
+     },
+     "sources": [
+      {
+       "id": "rfc-1034",
+       "citation": "Mockapetris, P. \"Domain Names: Concepts and Facilities.\" RFC 1034 (STD 13), 1987.",
+       "url": "https://www.rfc-editor.org/rfc/rfc1034"
+      },
+      {
+       "id": "cisa-phishing",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+       "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+      }
+     ],
+     "moral": "A dot keeps it in the family; a hyphen makes a stranger.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0059",
+   "serial": 59,
+   "date": "2027-02-10",
+   "difficulty": 3,
+   "capstone": false,
+   "level": 3,
+   "parts": [
+    {
+     "id": "sf-d-0059a",
+     "qid": "up-030",
+     "kind": "choice",
+     "type": "updates",
+     "style": "scene",
+     "label": "Updates and Devices",
+     "lead": "The situation",
+     "prompt": "You're donating your old laptop. You've dragged your documents and photos to the trash and emptied it.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Donate it now; emptying the trash removes everything.",
+      "Delete your web browser too, and then donate it.",
+      "Leave your files on it; the charity will wipe it for you.",
+      "Back up anything you want to keep, then use the operating system's own erase or reset tool to wipe the drive back to factory settings before you donate it."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "The FTC says computers can hold financial records, tax returns, emails and photos, and that you should remove that information before you get rid of one, so an identity thief can't recover it. Its steps: back up the files you want (to a new computer, an encrypted cloud service with multi-factor sign-in, or an external drive); erase the hard drive with the program your operating system provides, which deletes all files and resets it to factory settings; then donate or recycle it responsibly.",
+     "sources": [
+      {
+       "id": "ftc-computer-disposal",
+       "citation": "Federal Trade Commission. \"How To Remove Your Personal Information Before You Get Rid of Your Computer.\" Consumer Advice, July 2022.",
+       "url": "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-computer"
+      }
+     ],
+     "moral": "Erase the drive with the system's reset, not the trash can.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0059b",
+     "qid": "rr-030",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "assumption-check",
+     "label": "Real or Imagined",
+     "lead": "Common belief",
+     "prompt": "If a form at a doctor's office or your child's school asks for your Social Security number, you have to fill it in.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Not necessarily. Ask why they need it, how they'll protect it, and whether another identifier or the last four digits will do. If the answers don't satisfy you, don't share it.",
+      "Yes, as long as the form is on paper, not online.",
+      "No. It's illegal for anyone except the government to ask.",
+      "Yes. Any office that asks is entitled to it."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's page on identity theft says some organizations that ask for your Social Security number might not really need it, and gives a medical provider, a business and your child's school as examples. Before sharing it, ask: Why do you need it? How will you protect it? Can you use a different identifier? Can you use just the last four digits? If you aren't satisfied with the answers, don't share it.",
+     "sources": [
+      {
+       "id": "ftc-identity-theft",
+       "citation": "Federal Trade Commission. \"What To Know About Identity Theft.\" Consumer Advice, September 2024.",
+       "url": "https://consumer.ftc.gov/articles/what-know-about-identity-theft"
+      }
+     ],
+     "moral": "Ask why before you write your Social Security number down.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0059c",
+     "qid": "dv-032",
+     "kind": "choice",
+     "type": "developers",
+     "style": "assumption-check",
+     "label": "For Developers",
+     "lead": "Common belief",
+     "prompt": "Once a site has a strict Content Security Policy, the team can stop worrying about cross-site scripting bugs in its code.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes. CSP removes XSS bugs from the code.",
+      "No. A strong CSP is a second layer that limits the damage; the code itself still has to prevent XSS.",
+      "Yes, as long as the policy allows 'unsafe-inline'.",
+      "No. CSP has nothing to do with scripts."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's Content Security Policy Cheat Sheet: a strong CSP provides an effective second layer of protection against several kinds of vulnerability, especially XSS, but it doesn't stop an application from containing them, and it should not be relied on as the only defense against XSS; good development practices still apply. 'unsafe-inline' allows inline scripts, which gives up much of the protection. Report-only mode lets you test a policy before enforcing it.",
+     "sources": [
+      {
+       "id": "owasp-csp",
+       "citation": "OWASP Foundation. \"Content Security Policy Cheat Sheet.\" OWASP Cheat Sheet Series.",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "CSP is a seatbelt, not a substitute for careful driving.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0060",
+   "serial": 60,
+   "date": "2027-02-11",
+   "difficulty": 4,
+   "capstone": false,
+   "level": 4,
+   "parts": [
+    {
+     "id": "sf-d-0060a",
+     "qid": "ph-032",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "spot-the-flaw",
+     "label": "Phishing",
+     "lead": "Look closely",
+     "prompt": "You bank with North Bank, whose website is northbank.example. This text arrives.",
+     "ask": "What's the hook, and what should you do?",
+     "choices": [
+      "Nothing; it has no link, so it's safe to answer.",
+      "Getting you to reply is the hook: a reply leads to a 'fraud agent' who works you over. Don't reply; check your account in the bank's app or at the number on your card.",
+      "Reply YES so the bank stops bothering you.",
+      "Reply NO, since you didn't make the purchase."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "The FTC reports that the most-reported text scam looks like a fraud alert from your bank: it says there's suspicious activity, or asks you to reply yes or no to confirm a large purchase you didn't make. There's no real problem; the scammers want your money or personal information, and the reply is how they start. Don't respond. If a text might be real, contact the company with a phone number or website you know is real, and forward scam texts to 7726 (SPAM).",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> 555-0129</p><div class=\"sf-bubble\"><p class=\"sf-body\">North Bank Fraud Alert: Did you attempt a purchase of 1,249.00 at Electronics Hub? Reply YES or NO.</p></div></div>"
+     },
+     "sources": [
+      {
+       "id": "ftc-scammy-texts",
+       "citation": "Federal Trade Commission. \"Have you been getting scammy text messages?\" Consumer Alert, June 8, 2023.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2023/06/have-you-been-getting-scammy-text-messages"
+      }
+     ],
+     "moral": "A fake fraud alert just wants you to answer.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0060b",
+     "qid": "pw-033",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "scene",
+     "label": "Passwords and Sign-in",
+     "lead": "The situation",
+     "prompt": "A text says North Bank needs you to sign in. You tap its link, and a sign-in page that looks just like the bank's opens. Your password manager, which always fills in your bank password, offers nothing this time. North Bank's site is northbank.example.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Turn off the password manager, since it's getting in the way.",
+      "Type the password from memory instead.",
+      "Treat the silence as a warning: don't copy the password in by hand. Close the page and go to northbank.example yourself.",
+      "Copy the password from the manager and paste it in; the manager must be glitching."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The UK's National Cyber Security Centre says password managers are better than people at spotting fake websites, and that some recognize real sites and won't autofill on fake ones. A manager that normally fills your bank password and stays quiet here has noticed what's in the address bar: northbank-login.example, not northbank.example. Copying the password in by hand overrides that check. The safe move is to go to the bank's site yourself.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-page\"><p class=\"sf-tag\">Illustration: a web page (a drawing, not a working form)</p><p class=\"sf-bar\"><code>https://northbank-login.example/signin</code></p><p class=\"sf-title\">North Bank: Sign in</p><p class=\"sf-body\">Sign in to continue. Enter your username and password.</p><div class=\"sf-fake\" aria-hidden=\"true\"><span>Email</span><span>Password</span><span class=\"sf-fake-button\">Sign in</span></div></div>"
+     },
+     "sources": [
+      {
+       "id": "ncsc-password-managers",
+       "citation": "National Cyber Security Centre (UK). \"What does the NCSC think of password managers?\" Blog post, January 24, 2017 (page last modified March 2026).",
+       "url": "https://www.ncsc.gov.uk/blog-post/what-does-ncsc-think-password-managers"
+      },
+      {
+       "id": "ncsc-phishing",
+       "citation": "National Cyber Security Centre (UK). \"Phishing attacks: defending your organisation.\" Guidance, version 2.0, reviewed February 13, 2024.",
+       "url": "https://www.ncsc.gov.uk/guidance/phishing"
+      }
+     ],
+     "moral": "When the password manager won't fill, look at the address.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0060c",
+     "qid": "ln-032",
+     "kind": "choice",
+     "type": "links",
+     "style": "scene",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "You work at Bluepine Supply, whose email addresses end in bluepine.example. Your email system puts a warning at the top of messages that come from outside the company. This one arrives.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Ignore the warning; it appears on lots of harmless mail.",
+      "Use the link; the help desk's name is right there.",
+      "Reply and ask the help desk whether it's real.",
+      "The warning says it came from outside, yet it claims to be your own help desk, from bluepine-it.example. Don't use the link; report it with your email's report button."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "CISA's counter-phishing guide recommends warning banners on emails with links and attachments that come from outside the organization. An outside warning on a message that claims to be from inside is a mismatch worth noticing. Here the address is bluepine-it.example, not bluepine.example. CISA's phishing advice: don't reply or use the link, and report the message with the report option.",
+     "scene": {
+      "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Bluepine IT Help Desk &lt;helpdesk@bluepine-it.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Your password expires today</p><p class=\"sf-body\">[EXTERNAL] This message came from outside Bluepine Supply. Be careful with links and attachments. --- Your password expires at 5 p.m. Keep your current password by confirming it below.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://bluepine-it.example/keep\">Keep my password</span></p><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://bluepine-it.example/keep</code></span></p></div>"
+     },
+     "sources": [
+      {
+       "id": "cisa-counter-phishing",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Capacity Enhancement Guide: Counter-Phishing Recommendations for Federal Agencies.\" January 12, 2021 (file revised August 2023).",
+       "url": "https://www.cisa.gov/sites/default/files/2023-09/CISA_CEG_Counter-Phishing_Guidance_for_Federal_Agencies%20Aug-23%20Revision.pdf"
+      },
+      {
+       "id": "cisa-phishing",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+       "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+      }
+     ],
+     "moral": "An outside warning on a message from your own team is the tell.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0061",
+   "serial": 61,
+   "date": "2027-02-12",
+   "difficulty": 5,
+   "capstone": false,
+   "level": 5,
+   "parts": [
+    {
+     "id": "sf-d-0061a",
+     "qid": "up-031",
+     "kind": "choice",
+     "type": "updates",
+     "style": "spot-the-flaw",
+     "label": "Updates and Devices",
+     "lead": "Look closely",
+     "prompt": "A small office backs up its files every night to a drive that is unplugged and locked away afterward. It has done this for two years. No one has ever tried restoring a file from it.",
+     "ask": "What is the main gap?",
+     "choices": [
+      "None; offline nightly backups are all you need.",
+      "The drive should stay plugged in, so the backups are easy to reach.",
+      "Backups only need to run once a month.",
+      "The backups have never been tested. Restore files from them regularly, so you know they work before you need them."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "CISA's ransomware guide says to keep offline, encrypted backups of critical data, and to regularly test the availability and integrity of backups in a disaster recovery scenario. It also says to test backup procedures on a regular basis. An untested backup may be incomplete or unreadable, and you'd find out only when you need it most.",
+     "sources": [
+      {
+       "id": "cisa-ransomware-guide",
+       "citation": "CISA, MS-ISAC, NSA and FBI. \"StopRansomware Guide.\" September 2023.",
+       "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+      }
+     ],
+     "moral": "A backup you've never restored is a hope, not a plan.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0061b",
+     "qid": "rr-031",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "scene",
+     "label": "Real or Imagined",
+     "lead": "The situation",
+     "prompt": "You have a full-time job, but a letter from your state's unemployment agency says your claim for benefits has been approved. You never filed one.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Wait to see whether money shows up in your account.",
+      "Throw it away; the agency will sort it out when no one cashes the checks.",
+      "Ignore it; you didn't file, so it's not your problem.",
+      "Act now: tell your employer, tell the state workforce agency so it can investigate, report it on the FTC's identity theft site, and think about freezing your credit."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's alert: if someone uses your Social Security number to file an unemployment claim, that's identity theft, and you may hear about it from the state agency or your employer. Don't ignore it; it can lead to problems like wage garnishment or tax identity theft. Report it to your employer and your state workforce agency, then to the FTC's identity theft site for a free recovery plan. Consider a free credit freeze with each of the three bureaus, check your credit reports often, and consider a tax Identity Protection PIN.",
+     "sources": [
+      {
+       "id": "ftc-unemployment-id-theft",
+       "citation": "Federal Trade Commission. \"Got a letter about unemployment benefits you didn't file? That's identity theft.\" Consumer Alert, February 17, 2026.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2026/02/got-letter-about-unemployment-benefits-you-didnt-file-thats-identity-theft"
+      }
+     ],
+     "moral": "A benefits letter you didn't ask for is identity theft.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0061c",
+     "qid": "dv-033",
+     "kind": "choice",
+     "type": "developers",
+     "style": "assumption-check",
+     "label": "For Developers",
+     "lead": "Common belief",
+     "prompt": "Redirecting every http:// request to https:// is all a site needs to keep its visitors on HTTPS.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes. A redirect happens too fast for anyone to interfere.",
+      "No. Sites should serve both HTTP and HTTPS and let visitors choose.",
+      "No. That first plain-HTTP request can be intercepted. Send a Strict-Transport-Security header, so browsers go straight to HTTPS from then on.",
+      "Yes, as long as the certificate is valid."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's HTTP Strict Transport Security Cheat Sheet: a user who types or bookmarks an http:// address is exposed to a man-in-the-middle attacker. HSTS tells supporting browsers to send no traffic over HTTP to the domain, converting those requests to HTTPS, and it won't let users click through invalid-certificate warnings. Use a long max-age and includeSubDomains (without it, subdomains are left out, and cookies can be manipulated from them); preload is an extra, lasting step.",
+     "sources": [
+      {
+       "id": "owasp-hsts",
+       "citation": "OWASP Foundation. \"HTTP Strict Transport Security Cheat Sheet.\" OWASP Cheat Sheet Series.",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "Tell the browser to use HTTPS before it asks.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0062",
+   "serial": 62,
+   "date": "2027-02-13",
+   "difficulty": 6,
+   "capstone": false,
+   "level": 6,
+   "parts": [
+    {
+     "id": "sf-d-0062a",
+     "qid": "ph-033",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "scene",
+     "label": "Phishing",
+     "lead": "The situation",
+     "prompt": "After a windstorm, a man knocks on your door. He can fix your damaged roof today at a discount, he says, if you sign now, pay the full price in cash up front and sign your insurance check over to him. He says he doesn't need a license for this kind of work.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Sign the insurance check over to him, since the insurer pays for it anyway.",
+      "Accept, but pay by payment app instead of cash.",
+      "Say no for now. Get written estimates from licensed, insured contractors, a written contract, never sign over your insurance check, and don't pay in full up front or in cash.",
+      "Accept; storm repairs are urgent, and the discount won't last."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's advice after weather emergencies lists the signs of a repair scam: claiming no license is needed, a discount only if you sign right away, asking you to sign over your insurance check, wanting full payment up front, and insisting on cash, wire, gift card, payment app or cryptocurrency. Check the contractor's license and insurance, get several estimates and a written contract, never sign an insurance check over (ask your bank about paying in stages instead), pay by credit card or check, and don't make the final payment until the work is done.",
+     "sources": [
+      {
+       "id": "ftc-weather-scams",
+       "citation": "Federal Trade Commission. \"How To Avoid Scams After Weather Emergencies and Natural Disasters.\" Consumer Advice, September 2025.",
+       "url": "https://consumer.ftc.gov/articles/how-avoid-scams-after-weather-emergencies-and-natural-disasters"
+      }
+     ],
+     "moral": "After a storm, the fastest offer is the one to check.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0062b",
+     "qid": "pw-034",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "assumption-check",
+     "label": "Passwords and Sign-in",
+     "lead": "Common belief",
+     "prompt": "If a breached site says the stolen passwords were hashed, there's no need to change yours.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes. A hashed password can never be worked out.",
+      "No. Hashing makes passwords easier to read than plain text.",
+      "Yes, unless the site emails you to say yours was cracked.",
+      "No. Attackers can try millions of guesses against stolen hashes offline, and guessable passwords fall. Change it there, and anywhere you reused it."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's Password Storage Cheat Sheet: hashing is one-way, but attackers who steal hashes guess candidate passwords from leaked lists, wordlists or brute force, hash each guess and compare, and cheap graphics cards and rented servers make that affordable. Strong, unique passwords hashed with a modern scheme are very hard to crack; common or reused ones are not. NIST SP 800-63B-4 says services shall force a password change when there's evidence of compromise.",
+     "sources": [
+      {
+       "id": "owasp-password-storage",
+       "citation": "OWASP Foundation. \"Password Storage Cheat Sheet.\" OWASP Cheat Sheet Series.",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+      },
+      {
+       "id": "nist-800-63b-4",
+       "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+       "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+      }
+     ],
+     "moral": "Hashed isn't the same as safe; change it.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0062c",
+     "qid": "ln-033",
+     "kind": "choice",
+     "type": "links",
+     "style": "scene",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "At work, an email said a document had been shared with you. You clicked, typed your work password on the page that opened, and only then noticed the address wasn't your company's.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Say nothing; it's embarrassing, and maybe nothing will happen.",
+      "Go back to the page and type a wrong password, to confuse them.",
+      "Tell your IT or security team right away, and change the password at once from the company's real sign-in page. Reporting quickly limits the damage.",
+      "Close the page and wait to see whether anything odd happens."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "The UK's National Cyber Security Centre says organizations should make it easy to report suspicious email and drop the blame around clicking, so people who click report it promptly; those reports are a useful source of intelligence. The FTC's advice for anyone who has typed an email password into a phishing page is to change it right away and turn on two-factor sign-in. At work, the security team needs to know quickly too.",
+     "sources": [
+      {
+       "id": "ncsc-bad-links",
+       "citation": "National Cyber Security Centre (UK). \"Telling users to 'avoid clicking bad links' still isn't working.\" Blog post, December 20, 2022.",
+       "url": "https://www.ncsc.gov.uk/blog-post/telling-users-to-avoid-clicking-bad-links-still-isnt-working"
+      },
+      {
+       "id": "ftc-invite-scam",
+       "citation": "Federal Trade Commission. \"Asked to enter your email address and password to open a party invite? That's a scam.\" Consumer Alert, May 26, 2026.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2026/05/asked-enter-your-email-address-and-password-open-party-invite-thats-scam"
+      }
+     ],
+     "moral": "Clicked by mistake? Report it fast.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0063",
+   "serial": 63,
+   "date": "2027-02-14",
+   "difficulty": 7,
+   "capstone": true,
+   "level": "capstone",
+   "parts": [
+    {
+     "id": "sf-d-0063a",
+     "qid": "up-032",
+     "kind": "choice",
+     "type": "updates",
+     "style": "assumption-check",
+     "label": "Updates and Devices",
+     "lead": "Common belief",
+     "prompt": "A new smart doorbell or camera will keep getting security updates for as long as it still works.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes. Devices update themselves forever once set to automatic.",
+      "No. Each maker decides how long it sends updates, and most don't say. Before buying, look for or ask about the support period.",
+      "No. Smart devices never get updates.",
+      "Yes. The law requires updates for as long as a device is in use."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "In a 2024 FTC staff review of 184 smart products, nearly 89 percent didn't say on their websites how long they would receive software updates. Without that, buyers risk losing features or security protection later. The FTC's advice: when shopping for smart devices, ask questions and consider how long the product will last.",
+     "sources": [
+      {
+       "id": "ftc-smart-device-updates",
+       "citation": "Federal Trade Commission. \"Smart products surveyed fail to provide consumers information on how long companies will provide software updates.\" Press release, November 26, 2024.",
+       "url": "https://www.ftc.gov/news-events/news/press-releases/2024/11/smart-products-surveyed-fail-provide-consumers-information-how-long-companies-will-provide-software"
+      }
+     ],
+     "moral": "Ask how long the updates last before you buy.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0063b",
+     "qid": "rr-032",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "scene",
+     "label": "Real or Imagined",
+     "lead": "The situation",
+     "prompt": "You're buying a gift card at a store for a friend's birthday. On the card you picked, the strip over the PIN on the back looks scratched.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Pick a different card, show the scratched one to a cashier or manager, and think about another store. Pay by credit card if you can, and keep the receipt.",
+      "Buy it and give it right away, before anyone can use it.",
+      "Scratch it the rest of the way to check the PIN, then buy it.",
+      "Buy it anyway; the money isn't on it until you pay."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "The FTC warns that scammers tamper with gift cards on store displays, removing protective stickers or scratching the back to copy the number and PIN. Then they wait for you to load money onto the card and drain it, without ever holding the card. Check for tampering and tell a cashier or manager; cards may be tampered with in batches, so consider another store. Pay by credit card for the most protection, and keep the card and receipt to report problems.",
+     "sources": [
+      {
+       "id": "ftc-gift-card-tampering",
+       "citation": "Federal Trade Commission. \"Check out gift cards before you buy them.\" Consumer Alert, December 19, 2024.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2024/12/check-out-gift-cards-you-buy-them"
+      }
+     ],
+     "moral": "Check the back of a gift card before you load it.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0063c",
+     "qid": "dv-034",
+     "kind": "choice",
+     "type": "developers",
+     "style": "scene",
+     "label": "For Developers",
+     "lead": "The situation",
+     "prompt": "Your checkout page loads a payment widget's JavaScript straight from the vendor's server, with no integrity attribute. Whatever that file contains on a given day runs on your page.",
+     "ask": "What is the most sensible response?",
+     "choices": [
+      "Nothing; a well-known vendor's file never changes.",
+      "Copy the vendor's script tag to every page, so it's consistent.",
+      "Load it over HTTPS, and that settles it.",
+      "Pin the reviewed version with Subresource Integrity, a hash the browser checks before running it, or host a reviewed copy yourself; consider a sandboxed iframe for vendor code."
+     ],
+     "answer": 3,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's Third Party JavaScript Management Cheat Sheet: there's usually no guarantee that code hosted by a third party stays the same; vendor code runs with the user's privileges, and a breached vendor server can inject malicious JavaScript. Subresource Integrity ensures only the reviewed code runs (the vendor's server must allow CORS, and vendor updates break the hash). Other options: host the vendor's script yourself after review, or run it in a sandboxed iframe on a separate domain.",
+     "sources": [
+      {
+       "id": "owasp-third-party-js",
+       "citation": "OWASP Foundation. \"Third Party JavaScript Management Cheat Sheet.\" OWASP Cheat Sheet Series.",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "Run the script you reviewed, not whatever the vendor serves today.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0064",
+   "serial": 64,
+   "date": "2027-02-15",
+   "difficulty": 1,
+   "capstone": false,
+   "level": 1,
+   "parts": [
+    {
+     "id": "sf-d-0064a",
+     "qid": "ph-034",
+     "kind": "choice",
+     "type": "phishing",
+     "style": "assumption-check",
+     "label": "Phishing",
+     "lead": "Common belief",
+     "prompt": "If Medicare is sending you a new card, someone from Medicare will call first to confirm your Medicare number.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "No. Real Medicare cards are free and mailed automatically, and Medicare won't call out of the blue to ask for your number or a payment. Hang up and call Medicare yourself.",
+      "No. Medicare charges a small fee for a new card, and asks for it by mail.",
+      "Yes. Medicare always checks your number by phone before mailing a card.",
+      "Yes, but only if the caller already knows your name and address."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's Medicare alert: scammers pose as Medicare, may already know some of your personal information, and say you need a \"new\" or \"updated\" card. Real Medicare cards are free and come in the mail automatically. Medicare won't call, text or email out of the blue to ask for your Medicare, bank or card number, or for a payment; it asks you to verify information only when you contact it first. Caller ID can be faked, so hang up and call Medicare's own number.",
+     "sources": [
+      {
+       "id": "ftc-medicare-scams",
+       "citation": "Federal Trade Commission. \"This Medicare Open Enrollment season, learn how to protect yourself from scams.\" Consumer Alert, September 30, 2025.",
+       "url": "https://consumer.ftc.gov/consumer-alerts/2025/09/medicare-open-enrollment-season-learn-how-protect-yourself-scams"
+      }
+     ],
+     "moral": "Medicare cards come in the mail, for free.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0064b",
+     "qid": "pw-035",
+     "kind": "choice",
+     "type": "passwords",
+     "style": "assumption-check",
+     "label": "Passwords and Sign-in",
+     "lead": "Common belief",
+     "prompt": "A sign-in code sent to your email is just as strong a second step as a code from an authenticator app.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes, and it's stronger, because email is encrypted.",
+      "Yes, as long as your email account has a long password.",
+      "No. NIST doesn't allow email as an out-of-band authenticator: email doesn't prove you hold a particular device, and anyone who gets into your mailbox gets the code too.",
+      "Yes. A code is a code, wherever it's sent."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "NIST SP 800-63B-4 (3.1.3.1) says email shall not be used for out-of-band authentication. An out-of-band authenticator proves you have a specific device; a mailbox can be opened from anywhere with its password. (NIST notes that codes used only to confirm an email address, or as recovery codes, aren't covered by this rule.) Where you have a choice, an authenticator app, a passkey or a security key is the stronger second step.",
+     "sources": [
+      {
+       "id": "nist-800-63b-4",
+       "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+       "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+      }
+     ],
+     "moral": "A code in your mailbox is only as safe as the mailbox.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0064c",
+     "qid": "ln-034",
+     "kind": "choice",
+     "type": "links",
+     "style": "assumption-check",
+     "label": "Links and Addresses",
+     "lead": "The link",
+     "prompt": "A web address written as plain text in an email, not as a clickable link, is safe to copy and paste into your browser.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Yes, as long as you paste it into a private browsing window.",
+      "No. Addresses written as plain text are always fake.",
+      "No. Pasting it takes you to exactly the site a click would. Read its host first, or go to the site you know instead.",
+      "Yes. Only clickable links can lead to harmful sites."
+     ],
+     "answer": 2,
+     "maxAttempts": 2,
+     "researchShows": "CISA's counter-phishing guide discusses tools that turn links in email into plain text, making them unclickable. It notes that people can still copy the text into the address bar and go to that address, so protections against malicious sites are still needed. Copying a link changes how you get there, not where you end up. Read the host from the right end, or skip the message and go to the site yourself.",
+     "sources": [
+      {
+       "id": "cisa-counter-phishing",
+       "citation": "Cybersecurity and Infrastructure Security Agency. \"Capacity Enhancement Guide: Counter-Phishing Recommendations for Federal Agencies.\" January 12, 2021 (file revised August 2023).",
+       "url": "https://www.cisa.gov/sites/default/files/2023-09/CISA_CEG_Counter-Phishing_Guidance_for_Federal_Agencies%20Aug-23%20Revision.pdf"
+      }
+     ],
+     "moral": "Pasting a link goes where clicking would.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-d-0065",
+   "serial": 65,
+   "date": "2027-02-16",
+   "difficulty": 2,
+   "capstone": false,
+   "level": 2,
+   "parts": [
+    {
+     "id": "sf-d-0065a",
+     "qid": "up-033",
+     "kind": "choice",
+     "type": "updates",
+     "style": "spot-the-flaw",
+     "label": "Updates and Devices",
+     "lead": "Look closely",
+     "prompt": "Your phone has no screen lock, because it's \"always in your pocket\". Automatic updates are off, apps update only when you remember, and you've never backed it up.",
+     "ask": "What does the FTC say to fix?",
+     "choices": [
+      "All of it: set the phone to lock with at least a 6-digit passcode, turn on automatic updates for the phone and its apps, and back it up regularly.",
+      "Only the lock; apps don't need updates if the phone gets them.",
+      "Only the backups; updates and locks are optional.",
+      "Nothing; a phone that never leaves your pocket doesn't need a lock."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's advice on protecting a phone: set it to lock when you're not using it, with a PIN or passcode of at least 6 digits (a fingerprint or face may also unlock it); set it to update automatically, or don't delay in running updates; update your apps too; and regularly back up the data on your phone to the cloud or your computer.",
+     "sources": [
+      {
+       "id": "ftc-phone",
+       "citation": "Federal Trade Commission. \"How To Protect Your Phone From Hackers.\" Consumer Advice, July 2022.",
+       "url": "https://consumer.ftc.gov/articles/how-protect-your-phone-and-data-it"
+      }
+     ],
+     "moral": "Lock it, update it, back it up.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0065b",
+     "qid": "rr-033",
+     "kind": "choice",
+     "type": "real-risks",
+     "style": "assumption-check",
+     "label": "Real or Imagined",
+     "lead": "Common belief",
+     "prompt": "When a monthly bill stops arriving, it's just a mail delay, nothing to worry about.",
+     "ask": "Which statement matches what the research or standard says?",
+     "choices": [
+      "Right; a missing bill means you don't owe anything that month.",
+      "Not always. A bill that stops coming can mean someone changed your billing address. Contact the company at a number you know, and check your statements and credit reports.",
+      "Right. Companies never change an address without asking you.",
+      "No. A missing bill always means identity theft."
+     ],
+     "answer": 1,
+     "maxAttempts": 2,
+     "researchShows": "The FTC's page on identity theft lists missing bills among the warning signs, since they may mean someone changed your billing address; it suggests tracking when bills are due. Other signs are charges for things you didn't buy, withdrawals you didn't make and accounts you don't recognize on your credit reports. If you think your identity was stolen, report it to the FTC, which gives a free personal recovery plan.",
+     "sources": [
+      {
+       "id": "ftc-identity-theft",
+       "citation": "Federal Trade Commission. \"What To Know About Identity Theft.\" Consumer Advice, September 2024.",
+       "url": "https://consumer.ftc.gov/articles/what-know-about-identity-theft"
+      }
+     ],
+     "moral": "A missing bill is worth a phone call.",
+     "review": "draft"
+    },
+    {
+     "id": "sf-d-0065c",
+     "qid": "dv-035",
+     "kind": "choice",
+     "type": "developers",
+     "style": "spot-the-flaw",
+     "label": "For Developers",
+     "lead": "Look closely",
+     "prompt": "To protect stored card numbers, a developer wrote his own encryption routine that shifts and mixes bytes with a secret word. The secret word is written in the app's source code, and the encrypted numbers sit in the same database as everything else.",
+     "ask": "What is the main flaw, or the best next step?",
+     "choices": [
+      "Homemade encryption and a key in the source code. Use a standard algorithm such as AES in GCM mode from a trusted library, and keep the key out of the code, stored apart from the data.",
+      "Only that the database should be backed up more often.",
+      "Only that the secret word should be longer.",
+      "Nothing; attackers can't break an algorithm they've never seen."
+     ],
+     "answer": 0,
+     "maxAttempts": 2,
+     "researchShows": "OWASP's Cryptographic Storage Cheat Sheet says not to write your own algorithms. For symmetric encryption it recommends AES with a key of at least 128 bits (ideally 256), using an authenticated mode such as GCM or CCM. Don't hard-code keys in source code; store them apart from the encrypted data where possible, and rotate them when compromise is suspected or a set period ends.",
+     "sources": [
+      {
+       "id": "owasp-crypto-storage",
+       "citation": "OWASP Foundation. \"Cryptographic Storage Cheat Sheet.\" OWASP Cheat Sheet Series.",
+       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+      }
+     ],
+     "moral": "Use standard cryptography, and keep the key away from the lock.",
+     "review": "draft"
+    }
+   ],
+   "puzzleVersion": 1
   }
  ],
  "unlimited": [
@@ -11626,6 +13096,1532 @@ window.SECURITYFABLES_PREVIEW = {
    "moral": "An update waiting for a restart isn't protecting you yet.",
    "review": "reviewed",
    "puzzleVersion": 2
+  },
+  {
+   "id": "sf-u-dv-029",
+   "serial": 163,
+   "concept": "developers",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "dv-029",
+   "kind": "choice",
+   "type": "developers",
+   "style": "spot-the-flaw",
+   "label": "For Developers",
+   "lead": "Look closely",
+   "prompt": "A web service accepts invoices uploaded as XML. Its XML parser runs with document type definitions (DTDs) and external entities enabled, because those were the library's settings.",
+   "ask": "What is the main flaw, or the best next step?",
+   "choices": [
+    "Nothing; XML is just data, so it can't make the server do anything.",
+    "Check that the file name ends in .xml, and that's enough.",
+    "An uploaded file can make the parser fetch local files or internal addresses (XXE). Turn off DTD processing entirely; if you can't, disable external entities and external DTDs.",
+    "Validate the invoice totals, and the parser settings don't matter."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's XML External Entity Prevention Cheat Sheet: XXE happens when an XML processor resolves an external entity from untrusted input. It can be used to read local files, to make the server send requests to internal or external systems (server-side request forgery), or to exhaust resources. The safest defense is to disable DTDs whenever possible; otherwise disable external entity resolution and external DTD loading. Defaults vary by parser and version, so set these explicitly.",
+   "sources": [
+    {
+     "id": "owasp-xxe",
+     "citation": "OWASP Foundation. \"XML External Entity Prevention Cheat Sheet.\" OWASP Cheat Sheet Series.",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "Tell your XML parser not to follow outside references.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-dv-030",
+   "serial": 164,
+   "concept": "developers",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "dv-030",
+   "kind": "choice",
+   "type": "developers",
+   "style": "scene",
+   "label": "For Developers",
+   "lead": "The situation",
+   "prompt": "Your web shop keeps each visitor's cart in a cookie, as an object saved with the language's built-in serialization. Each request, the server deserializes whatever cookie comes back.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Block a list of known dangerous classes, and keep the rest as is.",
+    "It's fine, since only your own site sets the cookie.",
+    "Base64-encode the cookie so users can't read it.",
+    "Don't deserialize native objects from the browser. Keep the cart on the server, or send plain data like JSON; if data must come back, sign it and reject anything that doesn't verify."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's Deserialization Cheat Sheet: native serialization formats have features that attackers can misuse when the input is untrusted, leading to denial of service, access control bypass or remote code execution. Use a simpler format such as JSON for untrusted data. If messages are signed when serialized, reject any without an authenticated signature before deserializing. Reactive denylists are insufficient as a primary defense, since any class on the classpath can become a new way in. A cookie is user input, whoever set it first.",
+   "sources": [
+    {
+     "id": "owasp-deserialization",
+     "citation": "OWASP Foundation. \"Deserialization Cheat Sheet.\" OWASP Cheat Sheet Series.",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "Never let the browser hand your server a live object.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-dv-031",
+   "serial": 165,
+   "concept": "developers",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "dv-031",
+   "kind": "choice",
+   "type": "developers",
+   "style": "spot-the-flaw",
+   "label": "For Developers",
+   "lead": "Look closely",
+   "prompt": "An API at api.app.example returns signed-in users' account data. To make the front end work, it copies whatever Origin header arrives into Access-Control-Allow-Origin, and sets Access-Control-Allow-Credentials to true.",
+   "ask": "What is the main flaw, or the best next step?",
+   "choices": [
+    "Nothing; browsers block cross-site reads no matter what the server says.",
+    "Nothing, as long as the API also checks for CSRF tokens.",
+    "Send Access-Control-Allow-Origin: * with credentials instead.",
+    "Any website can now read users' signed-in responses. Compare the Origin against a fixed list of exact origins and send it back only on a match; never allow null."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's CORS Security Cheat Sheet: Access-Control-Allow-Credentials lets a cross-origin script read responses to requests that carry credentials, and reflecting the Origin header unchecked with credentials lets any website read authenticated responses. Browsers reject * on credentialed requests; don't get around that by reflecting the origin. Compare Origin against a fixed allowlist of full origins and echo it only on an exact match; don't allow null. CORS isn't access control, and it doesn't prevent CSRF.",
+   "sources": [
+    {
+     "id": "owasp-cors",
+     "citation": "OWASP Foundation. \"CORS Security Cheat Sheet.\" OWASP Cheat Sheet Series.",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/CORS_Security_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "Name the origins you trust; don't echo whoever asks.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-dv-032",
+   "serial": 166,
+   "concept": "developers",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "dv-032",
+   "kind": "choice",
+   "type": "developers",
+   "style": "assumption-check",
+   "label": "For Developers",
+   "lead": "Common belief",
+   "prompt": "Once a site has a strict Content Security Policy, the team can stop worrying about cross-site scripting bugs in its code.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes. CSP removes XSS bugs from the code.",
+    "No. A strong CSP is a second layer that limits the damage; the code itself still has to prevent XSS.",
+    "Yes, as long as the policy allows 'unsafe-inline'.",
+    "No. CSP has nothing to do with scripts."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's Content Security Policy Cheat Sheet: a strong CSP provides an effective second layer of protection against several kinds of vulnerability, especially XSS, but it doesn't stop an application from containing them, and it should not be relied on as the only defense against XSS; good development practices still apply. 'unsafe-inline' allows inline scripts, which gives up much of the protection. Report-only mode lets you test a policy before enforcing it.",
+   "sources": [
+    {
+     "id": "owasp-csp",
+     "citation": "OWASP Foundation. \"Content Security Policy Cheat Sheet.\" OWASP Cheat Sheet Series.",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "CSP is a seatbelt, not a substitute for careful driving.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-dv-033",
+   "serial": 167,
+   "concept": "developers",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "dv-033",
+   "kind": "choice",
+   "type": "developers",
+   "style": "assumption-check",
+   "label": "For Developers",
+   "lead": "Common belief",
+   "prompt": "Redirecting every http:// request to https:// is all a site needs to keep its visitors on HTTPS.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes. A redirect happens too fast for anyone to interfere.",
+    "No. Sites should serve both HTTP and HTTPS and let visitors choose.",
+    "No. That first plain-HTTP request can be intercepted. Send a Strict-Transport-Security header, so browsers go straight to HTTPS from then on.",
+    "Yes, as long as the certificate is valid."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's HTTP Strict Transport Security Cheat Sheet: a user who types or bookmarks an http:// address is exposed to a man-in-the-middle attacker. HSTS tells supporting browsers to send no traffic over HTTP to the domain, converting those requests to HTTPS, and it won't let users click through invalid-certificate warnings. Use a long max-age and includeSubDomains (without it, subdomains are left out, and cookies can be manipulated from them); preload is an extra, lasting step.",
+   "sources": [
+    {
+     "id": "owasp-hsts",
+     "citation": "OWASP Foundation. \"HTTP Strict Transport Security Cheat Sheet.\" OWASP Cheat Sheet Series.",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "Tell the browser to use HTTPS before it asks.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-dv-034",
+   "serial": 168,
+   "concept": "developers",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "dv-034",
+   "kind": "choice",
+   "type": "developers",
+   "style": "scene",
+   "label": "For Developers",
+   "lead": "The situation",
+   "prompt": "Your checkout page loads a payment widget's JavaScript straight from the vendor's server, with no integrity attribute. Whatever that file contains on a given day runs on your page.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Nothing; a well-known vendor's file never changes.",
+    "Copy the vendor's script tag to every page, so it's consistent.",
+    "Load it over HTTPS, and that settles it.",
+    "Pin the reviewed version with Subresource Integrity, a hash the browser checks before running it, or host a reviewed copy yourself; consider a sandboxed iframe for vendor code."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's Third Party JavaScript Management Cheat Sheet: there's usually no guarantee that code hosted by a third party stays the same; vendor code runs with the user's privileges, and a breached vendor server can inject malicious JavaScript. Subresource Integrity ensures only the reviewed code runs (the vendor's server must allow CORS, and vendor updates break the hash). Other options: host the vendor's script yourself after review, or run it in a sandboxed iframe on a separate domain.",
+   "sources": [
+    {
+     "id": "owasp-third-party-js",
+     "citation": "OWASP Foundation. \"Third Party JavaScript Management Cheat Sheet.\" OWASP Cheat Sheet Series.",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "Run the script you reviewed, not whatever the vendor serves today.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-dv-035",
+   "serial": 169,
+   "concept": "developers",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "dv-035",
+   "kind": "choice",
+   "type": "developers",
+   "style": "spot-the-flaw",
+   "label": "For Developers",
+   "lead": "Look closely",
+   "prompt": "To protect stored card numbers, a developer wrote his own encryption routine that shifts and mixes bytes with a secret word. The secret word is written in the app's source code, and the encrypted numbers sit in the same database as everything else.",
+   "ask": "What is the main flaw, or the best next step?",
+   "choices": [
+    "Homemade encryption and a key in the source code. Use a standard algorithm such as AES in GCM mode from a trusted library, and keep the key out of the code, stored apart from the data.",
+    "Only that the database should be backed up more often.",
+    "Only that the secret word should be longer.",
+    "Nothing; attackers can't break an algorithm they've never seen."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's Cryptographic Storage Cheat Sheet says not to write your own algorithms. For symmetric encryption it recommends AES with a key of at least 128 bits (ideally 256), using an authenticated mode such as GCM or CCM. Don't hard-code keys in source code; store them apart from the encrypted data where possible, and rotate them when compromise is suspected or a set period ends.",
+   "sources": [
+    {
+     "id": "owasp-crypto-storage",
+     "citation": "OWASP Foundation. \"Cryptographic Storage Cheat Sheet.\" OWASP Cheat Sheet Series.",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "Use standard cryptography, and keep the key away from the lock.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ln-028",
+   "serial": 170,
+   "concept": "links",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ln-028",
+   "kind": "choice",
+   "type": "links",
+   "style": "spot-the-flaw",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "You're treasurer of the Maple Street Garden Club, whose addresses end in maplestreet-garden.example. This email shows the club president's usual address. When you press Reply, the To line fills in lee-park-club@freemail.example.",
+   "ask": "Where would your reply go?",
+   "choices": [
+    "To Lee's club address, since that's what the From line shows.",
+    "To freemail.example: the email carries a separate reply address, chosen by whoever wrote it. Don't reply; check with Lee by phone or in person.",
+    "Nowhere; an email can't have two different addresses.",
+    "To both addresses, so Lee will see it either way."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "The standard for email (RFC 5322) lets a message carry a Reply-To field, the addresses its author suggests replies be sent to; only without it do replies go to the From address. Whoever writes the message chooses both, so a familiar From line can come with a stranger's reply address. CISA's advice for a message that might be real is not to reply, but to reach the person another way. And sign-in details shouldn't go by email at all.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Lee Park &lt;lee-park@maplestreet-garden.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Quick question before tonight</p><p class=\"sf-body\">Can you send me the club's bank sign-in details? I want to check the balance before the meeting. Just reply here.</p></div>"
+   },
+   "sources": [
+    {
+     "id": "rfc-5322",
+     "citation": "Resnick, P., ed. \"Internet Message Format.\" RFC 5322, 2008.",
+     "url": "https://www.rfc-editor.org/rfc/rfc5322"
+    },
+    {
+     "id": "cisa-phishing",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+     "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    }
+   ],
+   "moral": "Check where Reply sends it, not just who it's from.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ln-029",
+   "serial": 171,
+   "concept": "links",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ln-029",
+   "kind": "choice",
+   "type": "links",
+   "style": "spot-the-flaw",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "North Bank's website is northbank.example. On your phone, this email's sender shows as service@northbank.example. You tap the name to see the full address.",
+   "ask": "Which domain did the email really come from?",
+   "choices": [
+    "Both; an email can come from two domains at once.",
+    "northbank.example, since display names are checked by your email provider.",
+    "northbank.example, since that's the address your phone showed.",
+    "mailer-hub.example. The bank address shown first is only the display name, text the sender typed; the real address is the one in angle brackets."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "In the email standard (RFC 5322), a sender can be written as a display name followed by the address in angle brackets, and the display name is just a phrase. Nothing stops that phrase from looking like an email address. Many phones show only the display name until you tap it. CISA lists incorrect email addresses, and urgent threats like this 12-hour deadline, among the signs of phishing.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> service@northbank.example &lt;nb-alerts@mailer-hub.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Your card has been paused</p><p class=\"sf-body\">We paused your card after unusual activity. Sign in within 12 hours to restore it.</p></div>"
+   },
+   "sources": [
+    {
+     "id": "rfc-5322",
+     "citation": "Resnick, P., ed. \"Internet Message Format.\" RFC 5322, 2008.",
+     "url": "https://www.rfc-editor.org/rfc/rfc5322"
+    },
+    {
+     "id": "cisa-phishing",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+     "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    }
+   ],
+   "moral": "A name that looks like an address is still just a name.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ln-030",
+   "serial": 172,
+   "concept": "links",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "ln-030",
+   "kind": "choice",
+   "type": "links",
+   "style": "scene",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "Your water company, Harbor Water, has its site at harborwater.example. This email says your bill is ready, and its Pay now button goes to the address below.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Pay through it; the address starts with harborwater.",
+    "Pay through it, since the email came from harborwater.example.",
+    "Reply to ask whether paysite.example is really theirs.",
+    "Don't pay through the button. The link opens a site under paysite.example, not harborwater.example; go to harborwater.example yourself and use its own Pay link."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "Domain names are read from the most specific label on the left to the least specific on the right (RFC 1034), and whoever controls a domain controls every name under it. So harborwater.paysite.example is a name that paysite.example's owner created. Some companies do use outside payment services, but you can't tell that from the link, and a From line can be faked. CISA's advice is to reach the company through a site you find yourself.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Harbor Water &lt;billing@harborwater.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Your December bill is ready</p><p class=\"sf-body\">Your bill of 64.20 is due January 10. Pay online in a few minutes.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://harborwater.paysite.example/pay\">Pay now</span></p><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://harborwater.paysite.example/pay</code></span></p></div>"
+   },
+   "sources": [
+    {
+     "id": "rfc-1034",
+     "citation": "Mockapetris, P. \"Domain Names: Concepts and Facilities.\" RFC 1034 (STD 13), 1987.",
+     "url": "https://www.rfc-editor.org/rfc/rfc1034"
+    },
+    {
+     "id": "cisa-phishing",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+     "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    }
+   ],
+   "moral": "The name on the left can be anyone's; the right end is the owner.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ln-031",
+   "serial": 173,
+   "concept": "links",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ln-031",
+   "kind": "choice",
+   "type": "links",
+   "style": "spot-the-flaw",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "North Bank's website is northbank.example. An email has two sign-in links that differ by a single character.",
+   "ask": "Which link opens a site the bank controls?",
+   "choices": [
+    "Both; the dot and the hyphen mean the same thing.",
+    "Neither; an address with extra words in front is always fake.",
+    "Link 2; a hyphen is how banks mark their secure sites.",
+    "Link 1. secure.northbank.example is a name under northbank.example; secure-northbank.example is a separate name that anyone could register."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "In a domain name the dot separates labels, read from most specific to least (RFC 1034), so secure.northbank.example is a subdomain of northbank.example, which only the bank controls. A hyphen is just a character inside a label: secure-northbank.example is a different name under .example. CISA lists links that are slightly off as a sign of phishing. Even when a link is the bank's, going to the site yourself is always fine.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> North Bank &lt;alerts@northbank.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Two ways to sign in</p><p class=\"sf-body\">Use either link below to sign in.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://secure.northbank.example/login\">Sign in (link 1)</span> <span class=\"sf-link\" title=\"https://secure-northbank.example/login\">Sign in (link 2)</span></p><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://secure.northbank.example/login</code></span><span>Link 2 goes to: <code>https://secure-northbank.example/login</code></span></p></div>"
+   },
+   "sources": [
+    {
+     "id": "rfc-1034",
+     "citation": "Mockapetris, P. \"Domain Names: Concepts and Facilities.\" RFC 1034 (STD 13), 1987.",
+     "url": "https://www.rfc-editor.org/rfc/rfc1034"
+    },
+    {
+     "id": "cisa-phishing",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+     "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    }
+   ],
+   "moral": "A dot keeps it in the family; a hyphen makes a stranger.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ln-032",
+   "serial": 174,
+   "concept": "links",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "ln-032",
+   "kind": "choice",
+   "type": "links",
+   "style": "scene",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "You work at Bluepine Supply, whose email addresses end in bluepine.example. Your email system puts a warning at the top of messages that come from outside the company. This one arrives.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Ignore the warning; it appears on lots of harmless mail.",
+    "Use the link; the help desk's name is right there.",
+    "Reply and ask the help desk whether it's real.",
+    "The warning says it came from outside, yet it claims to be your own help desk, from bluepine-it.example. Don't use the link; report it with your email's report button."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "CISA's counter-phishing guide recommends warning banners on emails with links and attachments that come from outside the organization. An outside warning on a message that claims to be from inside is a mismatch worth noticing. Here the address is bluepine-it.example, not bluepine.example. CISA's phishing advice: don't reply or use the link, and report the message with the report option.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Bluepine IT Help Desk &lt;helpdesk@bluepine-it.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Your password expires today</p><p class=\"sf-body\">[EXTERNAL] This message came from outside Bluepine Supply. Be careful with links and attachments. --- Your password expires at 5 p.m. Keep your current password by confirming it below.</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://bluepine-it.example/keep\">Keep my password</span></p><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://bluepine-it.example/keep</code></span></p></div>"
+   },
+   "sources": [
+    {
+     "id": "cisa-counter-phishing",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Capacity Enhancement Guide: Counter-Phishing Recommendations for Federal Agencies.\" January 12, 2021 (file revised August 2023).",
+     "url": "https://www.cisa.gov/sites/default/files/2023-09/CISA_CEG_Counter-Phishing_Guidance_for_Federal_Agencies%20Aug-23%20Revision.pdf"
+    },
+    {
+     "id": "cisa-phishing",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Recognize and Report Phishing.\" Secure Our World.",
+     "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+    }
+   ],
+   "moral": "An outside warning on a message from your own team is the tell.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ln-033",
+   "serial": 175,
+   "concept": "links",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "ln-033",
+   "kind": "choice",
+   "type": "links",
+   "style": "scene",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "At work, an email said a document had been shared with you. You clicked, typed your work password on the page that opened, and only then noticed the address wasn't your company's.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Say nothing; it's embarrassing, and maybe nothing will happen.",
+    "Go back to the page and type a wrong password, to confuse them.",
+    "Tell your IT or security team right away, and change the password at once from the company's real sign-in page. Reporting quickly limits the damage.",
+    "Close the page and wait to see whether anything odd happens."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The UK's National Cyber Security Centre says organizations should make it easy to report suspicious email and drop the blame around clicking, so people who click report it promptly; those reports are a useful source of intelligence. The FTC's advice for anyone who has typed an email password into a phishing page is to change it right away and turn on two-factor sign-in. At work, the security team needs to know quickly too.",
+   "sources": [
+    {
+     "id": "ncsc-bad-links",
+     "citation": "National Cyber Security Centre (UK). \"Telling users to 'avoid clicking bad links' still isn't working.\" Blog post, December 20, 2022.",
+     "url": "https://www.ncsc.gov.uk/blog-post/telling-users-to-avoid-clicking-bad-links-still-isnt-working"
+    },
+    {
+     "id": "ftc-invite-scam",
+     "citation": "Federal Trade Commission. \"Asked to enter your email address and password to open a party invite? That's a scam.\" Consumer Alert, May 26, 2026.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2026/05/asked-enter-your-email-address-and-password-open-party-invite-thats-scam"
+    }
+   ],
+   "moral": "Clicked by mistake? Report it fast.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ln-034",
+   "serial": 176,
+   "concept": "links",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "ln-034",
+   "kind": "choice",
+   "type": "links",
+   "style": "assumption-check",
+   "label": "Links and Addresses",
+   "lead": "The link",
+   "prompt": "A web address written as plain text in an email, not as a clickable link, is safe to copy and paste into your browser.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes, as long as you paste it into a private browsing window.",
+    "No. Addresses written as plain text are always fake.",
+    "No. Pasting it takes you to exactly the site a click would. Read its host first, or go to the site you know instead.",
+    "Yes. Only clickable links can lead to harmful sites."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "CISA's counter-phishing guide discusses tools that turn links in email into plain text, making them unclickable. It notes that people can still copy the text into the address bar and go to that address, so protections against malicious sites are still needed. Copying a link changes how you get there, not where you end up. Read the host from the right end, or skip the message and go to the site yourself.",
+   "sources": [
+    {
+     "id": "cisa-counter-phishing",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Capacity Enhancement Guide: Counter-Phishing Recommendations for Federal Agencies.\" January 12, 2021 (file revised August 2023).",
+     "url": "https://www.cisa.gov/sites/default/files/2023-09/CISA_CEG_Counter-Phishing_Guidance_for_Federal_Agencies%20Aug-23%20Revision.pdf"
+    }
+   ],
+   "moral": "Pasting a link goes where clicking would.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ph-028",
+   "serial": 177,
+   "concept": "phishing",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ph-028",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "spot-the-flaw",
+   "label": "Phishing",
+   "lead": "Look closely",
+   "prompt": "You haven't applied for any grant. This text arrives.",
+   "ask": "What gives it away?",
+   "choices": [
+    "Nothing, as long as they promise a refund if you change your mind.",
+    "Only that it came by text; the same offer by letter would be fine.",
+    "The government doesn't contact people out of the blue about grants, real grants need an application, and no agency charges a fee to get one, least of all by gift card.",
+    "Nothing; the office name sounds official, and the fee is small next to the grant."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's page on government grant scams: scammers reach out by phone, text, email or social media to say you qualify for free government money, sometimes under made-up agency names. You will always be told you qualify, and then asked for a fee or your bank details. The government doesn't contact people out of the blue about grants; real grants take an application and are for a specific purpose. No agency asks you to pay to get a grant, and a demand for gift cards, reload cards, wire transfers or cryptocurrency is always a scam. A promised refund is a lie too.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> +1 555 0184</p><div class=\"sf-bubble\"><p class=\"sf-body\">Federal Grant Release Office: Congratulations! You qualify for a 9,000 government grant for home repairs. To release it today, pay the 199 processing fee with a gift card and reply with the card number.</p></div></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-grant-scams",
+     "citation": "Federal Trade Commission. \"Government Grant Scams.\" Consumer Advice, August 2022.",
+     "url": "https://consumer.ftc.gov/articles/government-grant-scams"
+    }
+   ],
+   "moral": "Free government money never comes with a fee.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ph-029",
+   "serial": 178,
+   "concept": "phishing",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "ph-029",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "scene",
+   "label": "Phishing",
+   "lead": "The situation",
+   "prompt": "A caller who sounds calm and professional says he's from a federal agency. Your Social Security number has been suspended, he says, because it's linked to a crime. To reactivate it, you must confirm the number and pay a fee today.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Hang up. Social Security numbers don't get suspended. If you're worried, contact the agency yourself at a number or site you already know is real.",
+    "Trust it if your caller ID shows the agency's real number.",
+    "Confirm only the last four digits, to see whether he's real.",
+    "Pay the fee, but ask for a receipt."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "The FTC says it plainly: Social Security numbers do not get suspended. This is a variation of the government imposter scam, after your number, your bank account or other personal details, and the caller poses as someone protecting you from a scam while drawing you into one. Don't confirm personal information to anyone who contacts you; scammers use official-sounding names and can fake caller ID. Government agencies usually contact people by postal mail. Reach the agency through a number or website you already know.",
+   "sources": [
+    {
+     "id": "ftc-ssn-suspended",
+     "citation": "Federal Trade Commission. \"Your Social Security number isn't suspended. Ever.\" Consumer Alert, August 30, 2022.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2022/08/your-social-security-number-isnt-suspended-ever"
+    }
+   ],
+   "moral": "A suspended Social Security number is a story, not a fact.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ph-030",
+   "serial": 179,
+   "concept": "phishing",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ph-030",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "spot-the-flaw",
+   "label": "Phishing",
+   "lead": "Look closely",
+   "prompt": "This text arrives from a number you don't know.",
+   "ask": "What gives it away?",
+   "choices": [
+    "Only the fee; pay nothing, but use the link to see what you're owed.",
+    "Nothing; unclaimed money is real, so the message is too.",
+    "Nothing; it gives an exact amount, so they must have your records.",
+    "State unclaimed property programs don't text you, don't rush you and don't charge to search. Ignore the link and search your state's official site yourself, for free."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "The FTC warns that a call or text saying you're owed unclaimed money may be a phishing scam, often from someone posing as a government agency and naming an exact amount. A deadline, a claim window \"extended just for you\", requests for personal information or an upfront processing fee are all signs. Government agencies don't call or text asking you to pay to search for unclaimed funds, and state programs don't send text alerts. Every state has a free search on its official site. The link here opens claim-funds-now.example.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> 555-0173</p><div class=\"sf-bubble\"><p class=\"sf-body\">State Unclaimed Property Division: you are owed 2,341.17. Your claim window closes in 48 hours. Pay the 29.99 processing fee to release your funds:</p><p class=\"sf-links\"><span class=\"sf-link\" title=\"https://claim-funds-now.example/release\">Claim my funds</span></p></div><p class=\"sf-hrefs\"><span>Link 1 goes to: <code>https://claim-funds-now.example/release</code></span></p></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-unclaimed-funds",
+     "citation": "Federal Trade Commission. \"How to handle unexpected calls about unclaimed funds.\" Consumer Alert, March 30, 2026.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2026/03/how-handle-unexpected-calls-about-unclaimed-funds"
+    }
+   ],
+   "moral": "Searching for your own unclaimed money is free.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ph-031",
+   "serial": 180,
+   "concept": "phishing",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "ph-031",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "scene",
+   "label": "Phishing",
+   "lead": "The situation",
+   "prompt": "You've been looking for a purebred puppy, which usually costs a few thousand. An online ad offers one for 350. The seller emails: another family wants him, so to hold him you must pay the full price by payment app today.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Pay, as long as the seller sends more photos of the puppy first.",
+    "Pay quickly; good puppies go fast.",
+    "Don't pay. A price far below normal, a rush and a demand for up-front payment by payment app are the signs of a pet scam. Look the seller up, or adopt from a local shelter.",
+    "Pay half now and half on delivery."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's alert on pet scams: fake ads list purebred puppies for a few hundred dollars when they often cost thousands, push you to decide before the puppy \"goes to another home\", and insist you pay before you get anything; the puppy may not exist. A cute photo is the bait. Only scammers say you must pay by gift card, payment app, cryptocurrency or wire transfer, because that money is hard to get back. Search the seller's name with words like \"scam\" or \"complaint\", or look at a local rescue or shelter.",
+   "sources": [
+    {
+     "id": "ftc-pet-scams",
+     "citation": "Federal Trade Commission. \"Getting a pet? Avoid scams.\" Consumer Alert, December 16, 2024.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2024/12/getting-pet-avoid-scams"
+    },
+    {
+     "id": "ftc-pay-methods",
+     "citation": "Federal Trade Commission. \"A way to spot scams: how someone asks you to pay.\" Consumer Alert, July 22, 2026.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2026/07/way-spot-scams-how-someone-asks-you-pay"
+    }
+   ],
+   "moral": "A bargain puppy with a deadline is bait.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ph-032",
+   "serial": 181,
+   "concept": "phishing",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "ph-032",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "spot-the-flaw",
+   "label": "Phishing",
+   "lead": "Look closely",
+   "prompt": "You bank with North Bank, whose website is northbank.example. This text arrives.",
+   "ask": "What's the hook, and what should you do?",
+   "choices": [
+    "Nothing; it has no link, so it's safe to answer.",
+    "Getting you to reply is the hook: a reply leads to a 'fraud agent' who works you over. Don't reply; check your account in the bank's app or at the number on your card.",
+    "Reply YES so the bank stops bothering you.",
+    "Reply NO, since you didn't make the purchase."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "The FTC reports that the most-reported text scam looks like a fraud alert from your bank: it says there's suspicious activity, or asks you to reply yes or no to confirm a large purchase you didn't make. There's no real problem; the scammers want your money or personal information, and the reply is how they start. Don't respond. If a text might be real, contact the company with a phone number or website you know is real, and forward scam texts to 7726 (SPAM).",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-text\"><p class=\"sf-tag\">Illustration: a text message</p><p class=\"sf-head\"><span>From:</span> 555-0129</p><div class=\"sf-bubble\"><p class=\"sf-body\">North Bank Fraud Alert: Did you attempt a purchase of 1,249.00 at Electronics Hub? Reply YES or NO.</p></div></div>"
+   },
+   "sources": [
+    {
+     "id": "ftc-scammy-texts",
+     "citation": "Federal Trade Commission. \"Have you been getting scammy text messages?\" Consumer Alert, June 8, 2023.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2023/06/have-you-been-getting-scammy-text-messages"
+    }
+   ],
+   "moral": "A fake fraud alert just wants you to answer.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ph-033",
+   "serial": 182,
+   "concept": "phishing",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "ph-033",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "scene",
+   "label": "Phishing",
+   "lead": "The situation",
+   "prompt": "After a windstorm, a man knocks on your door. He can fix your damaged roof today at a discount, he says, if you sign now, pay the full price in cash up front and sign your insurance check over to him. He says he doesn't need a license for this kind of work.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Sign the insurance check over to him, since the insurer pays for it anyway.",
+    "Accept, but pay by payment app instead of cash.",
+    "Say no for now. Get written estimates from licensed, insured contractors, a written contract, never sign over your insurance check, and don't pay in full up front or in cash.",
+    "Accept; storm repairs are urgent, and the discount won't last."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's advice after weather emergencies lists the signs of a repair scam: claiming no license is needed, a discount only if you sign right away, asking you to sign over your insurance check, wanting full payment up front, and insisting on cash, wire, gift card, payment app or cryptocurrency. Check the contractor's license and insurance, get several estimates and a written contract, never sign an insurance check over (ask your bank about paying in stages instead), pay by credit card or check, and don't make the final payment until the work is done.",
+   "sources": [
+    {
+     "id": "ftc-weather-scams",
+     "citation": "Federal Trade Commission. \"How To Avoid Scams After Weather Emergencies and Natural Disasters.\" Consumer Advice, September 2025.",
+     "url": "https://consumer.ftc.gov/articles/how-avoid-scams-after-weather-emergencies-and-natural-disasters"
+    }
+   ],
+   "moral": "After a storm, the fastest offer is the one to check.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-ph-034",
+   "serial": 183,
+   "concept": "phishing",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "ph-034",
+   "kind": "choice",
+   "type": "phishing",
+   "style": "assumption-check",
+   "label": "Phishing",
+   "lead": "Common belief",
+   "prompt": "If Medicare is sending you a new card, someone from Medicare will call first to confirm your Medicare number.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "No. Real Medicare cards are free and mailed automatically, and Medicare won't call out of the blue to ask for your number or a payment. Hang up and call Medicare yourself.",
+    "No. Medicare charges a small fee for a new card, and asks for it by mail.",
+    "Yes. Medicare always checks your number by phone before mailing a card.",
+    "Yes, but only if the caller already knows your name and address."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's Medicare alert: scammers pose as Medicare, may already know some of your personal information, and say you need a \"new\" or \"updated\" card. Real Medicare cards are free and come in the mail automatically. Medicare won't call, text or email out of the blue to ask for your Medicare, bank or card number, or for a payment; it asks you to verify information only when you contact it first. Caller ID can be faked, so hang up and call Medicare's own number.",
+   "sources": [
+    {
+     "id": "ftc-medicare-scams",
+     "citation": "Federal Trade Commission. \"This Medicare Open Enrollment season, learn how to protect yourself from scams.\" Consumer Alert, September 30, 2025.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2025/09/medicare-open-enrollment-season-learn-how-protect-yourself-scams"
+    }
+   ],
+   "moral": "Medicare cards come in the mail, for free.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-pw-029",
+   "serial": 184,
+   "concept": "passwords",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "pw-029",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "scene",
+   "label": "Passwords and Sign-in",
+   "lead": "The situation",
+   "prompt": "You've made a security key the only second step for your email, and turned off every other option. The key lives on your keyring, and you have no other key.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Write your password on the key, so whoever finds it can return it.",
+    "Go back to passwords only; keys are too easy to lose.",
+    "Add a second way in now, such as a spare key kept safe at home or a passkey on your phone, so losing the keyring doesn't lock you out.",
+    "Nothing; a security key can't be phished, so one is all you need."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "NIST SP 800-63B-4 says services should encourage people to keep at least two separate means of authentication, and shall let them register more than one. If a security key is your only second step, losing it leaves you only with account recovery. NIST also describes saved recovery codes, stored offline, for use if another authenticator is lost or stops working.",
+   "sources": [
+    {
+     "id": "nist-800-63b-4",
+     "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+     "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    }
+   ],
+   "moral": "The strongest key still needs a spare.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-pw-030",
+   "serial": 185,
+   "concept": "passwords",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "pw-030",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "spot-the-flaw",
+   "label": "Passwords and Sign-in",
+   "lead": "Look closely",
+   "prompt": "You forgot your password for Fernhill Library's catalog and asked for help. This email arrives a minute later.",
+   "ask": "What does this tell you?",
+   "choices": [
+    "Nothing; it's a helpful reminder from the real library.",
+    "Only that the password is too long.",
+    "The site keeps your password in a form it can read back, not salted and hashed as NIST requires. Change it, and make sure you don't use it anywhere else.",
+    "Only that the email should have been encrypted."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "NIST SP 800-63B-4 says passwords shall be salted and hashed with a suitable password hashing scheme. OWASP's Password Storage Cheat Sheet explains why: hashing is one-way, so even the site can't recover the original. A site that can email your password back has stored it in plain text or with reversible encryption, so anyone who breaks in can read it. The email itself now sits in your inbox too. If you reused it elsewhere, those accounts are at risk as well.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Fernhill Library &lt;no-reply@fernhill-library.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Your password reminder</p><p class=\"sf-body\">As requested, your password is: Blue-Heron-Canoe-1987. Keep this email for your records.</p></div>"
+   },
+   "sources": [
+    {
+     "id": "nist-800-63b-4",
+     "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+     "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    },
+    {
+     "id": "owasp-password-storage",
+     "citation": "OWASP Foundation. \"Password Storage Cheat Sheet.\" OWASP Cheat Sheet Series.",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+    }
+   ],
+   "moral": "A site that can send your password back is keeping it wrong.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-pw-031",
+   "serial": 186,
+   "concept": "passwords",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "pw-031",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "spot-the-flaw",
+   "label": "Passwords and Sign-in",
+   "lead": "Look closely",
+   "prompt": "Your username at Cedar Lake Credit Union is rgarcia. The new password you've chosen there is CedarLake-rgarcia-2026, which is 22 characters long.",
+   "ask": "What's wrong with it?",
+   "choices": [
+    "Only that it includes a number.",
+    "Only that it needs a symbol other than a hyphen.",
+    "Nothing; 22 characters is well past the minimum.",
+    "It's built from the site's name, your username and the year, which are exactly the expected words NIST says sites should block, however long the result."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "NIST SP 800-63B-4 says verifiers shall compare new passwords against a blocklist of commonly used, expected or compromised values, and that the list should include context-specific words such as the name of the service, the username and words made from them. Length helps only when the password isn't predictable. A password made of the site, the username and the year is one of the first things to guess.",
+   "sources": [
+    {
+     "id": "nist-800-63b-4",
+     "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+     "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    }
+   ],
+   "moral": "Don't build a password from what's printed on the sign-in page.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-pw-032",
+   "serial": 187,
+   "concept": "passwords",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "pw-032",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "assumption-check",
+   "label": "Passwords and Sign-in",
+   "lead": "Common belief",
+   "prompt": "A six-digit PIN that unlocks your security key is far too weak, since a password should be at least 15 characters.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes. The PIN is sent to the website, just like a password.",
+    "Yes. Anyone online can try every six-digit PIN in minutes.",
+    "No. PINs are stronger than passwords of any length.",
+    "No. The PIN never leaves the key and works only on the key itself, which shuts itself off after a few wrong guesses, so an attacker would need the key in hand."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "NIST SP 800-63B-4 treats a PIN that unlocks an authenticator as an activation secret, not a password. It must be at least four characters and should be at least six, and may be all digits. The authenticator or verifier shall allow no more than 10 wrong tries in a row and then disable the authenticator. The activation secret shall stay within the authenticator and the device it's used with, so it's never sent to the website. That's why a short PIN can be safe when a short password isn't.",
+   "sources": [
+    {
+     "id": "nist-800-63b-4",
+     "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+     "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    }
+   ],
+   "moral": "A key's PIN guards the key, not the account on the internet.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-pw-033",
+   "serial": 188,
+   "concept": "passwords",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "pw-033",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "scene",
+   "label": "Passwords and Sign-in",
+   "lead": "The situation",
+   "prompt": "A text says North Bank needs you to sign in. You tap its link, and a sign-in page that looks just like the bank's opens. Your password manager, which always fills in your bank password, offers nothing this time. North Bank's site is northbank.example.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Turn off the password manager, since it's getting in the way.",
+    "Type the password from memory instead.",
+    "Treat the silence as a warning: don't copy the password in by hand. Close the page and go to northbank.example yourself.",
+    "Copy the password from the manager and paste it in; the manager must be glitching."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The UK's National Cyber Security Centre says password managers are better than people at spotting fake websites, and that some recognize real sites and won't autofill on fake ones. A manager that normally fills your bank password and stays quiet here has noticed what's in the address bar: northbank-login.example, not northbank.example. Copying the password in by hand overrides that check. The safe move is to go to the bank's site yourself.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-page\"><p class=\"sf-tag\">Illustration: a web page (a drawing, not a working form)</p><p class=\"sf-bar\"><code>https://northbank-login.example/signin</code></p><p class=\"sf-title\">North Bank: Sign in</p><p class=\"sf-body\">Sign in to continue. Enter your username and password.</p><div class=\"sf-fake\" aria-hidden=\"true\"><span>Email</span><span>Password</span><span class=\"sf-fake-button\">Sign in</span></div></div>"
+   },
+   "sources": [
+    {
+     "id": "ncsc-password-managers",
+     "citation": "National Cyber Security Centre (UK). \"What does the NCSC think of password managers?\" Blog post, January 24, 2017 (page last modified March 2026).",
+     "url": "https://www.ncsc.gov.uk/blog-post/what-does-ncsc-think-password-managers"
+    },
+    {
+     "id": "ncsc-phishing",
+     "citation": "National Cyber Security Centre (UK). \"Phishing attacks: defending your organisation.\" Guidance, version 2.0, reviewed February 13, 2024.",
+     "url": "https://www.ncsc.gov.uk/guidance/phishing"
+    }
+   ],
+   "moral": "When the password manager won't fill, look at the address.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-pw-034",
+   "serial": 189,
+   "concept": "passwords",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "pw-034",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "assumption-check",
+   "label": "Passwords and Sign-in",
+   "lead": "Common belief",
+   "prompt": "If a breached site says the stolen passwords were hashed, there's no need to change yours.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes. A hashed password can never be worked out.",
+    "No. Hashing makes passwords easier to read than plain text.",
+    "Yes, unless the site emails you to say yours was cracked.",
+    "No. Attackers can try millions of guesses against stolen hashes offline, and guessable passwords fall. Change it there, and anywhere you reused it."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "OWASP's Password Storage Cheat Sheet: hashing is one-way, but attackers who steal hashes guess candidate passwords from leaked lists, wordlists or brute force, hash each guess and compare, and cheap graphics cards and rented servers make that affordable. Strong, unique passwords hashed with a modern scheme are very hard to crack; common or reused ones are not. NIST SP 800-63B-4 says services shall force a password change when there's evidence of compromise.",
+   "sources": [
+    {
+     "id": "owasp-password-storage",
+     "citation": "OWASP Foundation. \"Password Storage Cheat Sheet.\" OWASP Cheat Sheet Series.",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+    },
+    {
+     "id": "nist-800-63b-4",
+     "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+     "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    }
+   ],
+   "moral": "Hashed isn't the same as safe; change it.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-pw-035",
+   "serial": 190,
+   "concept": "passwords",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "pw-035",
+   "kind": "choice",
+   "type": "passwords",
+   "style": "assumption-check",
+   "label": "Passwords and Sign-in",
+   "lead": "Common belief",
+   "prompt": "A sign-in code sent to your email is just as strong a second step as a code from an authenticator app.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes, and it's stronger, because email is encrypted.",
+    "Yes, as long as your email account has a long password.",
+    "No. NIST doesn't allow email as an out-of-band authenticator: email doesn't prove you hold a particular device, and anyone who gets into your mailbox gets the code too.",
+    "Yes. A code is a code, wherever it's sent."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "NIST SP 800-63B-4 (3.1.3.1) says email shall not be used for out-of-band authentication. An out-of-band authenticator proves you have a specific device; a mailbox can be opened from anywhere with its password. (NIST notes that codes used only to confirm an email address, or as recovery codes, aren't covered by this rule.) Where you have a choice, an authenticator app, a passkey or a security key is the stronger second step.",
+   "sources": [
+    {
+     "id": "nist-800-63b-4",
+     "citation": "National Institute of Standards and Technology. Digital Identity Guidelines: Authentication and Authenticator Management, NIST SP 800-63B-4. July 2025.",
+     "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+    }
+   ],
+   "moral": "A code in your mailbox is only as safe as the mailbox.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-rr-027",
+   "serial": 191,
+   "concept": "real-risks",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "rr-027",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "scene",
+   "label": "Real or Imagined",
+   "lead": "The situation",
+   "prompt": "You file your taxes online, and the return is rejected as a duplicate: one has already been filed under your Social Security number. You haven't filed yet this year.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Wait until next year; it's probably a glitch.",
+    "Mail a paper return instead; that clears it up.",
+    "Call the number in a text offering to fix rejected returns.",
+    "Treat it as tax identity theft: follow the tax agency's instructions, and report it on the FTC's identity theft site, which prepares the tax agency's affidavit and a recovery plan."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's page on tax identity theft: if you file online and the tax agency rejects your return as a duplicate, someone may have already filed using your Social Security number. Follow the instructions in any letter from the agency, and report it to the FTC's identity theft site, which creates an FTC Identity Theft Report, the tax agency's identity theft affidavit (Form 14039) and a personal recovery plan. Don't share personal information with anyone who calls, emails or texts claiming to be from the tax agency.",
+   "sources": [
+    {
+     "id": "ftc-tax-id-theft",
+     "citation": "Federal Trade Commission. \"What To Know About Tax Identity Theft.\" Consumer Advice, October 2024.",
+     "url": "https://consumer.ftc.gov/articles/what-know-about-tax-identity-theft"
+    }
+   ],
+   "moral": "A duplicate return you didn't file means someone used your number.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-rr-028",
+   "serial": 192,
+   "concept": "real-risks",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "rr-028",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "assumption-check",
+   "label": "Real or Imagined",
+   "lead": "Common belief",
+   "prompt": "Debit cards and credit cards protect you the same way if a thief uses them.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes, as long as you report it within a year.",
+    "No. Debit cards are safer, since the money comes straight from your account.",
+    "Yes. Federal law treats them exactly the same.",
+    "No. With a credit card the most you'd owe is 50. With a debit card it depends on how fast you report, and after 60 days you could lose everything taken."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's page on lost or stolen cards: for a credit card, you owe nothing if you report before it's used, and at most 50 if it's used first. For an ATM or debit card, it's 0 if you report before any charges; up to 50 within two business days of learning of the loss; up to 500 after that but within 60 days of your statement; and after that you could lose everything taken, and possibly more from linked accounts. Report quickly and check statements often.",
+   "sources": [
+    {
+     "id": "ftc-lost-cards",
+     "citation": "Federal Trade Commission. \"Lost or Stolen Credit, ATM, and Debit Cards.\" Consumer Advice, January 2022.",
+     "url": "https://consumer.ftc.gov/articles/lost-or-stolen-credit-atm-and-debit-cards"
+    }
+   ],
+   "moral": "With a debit card, how fast you report decides what you lose.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-rr-029",
+   "serial": 193,
+   "concept": "real-risks",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "rr-029",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "scene",
+   "label": "Real or Imagined",
+   "lead": "The situation",
+   "prompt": "At a gas pump, you reach for the card reader. It wiggles when you touch it, and it doesn't look like the readers on the other pumps.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Use it, then check your statement next month.",
+    "Push the reader back into place, then use it.",
+    "Use it with a debit card and PIN, which is the safest choice.",
+    "Don't put your card in. Tell the attendant or manager, and pay somewhere else."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "The FTC warns that skimmers are illegal card readers attached to payment terminals, including gas pumps; they copy the data from a card's magnetic stripe without your knowledge, and victims often learn only from a statement or overdraft notice. Its advice for any card reader: if it's loose, off-center or parts of it wiggle, don't put your card there; report it to the manager and consider going elsewhere. Scammers also hide cameras near skimmers to record PINs.",
+   "sources": [
+    {
+     "id": "ftc-skimming-snap",
+     "citation": "Federal Trade Commission. \"Protect your SNAP benefits from illegal card skimmers.\" Consumer Alert, May 30, 2024.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2024/05/protect-your-snap-benefits-illegal-card-skimmers"
+    },
+    {
+     "id": "ftc-skimming-gas",
+     "citation": "Federal Trade Commission. \"Watch out for card skimming at the gas pump.\" Consumer Alert, August 7, 2018.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2018/08/watch-out-card-skimming-gas-pump"
+    }
+   ],
+   "moral": "A loose card reader can be a skimmer.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-rr-030",
+   "serial": 194,
+   "concept": "real-risks",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "rr-030",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "assumption-check",
+   "label": "Real or Imagined",
+   "lead": "Common belief",
+   "prompt": "If a form at a doctor's office or your child's school asks for your Social Security number, you have to fill it in.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Not necessarily. Ask why they need it, how they'll protect it, and whether another identifier or the last four digits will do. If the answers don't satisfy you, don't share it.",
+    "Yes, as long as the form is on paper, not online.",
+    "No. It's illegal for anyone except the government to ask.",
+    "Yes. Any office that asks is entitled to it."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's page on identity theft says some organizations that ask for your Social Security number might not really need it, and gives a medical provider, a business and your child's school as examples. Before sharing it, ask: Why do you need it? How will you protect it? Can you use a different identifier? Can you use just the last four digits? If you aren't satisfied with the answers, don't share it.",
+   "sources": [
+    {
+     "id": "ftc-identity-theft",
+     "citation": "Federal Trade Commission. \"What To Know About Identity Theft.\" Consumer Advice, September 2024.",
+     "url": "https://consumer.ftc.gov/articles/what-know-about-identity-theft"
+    }
+   ],
+   "moral": "Ask why before you write your Social Security number down.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-rr-031",
+   "serial": 195,
+   "concept": "real-risks",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "rr-031",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "scene",
+   "label": "Real or Imagined",
+   "lead": "The situation",
+   "prompt": "You have a full-time job, but a letter from your state's unemployment agency says your claim for benefits has been approved. You never filed one.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Wait to see whether money shows up in your account.",
+    "Throw it away; the agency will sort it out when no one cashes the checks.",
+    "Ignore it; you didn't file, so it's not your problem.",
+    "Act now: tell your employer, tell the state workforce agency so it can investigate, report it on the FTC's identity theft site, and think about freezing your credit."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's alert: if someone uses your Social Security number to file an unemployment claim, that's identity theft, and you may hear about it from the state agency or your employer. Don't ignore it; it can lead to problems like wage garnishment or tax identity theft. Report it to your employer and your state workforce agency, then to the FTC's identity theft site for a free recovery plan. Consider a free credit freeze with each of the three bureaus, check your credit reports often, and consider a tax Identity Protection PIN.",
+   "sources": [
+    {
+     "id": "ftc-unemployment-id-theft",
+     "citation": "Federal Trade Commission. \"Got a letter about unemployment benefits you didn't file? That's identity theft.\" Consumer Alert, February 17, 2026.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2026/02/got-letter-about-unemployment-benefits-you-didnt-file-thats-identity-theft"
+    }
+   ],
+   "moral": "A benefits letter you didn't ask for is identity theft.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-rr-032",
+   "serial": 196,
+   "concept": "real-risks",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "rr-032",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "scene",
+   "label": "Real or Imagined",
+   "lead": "The situation",
+   "prompt": "You're buying a gift card at a store for a friend's birthday. On the card you picked, the strip over the PIN on the back looks scratched.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Pick a different card, show the scratched one to a cashier or manager, and think about another store. Pay by credit card if you can, and keep the receipt.",
+    "Buy it and give it right away, before anyone can use it.",
+    "Scratch it the rest of the way to check the PIN, then buy it.",
+    "Buy it anyway; the money isn't on it until you pay."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "The FTC warns that scammers tamper with gift cards on store displays, removing protective stickers or scratching the back to copy the number and PIN. Then they wait for you to load money onto the card and drain it, without ever holding the card. Check for tampering and tell a cashier or manager; cards may be tampered with in batches, so consider another store. Pay by credit card for the most protection, and keep the card and receipt to report problems.",
+   "sources": [
+    {
+     "id": "ftc-gift-card-tampering",
+     "citation": "Federal Trade Commission. \"Check out gift cards before you buy them.\" Consumer Alert, December 19, 2024.",
+     "url": "https://consumer.ftc.gov/consumer-alerts/2024/12/check-out-gift-cards-you-buy-them"
+    }
+   ],
+   "moral": "Check the back of a gift card before you load it.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-rr-033",
+   "serial": 197,
+   "concept": "real-risks",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "rr-033",
+   "kind": "choice",
+   "type": "real-risks",
+   "style": "assumption-check",
+   "label": "Real or Imagined",
+   "lead": "Common belief",
+   "prompt": "When a monthly bill stops arriving, it's just a mail delay, nothing to worry about.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Right; a missing bill means you don't owe anything that month.",
+    "Not always. A bill that stops coming can mean someone changed your billing address. Contact the company at a number you know, and check your statements and credit reports.",
+    "Right. Companies never change an address without asking you.",
+    "No. A missing bill always means identity theft."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's page on identity theft lists missing bills among the warning signs, since they may mean someone changed your billing address; it suggests tracking when bills are due. Other signs are charges for things you didn't buy, withdrawals you didn't make and accounts you don't recognize on your credit reports. If you think your identity was stolen, report it to the FTC, which gives a free personal recovery plan.",
+   "sources": [
+    {
+     "id": "ftc-identity-theft",
+     "citation": "Federal Trade Commission. \"What To Know About Identity Theft.\" Consumer Advice, September 2024.",
+     "url": "https://consumer.ftc.gov/articles/what-know-about-identity-theft"
+    }
+   ],
+   "moral": "A missing bill is worth a phone call.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-up-027",
+   "serial": 198,
+   "concept": "updates",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "up-027",
+   "kind": "choice",
+   "type": "updates",
+   "style": "spot-the-flaw",
+   "label": "Updates and Devices",
+   "lead": "Look closely",
+   "prompt": "You shop at Northfield Outfitters, whose site is northfieldoutfitters.example. This email arrives with an attachment. Its full name is Statement_December, then .pdf, then .exe at the very end.",
+   "ask": "What should you notice about the attachment?",
+   "choices": [
+    "Its real type is the last ending, .exe: it's a program dressed up as a PDF. Don't open it; check your account through the store's site yourself.",
+    "It's a PDF, since .pdf comes first.",
+    "It's safe if your computer hides the .exe part.",
+    "It's safe to open, since statements always come as attachments."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "CISA describes the double-extension trick: when a file name has two endings, such as .txt followed by .exe, the second is the true file type that decides how the file opens and runs, and only the first may show when extensions are hidden. CISA's counter-phishing guide recommends filtering out programs labeled as documents. The FTC's malware advice: scammers send phishing emails to get you to open files that install malware, so contact the company through a site you already know. This one also comes from northfield-billing.example, not the store's domain.",
+   "scene": {
+    "html": "<div class=\"sf-scene sf-email\"><p class=\"sf-tag\">Illustration: an email</p><p class=\"sf-head\"><span>From:</span> Northfield Outfitters &lt;statements@northfield-billing.example&gt;</p><p class=\"sf-head\"><span>Subject:</span> Your December statement</p><p class=\"sf-body\">Your December statement is attached as a PDF. Open it to review your charges.</p></div>"
+   },
+   "sources": [
+    {
+     "id": "cisa-double-extension",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Double File Extension (T1036.007).\" Eviction Strategies Tool.",
+     "url": "https://www.cisa.gov/eviction-strategies-tool/info-attack/T1036.007"
+    },
+    {
+     "id": "cisa-counter-phishing",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Capacity Enhancement Guide: Counter-Phishing Recommendations for Federal Agencies.\" January 12, 2021 (file revised August 2023).",
+     "url": "https://www.cisa.gov/sites/default/files/2023-09/CISA_CEG_Counter-Phishing_Guidance_for_Federal_Agencies%20Aug-23%20Revision.pdf"
+    },
+    {
+     "id": "ftc-malware",
+     "citation": "Federal Trade Commission. \"Malware: How To Protect Against, Detect, and Remove It.\" Consumer Advice, April 2025.",
+     "url": "https://consumer.ftc.gov/articles/malware-how-protect-against-detect-and-remove-it"
+    }
+   ],
+   "moral": "The last ending is the real one.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-up-028",
+   "serial": 199,
+   "concept": "updates",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "up-028",
+   "kind": "choice",
+   "type": "updates",
+   "style": "scene",
+   "label": "Updates and Devices",
+   "lead": "The situation",
+   "prompt": "On a trip, you paired your phone with your rental car's dashboard system for directions and calls. You're about to return the car.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Nothing; rental companies wipe every car between renters.",
+    "Unplug the USB cable; nothing stays behind once it's out.",
+    "Go into the car's settings, find the list of paired devices, and delete your phone, so the next renter can't see your contacts, calls and places.",
+    "Just turn off Bluetooth on your phone; that removes your data from the car."
+   ],
+   "answer": 2,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's advice on renting a car: infotainment systems that connect to your phone may keep your personal information long after you return the car, including places you put into the GPS, your phone number and call logs. Unless you delete that data first, future renters or rental employees may be able to see it. Find the list of paired devices in the system's settings and delete yours. The FTC also suggests charging with a plug-in adapter rather than the car's USB port, which may transfer data automatically.",
+   "sources": [
+    {
+     "id": "ftc-renting-car",
+     "citation": "Federal Trade Commission. \"Renting a Car.\" Consumer Advice, September 2023.",
+     "url": "https://consumer.ftc.gov/articles/renting-car"
+    }
+   ],
+   "moral": "Unpair before you hand back the keys.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-up-029",
+   "serial": 200,
+   "concept": "updates",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "up-029",
+   "kind": "choice",
+   "type": "updates",
+   "style": "assumption-check",
+   "label": "Updates and Devices",
+   "lead": "Common belief",
+   "prompt": "Your home router has a firewall, so the firewall built into your computer is unnecessary, and between them they keep out malware too.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "No on both counts. CISA says to turn on the computer's built-in firewall even with an external one, and firewalls block malicious traffic, not malware you install yourself.",
+    "No. A computer's firewall is only for businesses.",
+    "Yes. With two firewalls you don't need antivirus or updates.",
+    "Yes. Two firewalls conflict, so one should be off."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "CISA's tip on firewalls for home and small office use: most operating systems include a built-in firewall feature that you should enable for added protection, even if you have an external firewall. Default settings are often less restrictive, so check them. And firewalls primarily protect against malicious traffic, not malicious programs; a firewall may not protect you if you install or run malware yourself.",
+   "sources": [
+    {
+     "id": "cisa-firewalls",
+     "citation": "Cybersecurity and Infrastructure Security Agency. \"Understanding Firewalls for Home and Small Office Use.\" February 23, 2023.",
+     "url": "https://www.cisa.gov/news-events/news/understanding-firewalls-home-and-small-office-use"
+    }
+   ],
+   "moral": "Turn on both firewalls, and don't expect them to stop malware.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-up-030",
+   "serial": 201,
+   "concept": "updates",
+   "level": 2,
+   "difficulty": 2,
+   "qid": "up-030",
+   "kind": "choice",
+   "type": "updates",
+   "style": "scene",
+   "label": "Updates and Devices",
+   "lead": "The situation",
+   "prompt": "You're donating your old laptop. You've dragged your documents and photos to the trash and emptied it.",
+   "ask": "What is the most sensible response?",
+   "choices": [
+    "Donate it now; emptying the trash removes everything.",
+    "Delete your web browser too, and then donate it.",
+    "Leave your files on it; the charity will wipe it for you.",
+    "Back up anything you want to keep, then use the operating system's own erase or reset tool to wipe the drive back to factory settings before you donate it."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "The FTC says computers can hold financial records, tax returns, emails and photos, and that you should remove that information before you get rid of one, so an identity thief can't recover it. Its steps: back up the files you want (to a new computer, an encrypted cloud service with multi-factor sign-in, or an external drive); erase the hard drive with the program your operating system provides, which deletes all files and resets it to factory settings; then donate or recycle it responsibly.",
+   "sources": [
+    {
+     "id": "ftc-computer-disposal",
+     "citation": "Federal Trade Commission. \"How To Remove Your Personal Information Before You Get Rid of Your Computer.\" Consumer Advice, July 2022.",
+     "url": "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-computer"
+    }
+   ],
+   "moral": "Erase the drive with the system's reset, not the trash can.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-up-031",
+   "serial": 202,
+   "concept": "updates",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "up-031",
+   "kind": "choice",
+   "type": "updates",
+   "style": "spot-the-flaw",
+   "label": "Updates and Devices",
+   "lead": "Look closely",
+   "prompt": "A small office backs up its files every night to a drive that is unplugged and locked away afterward. It has done this for two years. No one has ever tried restoring a file from it.",
+   "ask": "What is the main gap?",
+   "choices": [
+    "None; offline nightly backups are all you need.",
+    "The drive should stay plugged in, so the backups are easy to reach.",
+    "Backups only need to run once a month.",
+    "The backups have never been tested. Restore files from them regularly, so you know they work before you need them."
+   ],
+   "answer": 3,
+   "maxAttempts": 2,
+   "researchShows": "CISA's ransomware guide says to keep offline, encrypted backups of critical data, and to regularly test the availability and integrity of backups in a disaster recovery scenario. It also says to test backup procedures on a regular basis. An untested backup may be incomplete or unreadable, and you'd find out only when you need it most.",
+   "sources": [
+    {
+     "id": "cisa-ransomware-guide",
+     "citation": "CISA, MS-ISAC, NSA and FBI. \"StopRansomware Guide.\" September 2023.",
+     "url": "https://www.cisa.gov/stopransomware/ransomware-guide"
+    }
+   ],
+   "moral": "A backup you've never restored is a hope, not a plan.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-up-032",
+   "serial": 203,
+   "concept": "updates",
+   "level": 1,
+   "difficulty": 1,
+   "qid": "up-032",
+   "kind": "choice",
+   "type": "updates",
+   "style": "assumption-check",
+   "label": "Updates and Devices",
+   "lead": "Common belief",
+   "prompt": "A new smart doorbell or camera will keep getting security updates for as long as it still works.",
+   "ask": "Which statement matches what the research or standard says?",
+   "choices": [
+    "Yes. Devices update themselves forever once set to automatic.",
+    "No. Each maker decides how long it sends updates, and most don't say. Before buying, look for or ask about the support period.",
+    "No. Smart devices never get updates.",
+    "Yes. The law requires updates for as long as a device is in use."
+   ],
+   "answer": 1,
+   "maxAttempts": 2,
+   "researchShows": "In a 2024 FTC staff review of 184 smart products, nearly 89 percent didn't say on their websites how long they would receive software updates. Without that, buyers risk losing features or security protection later. The FTC's advice: when shopping for smart devices, ask questions and consider how long the product will last.",
+   "sources": [
+    {
+     "id": "ftc-smart-device-updates",
+     "citation": "Federal Trade Commission. \"Smart products surveyed fail to provide consumers information on how long companies will provide software updates.\" Press release, November 26, 2024.",
+     "url": "https://www.ftc.gov/news-events/news/press-releases/2024/11/smart-products-surveyed-fail-provide-consumers-information-how-long-companies-will-provide-software"
+    }
+   ],
+   "moral": "Ask how long the updates last before you buy.",
+   "review": "draft",
+   "puzzleVersion": 1
+  },
+  {
+   "id": "sf-u-up-033",
+   "serial": 204,
+   "concept": "updates",
+   "level": 3,
+   "difficulty": 3,
+   "qid": "up-033",
+   "kind": "choice",
+   "type": "updates",
+   "style": "spot-the-flaw",
+   "label": "Updates and Devices",
+   "lead": "Look closely",
+   "prompt": "Your phone has no screen lock, because it's \"always in your pocket\". Automatic updates are off, apps update only when you remember, and you've never backed it up.",
+   "ask": "What does the FTC say to fix?",
+   "choices": [
+    "All of it: set the phone to lock with at least a 6-digit passcode, turn on automatic updates for the phone and its apps, and back it up regularly.",
+    "Only the lock; apps don't need updates if the phone gets them.",
+    "Only the backups; updates and locks are optional.",
+    "Nothing; a phone that never leaves your pocket doesn't need a lock."
+   ],
+   "answer": 0,
+   "maxAttempts": 2,
+   "researchShows": "The FTC's advice on protecting a phone: set it to lock when you're not using it, with a PIN or passcode of at least 6 digits (a fingerprint or face may also unlock it); set it to update automatically, or don't delay in running updates; update your apps too; and regularly back up the data on your phone to the cloud or your computer.",
+   "sources": [
+    {
+     "id": "ftc-phone",
+     "citation": "Federal Trade Commission. \"How To Protect Your Phone From Hackers.\" Consumer Advice, July 2022.",
+     "url": "https://consumer.ftc.gov/articles/how-protect-your-phone-and-data-it"
+    }
+   ],
+   "moral": "Lock it, update it, back it up.",
+   "review": "draft",
+   "puzzleVersion": 1
   }
  ]
 };

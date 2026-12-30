@@ -601,3 +601,164 @@
   moral: An update waiting for a restart isn't protecting you yet.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 6: drafts for Mike's review (2026-12-23).
+
+- id: up-027
+  type: updates
+  style: spot-the-flaw
+  prompt: >
+    You shop at Northfield Outfitters, whose site is northfieldoutfitters.example. This email
+    arrives with an attachment. Its full name is Statement_December, then .pdf, then .exe at the
+    very end.
+  scene:
+    kind: email
+    from: "Northfield Outfitters <statements@northfield-billing.example>"
+    subject: "Your December statement"
+    body: "Your December statement is attached as a PDF. Open it to review your charges."
+  ask: What should you notice about the attachment?
+  choices:
+    - text: "Its real type is the last ending, .exe: it's a program dressed up as a PDF. Don't open it; check your account through the store's site yourself."
+      best: true
+    - text: "It's a PDF, since .pdf comes first."
+    - text: "It's safe to open, since statements always come as attachments."
+    - text: "It's safe if your computer hides the .exe part."
+  research_shows: >
+    CISA describes the double-extension trick: when a file name has two endings, such as .txt
+    followed by .exe, the second is the true file type that decides how the file opens and runs,
+    and only the first may show when extensions are hidden. CISA's counter-phishing guide recommends filtering out
+    programs labeled as documents. The FTC's malware advice: scammers send phishing emails to get
+    you to open files that install malware, so contact the company through a site you already know.
+    This one also comes from northfield-billing.example, not the store's domain.
+  sources: [cisa-double-extension, cisa-counter-phishing, ftc-malware]
+  moral: The last ending is the real one.
+  review: draft
+
+- id: up-028
+  type: updates
+  style: scene
+  prompt: >
+    On a trip, you paired your phone with your rental car's dashboard system for directions and
+    calls. You're about to return the car.
+  choices:
+    - text: "Go into the car's settings, find the list of paired devices, and delete your phone, so the next renter can't see your contacts, calls and places."
+      best: true
+    - text: "Nothing; rental companies wipe every car between renters."
+    - text: "Just turn off Bluetooth on your phone; that removes your data from the car."
+    - text: "Unplug the USB cable; nothing stays behind once it's out."
+  research_shows: >
+    The FTC's advice on renting a car: infotainment systems that connect to your phone may keep your
+    personal information long after you return the car, including places you put into the GPS,
+    your phone number and call logs. Unless you delete that data first, future renters or rental
+    employees may be able to see it. Find the list of paired devices in the system's settings and
+    delete yours. The FTC also suggests charging with a plug-in adapter rather than the car's USB
+    port, which may transfer data automatically.
+  sources: [ftc-renting-car]
+  moral: Unpair before you hand back the keys.
+  review: draft
+
+- id: up-029
+  type: updates
+  style: assumption-check
+  prompt: "Your home router has a firewall, so the firewall built into your computer is unnecessary, and between them they keep out malware too."
+  choices:
+    - text: "No on both counts. CISA says to turn on the computer's built-in firewall even with an external one, and firewalls block malicious traffic, not malware you install yourself."
+      best: true
+    - text: "Yes. Two firewalls conflict, so one should be off."
+    - text: "Yes. With two firewalls you don't need antivirus or updates."
+    - text: "No. A computer's firewall is only for businesses."
+  research_shows: >
+    CISA's tip on firewalls for home and small office use: most operating systems include a
+    built-in firewall feature that you should enable for added protection, even if you have an
+    external firewall. Default settings are often less restrictive, so check them. And firewalls
+    primarily protect against malicious traffic, not malicious programs; a firewall may not
+    protect you if you install or run malware yourself.
+  sources: [cisa-firewalls]
+  moral: Turn on both firewalls, and don't expect them to stop malware.
+  review: draft
+
+- id: up-030
+  type: updates
+  style: scene
+  prompt: >
+    You're donating your old laptop. You've dragged your documents and photos to the trash and
+    emptied it.
+  choices:
+    - text: "Back up anything you want to keep, then use the operating system's own erase or reset tool to wipe the drive back to factory settings before you donate it."
+      best: true
+    - text: "Donate it now; emptying the trash removes everything."
+    - text: "Delete your web browser too, and then donate it."
+    - text: "Leave your files on it; the charity will wipe it for you."
+  research_shows: >
+    The FTC says computers can hold financial records, tax returns, emails and photos, and that you
+    should remove that information before you get rid of one, so an identity thief can't recover
+    it. Its steps: back up the files you want (to a new computer, an encrypted cloud service with
+    multi-factor sign-in, or an external drive); erase the hard drive with the program your
+    operating system provides, which deletes all files and resets it to factory settings; then
+    donate or recycle it responsibly.
+  sources: [ftc-computer-disposal]
+  moral: Erase the drive with the system's reset, not the trash can.
+  review: draft
+
+- id: up-031
+  type: updates
+  style: spot-the-flaw
+  prompt: >
+    A small office backs up its files every night to a drive that is unplugged and locked away
+    afterward. It has done this for two years. No one has ever tried restoring a file from it.
+  ask: What is the main gap?
+  choices:
+    - text: "The backups have never been tested. Restore files from them regularly, so you know they work before you need them."
+      best: true
+    - text: "None; offline nightly backups are all you need."
+    - text: "The drive should stay plugged in, so the backups are easy to reach."
+    - text: "Backups only need to run once a month."
+  research_shows: >
+    CISA's ransomware guide says to keep offline, encrypted backups of critical data, and to
+    regularly test the availability and integrity of backups in a disaster recovery scenario. It
+    also says to test backup procedures on a regular basis. An untested backup may be incomplete or
+    unreadable, and you'd find out only when you need it most.
+  sources: [cisa-ransomware-guide]
+  moral: A backup you've never restored is a hope, not a plan.
+  review: draft
+
+- id: up-032
+  type: updates
+  style: assumption-check
+  prompt: "A new smart doorbell or camera will keep getting security updates for as long as it still works."
+  choices:
+    - text: "No. Each maker decides how long it sends updates, and most don't say. Before buying, look for or ask about the support period."
+      best: true
+    - text: "Yes. The law requires updates for as long as a device is in use."
+    - text: "Yes. Devices update themselves forever once set to automatic."
+    - text: "No. Smart devices never get updates."
+  research_shows: >
+    In a 2024 FTC staff review of 184 smart products, nearly 89 percent didn't say on their
+    websites how long they would receive software updates. Without that, buyers risk losing
+    features or security protection later. The FTC's advice: when shopping for smart devices, ask
+    questions and consider how long the product will last.
+  sources: [ftc-smart-device-updates]
+  moral: Ask how long the updates last before you buy.
+  review: draft
+
+- id: up-033
+  type: updates
+  style: spot-the-flaw
+  prompt: >
+    Your phone has no screen lock, because it's "always in your pocket". Automatic updates are
+    off, apps update only when you remember, and you've never backed it up.
+  ask: What does the FTC say to fix?
+  choices:
+    - text: "All of it: set the phone to lock with at least a 6-digit passcode, turn on automatic updates for the phone and its apps, and back it up regularly."
+      best: true
+    - text: "Nothing; a phone that never leaves your pocket doesn't need a lock."
+    - text: "Only the backups; updates and locks are optional."
+    - text: "Only the lock; apps don't need updates if the phone gets them."
+  research_shows: >
+    The FTC's advice on protecting a phone: set it to lock when you're not using it, with a PIN or
+    passcode of at least 6 digits (a fingerprint or face may also unlock it); set it to update
+    automatically, or don't delay in running updates; update your apps too; and regularly back up
+    the data on your phone to the cloud or your computer.
+  sources: [ftc-phone]
+  moral: Lock it, update it, back it up.
+  review: draft

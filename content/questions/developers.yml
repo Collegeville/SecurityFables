@@ -638,3 +638,162 @@
   moral: What ships by default comes out before go-live.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 6: drafts for Mike's review (2026-12-23). Defense only.
+
+- id: dv-029
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    A web service accepts invoices uploaded as XML. Its XML parser runs with document type
+    definitions (DTDs) and external entities enabled, because those were the library's settings.
+  choices:
+    - text: "An uploaded file can make the parser fetch local files or internal addresses (XXE). Turn off DTD processing entirely; if you can't, disable external entities and external DTDs."
+      best: true
+    - text: "Nothing; XML is just data, so it can't make the server do anything."
+    - text: "Check that the file name ends in .xml, and that's enough."
+    - text: "Validate the invoice totals, and the parser settings don't matter."
+  research_shows: >
+    OWASP's XML External Entity Prevention Cheat Sheet: XXE happens when an XML processor resolves
+    an external entity from untrusted input. It can be used to read local files, to make the server
+    send requests to internal or external systems (server-side request forgery), or to exhaust
+    resources. The safest defense is to disable DTDs whenever possible; otherwise disable external
+    entity resolution and external DTD loading. Defaults vary by parser and version, so set these
+    explicitly.
+  sources: [owasp-xxe]
+  moral: Tell your XML parser not to follow outside references.
+  review: draft
+
+- id: dv-030
+  type: developers
+  style: scene
+  prompt: >
+    Your web shop keeps each visitor's cart in a cookie, as an object saved with the language's
+    built-in serialization. Each request, the server deserializes whatever cookie comes back.
+  choices:
+    - text: "Don't deserialize native objects from the browser. Keep the cart on the server, or send plain data like JSON; if data must come back, sign it and reject anything that doesn't verify."
+      best: true
+    - text: "It's fine, since only your own site sets the cookie."
+    - text: "Block a list of known dangerous classes, and keep the rest as is."
+    - text: "Base64-encode the cookie so users can't read it."
+  research_shows: >
+    OWASP's Deserialization Cheat Sheet: native serialization formats have features that attackers
+    can misuse when the input is untrusted, leading to denial of service, access control bypass or
+    remote code execution. Use a simpler format such as JSON for untrusted data. If messages are
+    signed when serialized, reject any without an authenticated signature before deserializing.
+    Reactive denylists are insufficient as a primary defense, since any class on the classpath can
+    become a new way in. A cookie is user input, whoever set it first.
+  sources: [owasp-deserialization]
+  moral: Never let the browser hand your server a live object.
+  review: draft
+
+- id: dv-031
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    An API at api.app.example returns signed-in users' account data. To make the front end work,
+    it copies whatever Origin header arrives into Access-Control-Allow-Origin, and sets
+    Access-Control-Allow-Credentials to true.
+  choices:
+    - text: "Any website can now read users' signed-in responses. Compare the Origin against a fixed list of exact origins and send it back only on a match; never allow null."
+      best: true
+    - text: "Nothing; browsers block cross-site reads no matter what the server says."
+    - text: "Send Access-Control-Allow-Origin: * with credentials instead."
+    - text: "Nothing, as long as the API also checks for CSRF tokens."
+  research_shows: >
+    OWASP's CORS Security Cheat Sheet: Access-Control-Allow-Credentials lets a cross-origin script
+    read responses to requests that carry credentials, and reflecting the Origin header unchecked
+    with credentials lets any website read authenticated responses. Browsers reject * on
+    credentialed requests; don't get around that by reflecting the origin. Compare Origin against a
+    fixed allowlist of full origins and echo it only on an exact match; don't allow null. CORS
+    isn't access control, and it doesn't prevent CSRF.
+  sources: [owasp-cors]
+  moral: Name the origins you trust; don't echo whoever asks.
+  review: draft
+
+- id: dv-032
+  type: developers
+  style: assumption-check
+  prompt: "Once a site has a strict Content Security Policy, the team can stop worrying about cross-site scripting bugs in its code."
+  choices:
+    - text: "No. A strong CSP is a second layer that limits the damage; the code itself still has to prevent XSS."
+      best: true
+    - text: "Yes. CSP removes XSS bugs from the code."
+    - text: "Yes, as long as the policy allows 'unsafe-inline'."
+    - text: "No. CSP has nothing to do with scripts."
+  research_shows: >
+    OWASP's Content Security Policy Cheat Sheet: a strong CSP provides an effective second layer of
+    protection against several kinds of vulnerability, especially XSS, but it doesn't stop an
+    application from containing them, and it should not be relied on as the only defense against
+    XSS; good development practices still apply. 'unsafe-inline' allows inline scripts, which
+    gives up much of the protection. Report-only mode lets you test a policy before enforcing it.
+  sources: [owasp-csp]
+  moral: CSP is a seatbelt, not a substitute for careful driving.
+  review: draft
+
+- id: dv-033
+  type: developers
+  style: assumption-check
+  prompt: "Redirecting every http:// request to https:// is all a site needs to keep its visitors on HTTPS."
+  choices:
+    - text: "No. That first plain-HTTP request can be intercepted. Send a Strict-Transport-Security header, so browsers go straight to HTTPS from then on."
+      best: true
+    - text: "Yes. A redirect happens too fast for anyone to interfere."
+    - text: "Yes, as long as the certificate is valid."
+    - text: "No. Sites should serve both HTTP and HTTPS and let visitors choose."
+  research_shows: >
+    OWASP's HTTP Strict Transport Security Cheat Sheet: a user who types or bookmarks an http://
+    address is exposed to a man-in-the-middle attacker. HSTS tells supporting browsers to send no
+    traffic over HTTP to the domain, converting those requests to HTTPS, and it won't let users
+    click through invalid-certificate warnings. Use a long max-age and includeSubDomains (without
+    it, subdomains are left out, and cookies can be manipulated from them); preload is an extra,
+    lasting step.
+  sources: [owasp-hsts]
+  moral: Tell the browser to use HTTPS before it asks.
+  review: draft
+
+- id: dv-034
+  type: developers
+  style: scene
+  prompt: >
+    Your checkout page loads a payment widget's JavaScript straight from the vendor's server, with
+    no integrity attribute. Whatever that file contains on a given day runs on your page.
+  choices:
+    - text: "Pin the reviewed version with Subresource Integrity, a hash the browser checks before running it, or host a reviewed copy yourself; consider a sandboxed iframe for vendor code."
+      best: true
+    - text: "Nothing; a well-known vendor's file never changes."
+    - text: "Load it over HTTPS, and that settles it."
+    - text: "Copy the vendor's script tag to every page, so it's consistent."
+  research_shows: >
+    OWASP's Third Party JavaScript Management Cheat Sheet: there's usually no guarantee that code
+    hosted by a third party stays the same; vendor code runs with the user's privileges, and a
+    breached vendor server can inject malicious JavaScript. Subresource Integrity ensures only the
+    reviewed code runs (the vendor's server must allow CORS, and vendor updates break the hash).
+    Other options: host the vendor's script yourself after review, or run it in a sandboxed iframe
+    on a separate domain.
+  sources: [owasp-third-party-js]
+  moral: Run the script you reviewed, not whatever the vendor serves today.
+  review: draft
+
+- id: dv-035
+  type: developers
+  style: spot-the-flaw
+  prompt: >
+    To protect stored card numbers, a developer wrote his own encryption routine that shifts and
+    mixes bytes with a secret word. The secret word is written in the app's source code, and the
+    encrypted numbers sit in the same database as everything else.
+  choices:
+    - text: "Homemade encryption and a key in the source code. Use a standard algorithm such as AES in GCM mode from a trusted library, and keep the key out of the code, stored apart from the data."
+      best: true
+    - text: "Nothing; attackers can't break an algorithm they've never seen."
+    - text: "Only that the secret word should be longer."
+    - text: "Only that the database should be backed up more often."
+  research_shows: >
+    OWASP's Cryptographic Storage Cheat Sheet says not to write your own algorithms. For symmetric
+    encryption it recommends AES with a key of at least 128 bits (ideally 256), using an
+    authenticated mode such as GCM or CCM. Don't hard-code keys in source code; store them apart
+    from the encrypted data where possible, and rotate them when compromise is suspected or a set
+    period ends.
+  sources: [owasp-crypto-storage]
+  moral: Use standard cryptography, and keep the key away from the lock.
+  review: draft

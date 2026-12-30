@@ -39,6 +39,17 @@
     sends an account recovery notification. 3.2.3 and section 2: a biometric is not recognized as an
     authenticator by itself; biometrics shall only be used as part of multifactor authentication
     with a physical authenticator, and a non-biometric option shall always be offered.
+    Read again on 2026-12-23 (batch 6): 3.1.1.2, the blocklist should include context-specific
+    words such as the name of the service, the username and derivatives of them; passwords shall
+    be salted and hashed using a suitable password hashing scheme. 3.1.3.1: email shall not be
+    used for out-of-band authentication (codes that only confirm an email address, or recovery
+    codes, are not covered). 3.2.10: activation secrets (such as a PIN that unlocks an
+    authenticator) shall be at least 4 characters and should be at least 6, may be all digits;
+    no more than 10 consecutive failed attempts, after which the authenticator shall be
+    disabled; the activation secret shall remain within the authenticator and its user endpoint.
+    4.1.2.1: CSPs and verifiers should encourage subscribers to maintain at least two separate
+    means of authentication, and shall permit binding multiple authenticators. Used by pw-029 to
+    pw-032, pw-034 and pw-035.
 
 - id: cisa-phishing
   kind: guideline
@@ -56,6 +67,9 @@
     verified to yes). Signs include incorrect or misspelled email addresses or links; if a message
     could be real, look up another way to contact the company directly, such as its verified
     website.
+    Read again on 2026-12-23 (batch 6): still no archived notice. Don't reply or click on any
+    attachment or link; report via the report spam button; if a message could be real, look up
+    another way to contact the company or person directly. Used by ln-028 to ln-032.
 
 - id: cisa-mfa
   kind: guideline
@@ -288,7 +302,7 @@
   kind: guideline
   citation: Federal Trade Commission. "Malware: How To Protect Against, Detect, and Remove It." Consumer Advice, April 2025.
   url: https://consumer.ftc.gov/articles/malware-how-protect-against-detect-and-remove-it
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     Malware is one of the biggest threats to the security of computers, tablets, phones and other
@@ -300,12 +314,15 @@
     immediately stop logging in to online accounts, update security software, run a scan.
     Don't use unfamiliar websites to download free music, movies, shows or games; avoid
     peer-to-peer file sharing.
+    Read again on 2026-12-23 (batch 6): scammers use phishing emails to get you to open files or
+    click links that install malware; don't click a link in an unexpected email; contact the
+    company through a number or website you know. Used by up-027.
 
 - id: ftc-phone
   kind: guideline
   citation: Federal Trade Commission. "How To Protect Your Phone From Hackers." Consumer Advice, July 2022.
   url: https://consumer.ftc.gov/articles/how-protect-your-phone-and-data-it
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     Updates often include critical patches against security threats: set the phone to update
@@ -314,17 +331,25 @@
     Read again on 2026-12-11: use at least a 6-digit passcode; phones have a feature to
     find a lost phone, and to lock or erase it if you think it was stolen (turn it on in
     settings); back up regularly to the cloud or a computer.
+    Read again on 2026-12-23 (batch 6): set the phone to lock when not in use, with a PIN or
+    passcode of at least 6 digits (fingerprint, retina or face may also unlock it); set it to
+    update automatically or don't delay updates; update apps too; regularly back up to the cloud
+    or a computer. Used by up-033.
 
 - id: ftc-smart-device-updates
   kind: statement
   citation: Federal Trade Commission. "Smart products surveyed fail to provide consumers information on how long companies will provide software updates." Press release, November 26, 2024.
   url: https://www.ftc.gov/news-events/news/press-releases/2024/11/smart-products-surveyed-fail-provide-consumers-information-how-long-companies-will-provide-software
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     Updates help keep devices protected against security threats and working properly; when a
     maker stops providing them, a product may lose its smart features or become insecure or stop
     working.
+    Read again on 2026-12-23 (batch 6): FTC staff reviewed 184 smart products; nearly 89 percent
+    did not disclose on their websites how long they would get software updates. Without it,
+    consumers risk losing features or security protection; when shopping, ask questions and
+    consider how long the product will last. Used by up-032.
 
 - id: ftc-credit-freeze
   kind: guideline
@@ -355,12 +380,15 @@
   kind: guideline
   citation: 'CISA, MS-ISAC, NSA and FBI. "StopRansomware Guide." September 2023.' 
   url: https://www.cisa.gov/stopransomware/ransomware-guide
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     Maintain offline, encrypted backups of critical data, and regularly test that they are
     available and intact in a recovery scenario. (The web page read does not itself discuss
     paying a ransom; that point is cited to the FAQ.)
+    Read again on 2026-12-23 (batch 6): maintain offline, encrypted backups of critical data;
+    regularly test the availability and integrity of backups in a disaster recovery scenario;
+    test backup procedures on a regular basis. Used by up-031.
 
 - id: owasp-top10-2025-a03
   kind: consensus
@@ -592,13 +620,16 @@
   kind: statement
   citation: 'Federal Trade Commission. "Asked to enter your email address and password to open a party invite? That''s a scam." Consumer Alert, May 26, 2026.'
   url: https://consumer.ftc.gov/consumer-alerts/2026/05/asked-enter-your-email-address-and-password-open-party-invite-thats-scam
-  checked: 2026-12-11
+  checked: 2026-12-23
   verified: yes
   notes: >
     Unexpected "You're invited" texts and emails, sometimes naming someone you know as host, ask
     you to enter your email username and password to see the details. Scammers want to take over
     your email and send the same scam to your contacts. Don't click; confirm with the host
     directly; turn on two-factor authentication; if you entered your password, change it now.
+    Read again on 2026-12-23 (batch 6): if you entered your email login, change your password to
+    a new, strong passphrase right away; turn on two-factor authentication; keep software
+    updated; report the phishing. Used by ln-033.
 
 - id: ftc-captcha-scam
   kind: statement
@@ -1130,6 +1161,10 @@
     consists of the part of the name space at or below its name. 4.2: once an organization
     controls its zone it can change the data in it and delegate new subzones under it. Used by
     ln-022 (www is a name under the owner's domain) and ln-023.
+    Read again on 2026-12-23 (batch 6): 3.1, labels are read left to right from the most
+    specific; a domain is a subdomain of another if it is contained within it. 4.2, an
+    organization that controls its zone can change the data and delegate subzones. Used by
+    ln-030 and ln-031.
 
 - id: rfc-5322
   kind: guideline
@@ -1141,6 +1176,10 @@
     3.4.1: an addr-spec is local-part "@" domain; the domain portion identifies the point to which
     the mail is delivered. 3.4: a mailbox may have an optional display name shown to the user.
     Used by ln-023.
+    Read again on 2026-12-23 (batch 6): 3.6.2, when the Reply-To field is present it indicates
+    the addresses to which the author suggests replies be sent; otherwise replies go by default
+    to the From mailboxes. 3.4, name-addr = [display-name] angle-addr, and display-name =
+    phrase. Used by ln-028 and ln-029.
 
 - id: rfc-5890
   kind: guideline
@@ -1409,3 +1448,415 @@
     a production server, one an admin console with unchanged default accounts, used to take over.
     Prevention: a repeatable, automated hardening process; a minimal platform without unnecessary
     features, components or samples. Used by dv-028.
+
+# Batch 6 sources, each read on 2026-12-23.
+
+- id: ftc-grant-scams
+  kind: guideline
+  citation: Federal Trade Commission. "Government Grant Scams." Consumer Advice, August 2022.
+  url: https://consumer.ftc.gov/articles/government-grant-scams
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Scammers advertise fake grants and reach out by phone (often spoofed), text, email or social
+    media, saying you qualify for free government money; they may pose as real agencies or use
+    invented names (the "Federal Grants Administration" doesn't exist). You'll always be told you
+    qualify, then asked for your Social Security number, bank details or an up-front fee. The
+    government doesn't contact people out of the blue about grants; real grants need an
+    application and are for a specific purpose. No agency asks you to pay to get a grant; payment
+    by gift card, reload card, wire or cryptocurrency is always a scam; promised refunds are a lie.
+    Used by ph-028.
+
+- id: ftc-ssn-suspended
+  kind: statement
+  citation: Federal Trade Commission. "Your Social Security number isn't suspended. Ever." Consumer Alert, August 30, 2022.
+  url: https://consumer.ftc.gov/consumer-alerts/2022/08/your-social-security-number-isnt-suspended-ever
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Callers who often sound professional say your Social Security number has been suspended,
+    linked to fraud or crime, and must be "reactivated"; they ask for personal information.
+    "Social Security numbers do not get suspended." A variation of the government imposter scam
+    after your SSN, bank account number or other details. Don't share or confirm personal
+    information until you've verified who is asking; scammers use official-sounding names and can
+    fake caller ID and email details; government agencies typically contact people by postal mail;
+    contact agencies at numbers and websites you know. Used by ph-029.
+
+- id: ftc-unclaimed-funds
+  kind: statement
+  citation: Federal Trade Commission. "How to handle unexpected calls about unclaimed funds." Consumer Alert, March 30, 2026.
+  url: https://consumer.ftc.gov/consumer-alerts/2026/03/how-handle-unexpected-calls-about-unclaimed-funds
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    A call or text saying you're owed unclaimed property may be a phishing scam; scammers may pose
+    as a government agency and cite an exact amount. Signs: time running out, a claim period
+    "extended just for you", requests for personal information or an upfront processing fee.
+    Government agencies don't call or text asking you to pay to search, and don't demand an
+    immediate response. Don't click links in unexpected texts; state unclaimed property programs
+    don't send text alerts. Every state offers a free search on its official .gov site. Used by
+    ph-030.
+
+- id: ftc-pet-scams
+  kind: statement
+  citation: Federal Trade Commission. "Getting a pet? Avoid scams." Consumer Alert, December 16, 2024.
+  url: https://consumer.ftc.gov/consumer-alerts/2024/12/getting-pet-avoid-scams
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Fake pet ads, especially for puppies around the holidays: purebred puppies for a few hundred
+    dollars when they often cost thousands; pressure to decide before the puppy goes to another
+    home; a cute photo, though the puppy may not exist; insistence on up-front payment. Search the
+    seller's name with "review", "scam" or "complaint". Only scammers say you must pay by gift card,
+    payment app, cryptocurrency or wire transfer. Consider a local rescue or shelter. (The alert
+    doesn't mention video calls or shipping fees.) Used by ph-031.
+
+- id: ftc-pay-methods
+  kind: statement
+  citation: Federal Trade Commission. "A way to spot scams: how someone asks you to pay." Consumer Alert, July 22, 2026.
+  url: https://consumer.ftc.gov/consumer-alerts/2026/07/way-spot-scams-how-someone-asks-you-pay
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Scammers insist on a specific payment method (bank or wire transfer, cryptocurrency, payment
+    app, gift card) because the money is hard to recover; "Anyone who says you can only pay in one
+    of these ways is probably a scammer." Research the person or company; pay by credit card when
+    possible; if you paid, contact the payment company quickly. Used by ph-031.
+
+- id: ftc-scammy-texts
+  kind: statement
+  citation: Federal Trade Commission. "Have you been getting scammy text messages?" Consumer Alert, June 8, 2023.
+  url: https://consumer.ftc.gov/consumer-alerts/2023/06/have-you-been-getting-scammy-text-messages
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    From an FTC analysis of 2022 reports: the most-reported text scam looks like a fraud alert from
+    your bank; it may say there's suspicious activity and tell you to call a number, or ask you to
+    reply "yes or no" to confirm a large purchase you didn't make. Don't respond; there's no real
+    problem. Don't click links or respond to unexpected texts; if a text might be real, contact the
+    company with a number or website you know; forward scam texts to 7726 (SPAM). Used by ph-032.
+
+- id: ftc-weather-scams
+  kind: guideline
+  citation: Federal Trade Commission. "How To Avoid Scams After Weather Emergencies and Natural Disasters." Consumer Advice, September 2025.
+  url: https://consumer.ftc.gov/articles/how-avoid-scams-after-weather-emergencies-and-natural-disasters
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Signs of a repair scam: claims no license is needed; a discount only if you sign right away;
+    asking you to sign over your insurance check; full payment up front; insisting on wire, gift
+    card, payment app, cryptocurrency or cash; a blank contract; FEMA help for a fee. Check license
+    and insurance with the state or county; get several written estimates and a written contract;
+    never sign an insurance check over to a contractor (ask the bank for a Certificate of
+    Completion to pay in stages); pay by credit card or check; don't make the final payment until
+    the work is done. Used by ph-033.
+
+- id: ftc-medicare-scams
+  kind: statement
+  citation: Federal Trade Commission. "This Medicare Open Enrollment season, learn how to protect yourself from scams." Consumer Alert, September 30, 2025.
+  url: https://consumer.ftc.gov/consumer-alerts/2025/09/medicare-open-enrollment-season-learn-how-protect-yourself-scams
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Scammers pose as Medicare, may already have some of your information, and say you need a "new"
+    or "updated" card. Real Medicare cards are free and mailed automatically. Real Medicare
+    representatives won't call, text or email out of the blue to ask for your Medicare, bank or
+    card number, or a payment; Medicare asks you to verify information only when you contact it
+    first, and won't ask you to pay for a card. Caller ID can be faked: hang up and call
+    1-800-MEDICARE. Used by ph-034.
+
+- id: owasp-password-storage
+  kind: guideline
+  citation: 'OWASP Foundation. "Password Storage Cheat Sheet." OWASP Cheat Sheet Series.'
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Passwords should be hashed with modern adaptive algorithms, not encrypted or stored in plain
+    text; hashing is one-way, encryption is reversible. Attackers with stolen hashes guess
+    candidates (leaked lists, wordlists, brute force), hash each and compare, cheaply on GPUs or
+    rented servers; strong passwords hashed well are very hard to crack. Unique salts; work
+    factors; Argon2id preferred, then scrypt, bcrypt (legacy), PBKDF2 (FIPS). Used by pw-030 and
+    pw-034.
+
+- id: ncsc-password-managers
+  kind: statement
+  citation: National Cyber Security Centre (UK). "What does the NCSC think of password managers?" Blog post, January 24, 2017 (page last modified March 2026).
+  url: https://www.ncsc.gov.uk/blog-post/what-does-ncsc-think-password-managers
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Password managers "are better than humans at spotting fake websites, so they can help prevent
+    you falling for phishing attacks." Browser-built-in managers can be a very good choice if the
+    browser is kept up to date and the device has access control. Caveats: shared device profiles,
+    one-place target. A UK government source, not U.S.; used because no FTC or CISA page I read
+    says it this directly. Used by pw-033.
+
+- id: ncsc-phishing
+  kind: guideline
+  citation: 'National Cyber Security Centre (UK). "Phishing attacks: defending your organisation." Guidance, version 2.0, reviewed February 13, 2024.'
+  url: https://www.ncsc.gov.uk/guidance/phishing
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Recommends password managers, "some of which can recognise real websites and will not autofill
+    on fake websites." Used by pw-033.
+
+- id: ncsc-bad-links
+  kind: statement
+  citation: National Cyber Security Centre (UK). "Telling users to 'avoid clicking bad links' still isn't working." Blog post, December 20, 2022.
+  url: https://www.ncsc.gov.uk/blog-post/telling-users-to-avoid-clicking-bad-links-still-isnt-working
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Organizations should move away from blame and fear around clicking links, so that a user isn't
+    embarrassed to report a click and does so promptly; the stigma of clicking can stop people
+    reporting; user reports are a useful source of intelligence; make it easy to report
+    suspicious emails. Used by ln-033.
+
+- id: cisa-counter-phishing
+  kind: guideline
+  citation: 'Cybersecurity and Infrastructure Security Agency. "Capacity Enhancement Guide: Counter-Phishing Recommendations for Federal Agencies." January 12, 2021 (file revised August 2023).'
+  url: https://www.cisa.gov/sites/default/files/2023-09/CISA_CEG_Counter-Phishing_Guidance_for_Federal_Agencies%20Aug-23%20Revision.pdf
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Read as the PDF's text. Recommends warning banners on emails with links and attachments that
+    come from outside the organization; blocking extensions such as .scr, .exe, .pif and .cpl and
+    filtering out mislabeled files, such as an executable labeled as a document. Discusses
+    stripping hyperlinks into plain text; recipients can still copy the text into the address bar
+    and go to the URL, so boundary protections must stay up to date. Written for agencies, but
+    says it applies to other organizations too. Used by ln-032, ln-034 and up-027.
+
+- id: cisa-double-extension
+  kind: guideline
+  citation: 'Cybersecurity and Infrastructure Security Agency. "Double File Extension (T1036.007)." Eviction Strategies Tool.'
+  url: https://www.cisa.gov/eviction-strategies-tool/info-attack/T1036.007
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Adversaries may use a double extension to disguise a file's true type; in a name like
+    Evil.txt.exe, the second extension is the true file type that determines how the file is
+    opened and executed, and the file may appear to the user as Evil.txt. (The page gives no
+    user-side mitigations.) Used by up-027.
+
+- id: ftc-renting-car
+  kind: guideline
+  citation: Federal Trade Commission. "Renting a Car." Consumer Advice, September 2023.
+  url: https://consumer.ftc.gov/articles/renting-car
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Rental car infotainment systems that connect to your phone might keep your personal information
+    after you return the car: places entered in the GPS, your phone number, call logs. Unless you
+    delete it, future renters or rental employees may see it. Find the list of paired devices in
+    the system's settings and delete yours; grant only needed access; charge with a plug-in adapter,
+    since the USB connection may transfer data automatically. Used by up-028.
+
+- id: cisa-firewalls
+  kind: guideline
+  citation: Cybersecurity and Infrastructure Security Agency. "Understanding Firewalls for Home and Small Office Use." February 23, 2023.
+  url: https://www.cisa.gov/news-events/news/understanding-firewalls-home-and-small-office-use
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Not marked archived. Most operating systems include a built-in firewall that you should enable
+    for added protection, even if you have an external firewall. Default configurations are
+    typically less restrictive. Firewalls primarily protect against malicious traffic, not
+    malicious programs (malware), and may not protect you if you install or run malware. Used by
+    up-029.
+
+- id: ftc-computer-disposal
+  kind: guideline
+  citation: Federal Trade Commission. "How To Remove Your Personal Information Before You Get Rid of Your Computer." Consumer Advice, July 2022.
+  url: https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-computer
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Computers hold financial records, tax returns, emails and photos; remove that information
+    before disposal so an identity thief can't recover it. Steps: back up (new computer, encrypted
+    cloud with multi-factor sign-in, or external drive); erase the hard drive with the operating
+    system's program that deletes all files and resets it to factory settings; donate or recycle
+    responsibly. (It doesn't say in so many words that emptying the trash is not enough.) Used by
+    up-030.
+
+- id: ftc-tax-id-theft
+  kind: guideline
+  citation: Federal Trade Commission. "What To Know About Tax Identity Theft." Consumer Advice, October 2024.
+  url: https://consumer.ftc.gov/articles/what-know-about-tax-identity-theft
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Signs: an e-filed return rejected as a duplicate filing; a letter saying more than one return
+    was filed in your name; a letter about income you didn't earn. Follow the instructions in the
+    tax agency's letter; report at the FTC's identity theft site, which creates an FTC Identity
+    Theft Report, the tax agency's Identity Theft Affidavit (Form 14039) and a recovery plan. Don't
+    share personal information with anyone who calls, emails or texts claiming to be the tax
+    agency. (Questions say "the tax agency", since the build blocks its acronym.) Used by rr-027.
+
+- id: ftc-lost-cards
+  kind: guideline
+  citation: Federal Trade Commission. "Lost or Stolen Credit, ATM, and Debit Cards." Consumer Advice, January 2022.
+  url: https://consumer.ftc.gov/articles/lost-or-stolen-credit-atm-and-debit-cards
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Credit cards: nothing owed if reported before use; at most 50 if used first. ATM and debit
+    cards: 0 before any unauthorized charges; up to 50 within two business days of learning of the
+    loss; up to 500 after that but within 60 calendar days of the statement; after 60 days, possibly
+    all the money taken and more from linked accounts. Report quickly; check statements often.
+    Used by rr-028.
+
+- id: ftc-skimming-gas
+  kind: statement
+  citation: Federal Trade Commission. "Watch out for card skimming at the gas pump." Consumer Alert, August 7, 2018.
+  url: https://consumer.ftc.gov/consumer-alerts/2018/08/watch-out-card-skimming-gas-pump
+  checked: 2026-12-23
+  verified: partial
+  notes: >
+    Skimmers are illegal card readers attached to payment terminals, grabbing data off a card's
+    magnetic stripe; thieves sell it or use it to shop; victims often don't know until a statement
+    or overdraft notice. Tip read: make sure the pump panel is closed and shows no tampering
+    (security seals read "void" if opened). Partial because the page's text was cut off after the
+    first tip when I read it, so the rest of its tip list (reported elsewhere as wiggling the
+    reader and running debit as credit) wasn't read; nothing in rr-029 rests on that part. Used
+    by rr-029.
+
+- id: ftc-skimming-snap
+  kind: statement
+  citation: Federal Trade Commission. "Protect your SNAP benefits from illegal card skimmers." Consumer Alert, May 30, 2024.
+  url: https://consumer.ftc.gov/consumer-alerts/2024/05/protect-your-snap-benefits-illegal-card-skimmers
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    "Before you swipe your EBT — or any — card, pay attention to the card reader. Is it loose,
+    off-center, or do parts of it wiggle? Then don't put your card there." Report it to the store
+    manager and consider shopping elsewhere. Scammers set up hidden cameras by skimmers to record
+    PINs. Used by rr-029.
+
+- id: ftc-identity-theft
+  kind: guideline
+  citation: Federal Trade Commission. "What To Know About Identity Theft." Consumer Advice, September 2024.
+  url: https://consumer.ftc.gov/articles/what-know-about-identity-theft
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Warning signs: missing bills (someone may have changed your billing address), charges you
+    didn't make, withdrawals you didn't make, unfamiliar accounts on credit reports. Report to the
+    FTC's identity theft site for a free personal recovery plan. Some organizations that ask for
+    your Social Security number might not need it (a medical provider, a business, your child's
+    school): ask why, how it will be protected, whether a different identifier or the last four
+    digits will do; if unsatisfied, don't share it. Used by rr-030 and rr-033.
+
+- id: ftc-unemployment-id-theft
+  kind: statement
+  citation: Federal Trade Commission. "Got a letter about unemployment benefits you didn't file? That's identity theft." Consumer Alert, February 17, 2026.
+  url: https://consumer.ftc.gov/consumer-alerts/2026/02/got-letter-about-unemployment-benefits-you-didnt-file-thats-identity-theft
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    A fraudulent unemployment claim using your Social Security number is identity theft; the state
+    agency or your employer may contact you. Don't ignore it: it can lead to wage garnishment or
+    tax identity theft. Report to your employer, your state workforce agency and the FTC's identity
+    theft site (free recovery plan). Consider free credit freezes with all three bureaus, free
+    weekly credit reports, and a tax Identity Protection PIN. Used by rr-031.
+
+- id: ftc-gift-card-tampering
+  kind: statement
+  citation: Federal Trade Commission. "Check out gift cards before you buy them." Consumer Alert, December 19, 2024.
+  url: https://consumer.ftc.gov/consumer-alerts/2024/12/check-out-gift-cards-you-buy-them
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Scammers tamper with cards on store displays, removing protective stickers or scratching the
+    back to copy the number and PIN, then drain the money once you load it, without the card.
+    Check for tampering and tell a cashier or manager; cards may be tampered with in batches, so
+    consider another store; pay by credit card for the most protection; keep the card and receipt
+    to report problems. Used by rr-032.
+
+- id: owasp-xxe
+  kind: guideline
+  citation: 'OWASP Foundation. "XML External Entity Prevention Cheat Sheet." OWASP Cheat Sheet Series.'
+  url: https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    XXE: an XML processor resolves an external entity from untrusted input (CWE-611); used to read
+    local files, for server-side request forgery, and to exhaust resources. Safest: disable DTDs
+    whenever possible; otherwise disable external entity resolution and external DTD loading, limit
+    expansion, keep XInclude off. Controls and defaults vary by parser and version. Used by dv-029.
+
+- id: owasp-deserialization
+  kind: guideline
+  citation: 'OWASP Foundation. "Deserialization Cheat Sheet." OWASP Cheat Sheet Series.'
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Native serialization features can be misused with untrusted input, leading to denial of
+    service, access control bypass or remote code execution. Use simpler formats such as JSON for
+    untrusted data; if messages are signed, reject any without an authenticated signature before
+    deserializing; allowlist classes; "Reactive denylists are insufficient as a primary defense."
+    Used by dv-030.
+
+- id: owasp-cors
+  kind: guideline
+  citation: 'OWASP Foundation. "CORS Security Cheat Sheet." OWASP Cheat Sheet Series.'
+  url: https://cheatsheetseries.owasp.org/cheatsheets/CORS_Security_Cheat_Sheet.html
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    Access-Control-Allow-Credentials lets a cross-origin script read credentialed responses; don't
+    reflect the Origin header without checking it (with credentials, any site can read
+    authenticated responses). Browsers reject * on credentialed requests; don't work around it by
+    reflecting. Compare Origin against a fixed allowlist of full origins; don't allow null. CORS is
+    not access control and doesn't prevent CSRF. Used by dv-031.
+
+- id: owasp-csp
+  kind: guideline
+  citation: 'OWASP Foundation. "Content Security Policy Cheat Sheet." OWASP Cheat Sheet Series.'
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    A strong CSP is an effective second layer of protection, especially against XSS, but doesn't
+    prevent an application from containing vulnerabilities and should not be relied on as the only
+    defense against XSS; good development practices still apply. 'unsafe-inline' allows inline
+    scripts; nonces and hashes; Report-Only mode for testing. Used by dv-032.
+
+- id: owasp-hsts
+  kind: guideline
+  citation: 'OWASP Foundation. "HTTP Strict Transport Security Cheat Sheet." OWASP Cheat Sheet Series.'
+  url: https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    HSTS makes supporting browsers send no traffic over HTTP to the domain. Threats: a user who
+    types or bookmarks an http:// address is exposed to a man-in-the-middle; HSTS converts such
+    requests to HTTPS and doesn't let users override invalid-certificate warnings. Long max-age,
+    includeSubDomains (without it subdomains aren't covered; cookies can be manipulated from
+    subdomains); preload has lasting consequences. Used by dv-033.
+
+- id: owasp-third-party-js
+  kind: guideline
+  citation: 'OWASP Foundation. "Third Party JavaScript Management Cheat Sheet." OWASP Cheat Sheet Series.'
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Third_Party_Javascript_Management_Cheat_Sheet.html
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    No guarantee third-party-hosted code stays the same; it runs with the user's privileges; a
+    compromised vendor server can inject malicious JavaScript. Subresource Integrity ensures only
+    reviewed code runs (vendor host needs CORS; updates break the hash). Alternatives: self-host
+    reviewed copies; sandboxed iframes on a separate domain; CSP on top. Used by dv-034.
+
+- id: owasp-crypto-storage
+  kind: guideline
+  citation: 'OWASP Foundation. "Cryptographic Storage Cheat Sheet." OWASP Cheat Sheet Series.'
+  url: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
+  checked: 2026-12-23
+  verified: yes
+  notes: >
+    On writing custom algorithms: "Don't do this." AES with at least a 128-bit key (ideally 256);
+    authenticated modes, GCM or CCM first. Don't hard-code keys in source code; store keys apart
+    from the encrypted data where possible; rotate on suspected compromise or after a set period.
+    Used by dv-035.

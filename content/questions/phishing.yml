@@ -742,3 +742,185 @@
   moral: A loan you never asked for is bait.
   review: reviewed
   reviewed_by: MAH
+
+# Batch 6: drafts for Mike's review (2026-12-23).
+
+- id: ph-028
+  type: phishing
+  style: spot-the-flaw
+  prompt: >
+    You haven't applied for any grant. This text arrives.
+  scene:
+    kind: text
+    from: "+1 555 0184"
+    body: "Federal Grant Release Office: Congratulations! You qualify for a 9,000 government grant for home repairs. To release it today, pay the 199 processing fee with a gift card and reply with the card number."
+  ask: What gives it away?
+  choices:
+    - text: "The government doesn't contact people out of the blue about grants, real grants need an application, and no agency charges a fee to get one, least of all by gift card."
+      best: true
+    - text: "Nothing; the office name sounds official, and the fee is small next to the grant."
+    - text: "Only that it came by text; the same offer by letter would be fine."
+    - text: "Nothing, as long as they promise a refund if you change your mind."
+  research_shows: >
+    The FTC's page on government grant scams: scammers reach out by phone, text, email or social
+    media to say you qualify for free government money, sometimes under made-up agency names. You
+    will always be told you qualify, and then asked for a fee or your bank details. The government
+    doesn't contact people out of the blue about grants; real grants take an application and are
+    for a specific purpose. No agency asks you to pay to get a grant, and a demand for gift cards,
+    reload cards, wire transfers or cryptocurrency is always a scam. A promised refund is a lie too.
+  sources: [ftc-grant-scams]
+  moral: Free government money never comes with a fee.
+  review: draft
+
+- id: ph-029
+  type: phishing
+  style: scene
+  prompt: >
+    A caller who sounds calm and professional says he's from a federal agency. Your Social Security
+    number has been suspended, he says, because it's linked to a crime. To reactivate it, you must
+    confirm the number and pay a fee today.
+  choices:
+    - text: "Hang up. Social Security numbers don't get suspended. If you're worried, contact the agency yourself at a number or site you already know is real."
+      best: true
+    - text: "Confirm only the last four digits, to see whether he's real."
+    - text: "Pay the fee, but ask for a receipt."
+    - text: "Trust it if your caller ID shows the agency's real number."
+  research_shows: >
+    The FTC says it plainly: Social Security numbers do not get suspended. This is a variation of
+    the government imposter scam, after your number, your bank account or other personal details,
+    and the caller poses as someone protecting you from a scam while drawing you into one. Don't
+    confirm personal information to anyone who contacts you; scammers use official-sounding names
+    and can fake caller ID. Government agencies usually contact people by postal mail. Reach the
+    agency through a number or website you already know.
+  sources: [ftc-ssn-suspended]
+  moral: A suspended Social Security number is a story, not a fact.
+  review: draft
+
+- id: ph-030
+  type: phishing
+  style: spot-the-flaw
+  prompt: >
+    This text arrives from a number you don't know.
+  scene:
+    kind: text
+    from: "555-0173"
+    body: "State Unclaimed Property Division: you are owed 2,341.17. Your claim window closes in 48 hours. Pay the 29.99 processing fee to release your funds:"
+    links:
+      - text: "Claim my funds"
+        href: "https://claim-funds-now.example/release"
+  ask: What gives it away?
+  choices:
+    - text: "State unclaimed property programs don't text you, don't rush you and don't charge to search. Ignore the link and search your state's official site yourself, for free."
+      best: true
+    - text: "Nothing; it gives an exact amount, so they must have your records."
+    - text: "Only the fee; pay nothing, but use the link to see what you're owed."
+    - text: "Nothing; unclaimed money is real, so the message is too."
+  research_shows: >
+    The FTC warns that a call or text saying you're owed unclaimed money may be a phishing scam,
+    often from someone posing as a government agency and naming an exact amount. A deadline, a
+    claim window "extended just for you", requests for personal information or an upfront
+    processing fee are all signs. Government agencies don't call or text asking you to pay to
+    search for unclaimed funds, and state programs don't send text alerts. Every state has a free
+    search on its official site. The link here opens claim-funds-now.example.
+  link_claims:
+    - link: 1
+      host: claim-funds-now.example
+      is: true
+  sources: [ftc-unclaimed-funds]
+  moral: Searching for your own unclaimed money is free.
+  review: draft
+
+- id: ph-031
+  type: phishing
+  style: scene
+  prompt: >
+    You've been looking for a purebred puppy, which usually costs a few thousand. An online ad
+    offers one for 350. The seller emails: another family wants him, so to hold him you must pay
+    the full price by payment app today.
+  choices:
+    - text: "Don't pay. A price far below normal, a rush and a demand for up-front payment by payment app are the signs of a pet scam. Look the seller up, or adopt from a local shelter."
+      best: true
+    - text: "Pay quickly; good puppies go fast."
+    - text: "Pay half now and half on delivery."
+    - text: "Pay, as long as the seller sends more photos of the puppy first."
+  research_shows: >
+    The FTC's alert on pet scams: fake ads list purebred puppies for a few hundred dollars when they
+    often cost thousands, push you to decide before the puppy "goes to another home", and insist you
+    pay before you get anything; the puppy may not exist. A cute photo is the bait. Only scammers
+    say you must pay by gift card, payment app, cryptocurrency or wire transfer, because that money
+    is hard to get back. Search the seller's name with words like "scam" or "complaint", or look at
+    a local rescue or shelter.
+  sources: [ftc-pet-scams, ftc-pay-methods]
+  moral: A bargain puppy with a deadline is bait.
+  review: draft
+
+- id: ph-032
+  type: phishing
+  style: spot-the-flaw
+  prompt: >
+    You bank with North Bank, whose website is northbank.example. This text arrives.
+  scene:
+    kind: text
+    from: "555-0129"
+    body: "North Bank Fraud Alert: Did you attempt a purchase of 1,249.00 at Electronics Hub? Reply YES or NO."
+  ask: What's the hook, and what should you do?
+  choices:
+    - text: "Getting you to reply is the hook: a reply leads to a 'fraud agent' who works you over. Don't reply; check your account in the bank's app or at the number on your card."
+      best: true
+    - text: "Reply NO, since you didn't make the purchase."
+    - text: "Reply YES so the bank stops bothering you."
+    - text: "Nothing; it has no link, so it's safe to answer."
+  research_shows: >
+    The FTC reports that the most-reported text scam looks like a fraud alert from your bank: it
+    says there's suspicious activity, or asks you to reply yes or no to confirm a large purchase
+    you didn't make. There's no real problem; the scammers want your money or personal
+    information, and the reply is how they start. Don't respond. If a text might be real, contact
+    the company with a phone number or website you know is real, and forward scam texts to 7726
+    (SPAM).
+  sources: [ftc-scammy-texts]
+  moral: A fake fraud alert just wants you to answer.
+  review: draft
+
+- id: ph-033
+  type: phishing
+  style: scene
+  prompt: >
+    After a windstorm, a man knocks on your door. He can fix your damaged roof today at a discount,
+    he says, if you sign now, pay the full price in cash up front and sign your insurance check
+    over to him. He says he doesn't need a license for this kind of work.
+  choices:
+    - text: "Say no for now. Get written estimates from licensed, insured contractors, a written contract, never sign over your insurance check, and don't pay in full up front or in cash."
+      best: true
+    - text: "Accept; storm repairs are urgent, and the discount won't last."
+    - text: "Accept, but pay by payment app instead of cash."
+    - text: "Sign the insurance check over to him, since the insurer pays for it anyway."
+  research_shows: >
+    The FTC's advice after weather emergencies lists the signs of a repair scam: claiming no license
+    is needed, a discount only if you sign right away, asking you to sign over your insurance
+    check, wanting full payment up front, and insisting on cash, wire, gift card, payment app or
+    cryptocurrency. Check the contractor's license and insurance, get several estimates and a
+    written contract, never sign an insurance check over (ask your bank about paying in stages
+    instead), pay by credit card or check, and don't make the final payment until the work is done.
+  sources: [ftc-weather-scams]
+  moral: After a storm, the fastest offer is the one to check.
+  review: draft
+
+- id: ph-034
+  type: phishing
+  style: assumption-check
+  prompt: "If Medicare is sending you a new card, someone from Medicare will call first to confirm your Medicare number."
+  choices:
+    - text: "No. Real Medicare cards are free and mailed automatically, and Medicare won't call out of the blue to ask for your number or a payment. Hang up and call Medicare yourself."
+      best: true
+    - text: "Yes. Medicare always checks your number by phone before mailing a card."
+    - text: "Yes, but only if the caller already knows your name and address."
+    - text: "No. Medicare charges a small fee for a new card, and asks for it by mail."
+  research_shows: >
+    The FTC's Medicare alert: scammers pose as Medicare, may already know some of your personal
+    information, and say you need a "new" or "updated" card. Real Medicare cards are free and come
+    in the mail automatically. Medicare won't call, text or email out of the blue to ask for your
+    Medicare, bank or card number, or for a payment; it asks you to verify information only when
+    you contact it first. Caller ID can be faked, so hang up and call Medicare's own number.
+  sources: [ftc-medicare-scams]
+  moral: Medicare cards come in the mail, for free.
+  review: draft
